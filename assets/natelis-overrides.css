@@ -44,7 +44,10 @@
      9. En-tetes de section
     10. Bandes pleine largeur
     11. Pages de liste
-    12. Reprises responsives
+    12. Fiche produit : galerie figee
+    13. Plus de zoom au survol
+    14. Selecteur de format
+    15. Reprises responsives
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -351,7 +354,52 @@
 .nat-grid--products,.nat-grid--season{grid-template-columns:repeat(4,1fr);gap:44px 32px;}
 .nat-grid--products > *,.nat-grid--season > *{min-width:0;}
 
-/* --- 12. Reprises responsives -------------------------------------------- */
+/* --- 12. Fiche produit : galerie figee ------------------------------------ */
+/* natelis.css etirait la galerie sur toute la hauteur de la colonne d'achat :
+   .nat-pdp{align-items:stretch} + .nat-gal{height:100%;grid-auto-rows:1fr}
+   + .nat-gal__cell img{height:100%;object-fit:cover}.
+   Ouvrir « Composition » ou « Ingredients » rallongeait la colonne d'achat,
+   donc la ligne de grille, donc les rangees 1fr : object-fit recadrait les
+   visuels a chaque clic, ce qui se lit comme un zoom qui deforme. La galerie
+   prend desormais sa propre hauteur, fixee par le rapport de ses cases, et ne
+   suit plus la colonne voisine. La colonne d'achat, elle, continue de s'etirer
+   pour que son panneau collant garde de la course. */
+.nat-gal{height:auto;min-height:0;grid-auto-rows:auto;align-self:start;}
+.nat-gal__cell{aspect-ratio:1/1;}
+.nat-gal__cell img{height:100%;}
+
+/* --- 13. Plus de zoom au survol ------------------------------------------- */
+/* Dix regles transform:scale faisaient grossir l'image au survol. Le cadre ne
+   bougeait pas, donc le visuel etait recadre : on les neutralise toutes, sur la
+   fiche produit comme sur les cartes (« Mieux nous connaitre », « Ce dont votre
+   corps a besoin »...). La bascule vers le second visuel de la carte produit
+   est conservee : c'est l'opacite qui l'assure, pas l'echelle. */
+.nat-univers:hover .nat-univers__img,
+.nat-social__item:hover img,
+.nat-ccard:hover .nat-ccard__media img,
+.nat-card__media:hover .nat-card__img--2,
+a.nat-promo__inner:hover .nat-promo__img,
+.nat-gal__cell:hover img,
+.nat-conseil-hero:hover img,
+.nat-rprod:hover .nat-rprod__media img,
+.nat-feat__media:hover .nat-feat__img,
+.nat-pcard:hover .nat-pcard__img{transform:none;}
+.nat-card__media:hover .nat-card__img--2{opacity:1;}
+
+/* --- 14. Selecteur de format --------------------------------------------- */
+/* La case s'affiche meme quand le produit n'a qu'une option : elle porte le
+   conditionnement, la duree de cure a cote, et le prix en dessous. Deux cases
+   remplissent exactement la colonne d'achat, une seule en occupe la moitie. */
+.nat-vars{gap:12px;}
+.nat-var{flex:0 0 calc(50% - 6px);width:auto;min-width:0;}
+.nat-var__title{display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.25;}
+.nat-var__fmt{font-size:13px;color:var(--brown-dark);}
+.nat-var__duree{font-size:11px;line-height:1;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--green-deep);background:#EDF0E6;border-radius:999px;padding:4px 8px;white-space:nowrap;}
+/* une seule option : rien a choisir, donc pas de curseur de clic */
+.nat-vars--single .nat-var{cursor:default;}
+
+/* --- 15. Reprises responsives -------------------------------------------- */
 @media (max-width:1400px){
   .nat-slider > *{flex-basis:calc((100% - 3 * var(--nat-gap-prod)) / 4);}
 }
@@ -405,6 +453,7 @@
   .nat-offre{aspect-ratio:4/3;}
   .nat-band{aspect-ratio:4/3;}
   .nat-crail__arrow{top:36vw;}
+  .nat-var{flex-basis:100%;}
 }
 @media (max-width:560px){
   .nat-univ__label{top:14px;left:14px;font-size:var(--fs-sm);}

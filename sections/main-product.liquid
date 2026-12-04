@@ -26,9 +26,11 @@
 
     {%- comment -%}
       ---------- galerie ----------
-      Mosaïque de quatre visuels au maximum, étirée sur toute la hauteur de la
-      colonne d'achat. Les visuels au-delà du quatrième restent accessibles :
-      le dernier porte un compteur et la visionneuse les fait tous défiler.
+      Mosaïque de quatre visuels au maximum. Chaque case est carrée : la galerie
+      garde donc sa hauteur même quand un volet de l'accordéon s'ouvre et
+      allonge la colonne d'achat. Les visuels au-delà du quatrième restent
+      accessibles : le dernier porte un compteur et la visionneuse les fait
+      tous défiler.
     {%- endcomment -%}
     <div class="nat-gal" id="NatGal-{{ section.id }}">
       {%- if p.images.size > 0 -%}
@@ -75,41 +77,52 @@
 
       <div class="nat-pdp__meta">
         <span>{%- if p.selected_or_first_available_variant.sku != blank -%}Réf. {{ p.selected_or_first_available_variant.sku }}{%- elsif sub != blank -%}{{ sub }}{%- endif -%}</span>
-        <span>{%- if units != blank -%}{{ units }} unités{%- elsif p.selected_or_first_available_variant.title != 'Default Title' -%}{{ p.selected_or_first_available_variant.title }}{%- endif -%}</span>
+        <span>{%- if units != blank -%}{{ units }} unités{%- endif -%}</span>
       </div>
 
       <div class="nat-pdp__desc">{%- if p.description != blank -%}{{ p.description }}{%- else -%}<p>Une formule pure et concentrée, pensée pour s’intégrer simplement à votre rituel quotidien. Actifs d’origine naturelle, dosés avec exigence et sans additifs controversés.</p>{%- endif -%}</div>
 
       {%- form 'product', p -%}
         <span id="NatBuy-{{ section.id }}"></span>
-        {%- unless p.has_only_default_variant -%}
-          {%- comment -%}
-            Choisir un format sélectionne la variante (rechargement sur son URL)
-            et ne déclenche surtout pas l'ajout au panier.
-          {%- endcomment -%}
-          <div class="nat-vars">
-            {%- for variant in p.variants -%}
-              <label class="nat-var{% if variant == p.selected_or_first_available_variant %} is-selected{% endif %}{% unless variant.available %} nat-var--soldout{% endunless %}">
-                <input type="radio" name="id" value="{{ variant.id }}"
-                       {% if variant == p.selected_or_first_available_variant %}checked{% endif %}
-                       data-variant-url="{{ p.url }}?variant={{ variant.id }}">
-                <span class="nat-var__text">
-                  <span class="nat-var__title">{{ variant.title }}</span>
-                  <span class="nat-var__price">{{ variant.price | money }}
-                    {%- if variant.compare_at_price > variant.price -%}<s class="nat-var__was">{{ variant.compare_at_price | money }}</s>{%- endif -%}
-                  </span>
+        {%- comment -%}
+          Sélecteur de format : toujours affiché, même lorsqu'il n'existe qu'une
+          seule option, pour que le prix, le conditionnement et la durée de cure
+          soient lisibles d'un coup d'œil. Choisir un format sélectionne la
+          variante (rechargement sur son URL) et ne déclenche surtout pas
+          l'ajout au panier.
+        {%- endcomment -%}
+        {%- assign only_one = false -%}
+        {%- if p.variants.size == 1 -%}{%- assign only_one = true -%}{%- endif -%}
+        <div class="nat-vars{% if only_one %} nat-vars--single{% endif %}">
+          {%- for variant in p.variants -%}
+            {%- comment -%}
+              Libellé de la case : le titre de la variante, sauf pour un produit
+              à variante unique où Shopify renvoie « Default Title ». On prend
+              alors le conditionnement saisi dans custom.format.
+            {%- endcomment -%}
+            {%- assign v_label = variant.title -%}
+            {%- if v_label == 'Default Title' or v_label == blank -%}
+              {%- assign v_label = p.metafields.custom.format | default: units -%}
+            {%- endif -%}
+            {%- assign v_duree = variant.metafields.custom.duree | default: p.metafields.custom.duree -%}
+            <label class="nat-var{% if variant == p.selected_or_first_available_variant %} is-selected{% endif %}{% unless variant.available %} nat-var--soldout{% endunless %}">
+              <input type="radio" name="id" value="{{ variant.id }}"
+                     {% if variant == p.selected_or_first_available_variant %}checked{% endif %}
+                     {% unless only_one %}data-variant-url="{{ p.url }}?variant={{ variant.id }}"{% endunless %}>
+              <span class="nat-var__text">
+                <span class="nat-var__title">
+                  {%- if v_label != blank -%}<span class="nat-var__fmt">{{ v_label }}</span>{%- endif -%}
+                  {%- if v_duree != blank -%}<span class="nat-var__duree">{{ v_duree }}</span>{%- endif -%}
                 </span>
-                {%- comment -%} repère d'état : la case active porte un « − », les autres un « + » {%- endcomment -%}
-                <span class="nat-var__mark" aria-hidden="true"></span>
-              </label>
-            {%- endfor -%}
-          </div>
-        {%- else -%}
-          <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
-          <div class="nat-pdp__price">{{ p.price | money }}
-            {%- if p.compare_at_price_max > p.price_min -%}<s class="nat-card__compare">{{ p.compare_at_price_max | money }}</s>{%- endif -%}
-          </div>
-        {%- endunless -%}
+                <span class="nat-var__price">{{ variant.price | money }}
+                  {%- if variant.compare_at_price > variant.price -%}<s class="nat-var__was">{{ variant.compare_at_price | money }}</s>{%- endif -%}
+                </span>
+              </span>
+              {%- comment -%} repère d'état : la case active porte un « – », les autres un « + » {%- endcomment -%}
+              {%- unless only_one -%}<span class="nat-var__mark" aria-hidden="true"></span>{%- endunless -%}
+            </label>
+          {%- endfor -%}
+        </div>
 
         {%- comment -%}
           Pas de sélecteur de quantité : on ajoute une unité, le panier permet
