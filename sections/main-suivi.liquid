@@ -1,0 +1,144 @@
+{% render 'section-fonts', section: section %}
+{%- comment -%}
+  ---------- SUIVI DE COMMANDE ----------
+  Shopify ne donne au theme aucun moyen de retrouver une commande a partir d'un
+  numero : la page d'etat de commande est hebergee par Shopify et son lien est
+  personnel. Cette page ne promet donc pas une recherche qu'elle ne peut pas
+  faire : elle conduit vers les deux seuls chemins qui marchent vraiment, le
+  lien de l'e-mail de confirmation et l'espace client, puis explique les etapes
+  et les delais.
+{%- endcomment -%}
+<div class="nat-suivi">
+  <header class="nat-suivi__head">
+    <p class="nat-eyebrow">{{ section.settings.eyebrow | default: 'Votre commande' }}</p>
+    <h1 class="nat-suivi__title">{{ section.settings.title | default: 'Suivre ma commande' }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <p class="nat-suivi__intro">{{ section.settings.intro }}</p>
+    {%- endif -%}
+  </header>
+
+  {%- comment -%} ---------- les deux chemins qui marchent ---------- {%- endcomment -%}
+  <div class="nat-suivi__ways">
+    <div class="nat-suivi__way">
+      <span class="nat-suivi__num">1</span>
+      <h2>{{ section.settings.way1_title | default: 'Depuis votre e-mail de confirmation' }}</h2>
+      <p>{{ section.settings.way1_text | default: "Chaque commande déclenche un e-mail contenant un lien « Voir ma commande ». Ce lien ouvre la page de suivi, avec le statut et le numéro de colis dès l'expédition. Il fonctionne sans compte : c'est le chemin le plus court." }}</p>
+      <p class="nat-suivi__hint">{{ section.settings.way1_hint | default: "E-mail introuvable ? Pensez à regarder dans les indésirables, ou écrivez-nous : nous vous renvoyons le lien." }}</p>
+    </div>
+
+    <div class="nat-suivi__way">
+      <span class="nat-suivi__num">2</span>
+      <h2>{{ section.settings.way2_title | default: 'Depuis votre espace client' }}</h2>
+      <p>{{ section.settings.way2_text | default: "Si vous avez créé un compte avec la même adresse e-mail, toutes vos commandes y sont rassemblées, avec leur statut et leur historique." }}</p>
+      <a class="nat-btn" href="{{ routes.account_url | default: routes.account_login_url }}">{{ section.settings.way2_cta | default: 'Ouvrir mon espace client' }}</a>
+    </div>
+  </div>
+
+  {%- comment -%} ---------- le parcours d'une commande ---------- {%- endcomment -%}
+  {%- if section.blocks.size > 0 -%}
+    <h2 class="nat-suivi__h2">{{ section.settings.steps_title | default: "Le parcours d'une commande" }}</h2>
+    <ol class="nat-suivi__steps">
+      {%- for block in section.blocks -%}
+        <li class="nat-suivi__step" {{ block.shopify_attributes }}>
+          <span class="nat-suivi__stepdot" aria-hidden="true"></span>
+          <h3>{{ block.settings.title }}</h3>
+          {%- if block.settings.delay != blank -%}<p class="nat-suivi__delay">{{ block.settings.delay }}</p>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.steps_note != blank -%}
+      <p class="nat-suivi__note">{{ section.settings.steps_note }}</p>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- comment -%} ---------- questions frequentes sur la commande ---------- {%- endcomment -%}
+  <h2 class="nat-suivi__h2">{{ section.settings.faq_title | default: 'Questions fréquentes' }}</h2>
+  <div class="nat-suivi__faq">
+    {%- assign faq_raw = section.settings.faq | default: "Puis-je modifier ou annuler ma commande ?|Tant qu'elle n'est pas expédiée, oui : écrivez-nous au plus vite avec votre numéro de commande. Une fois le colis parti, il faut attendre la livraison pour nous le retourner.
+Quels sont les frais de livraison ?|La livraison est offerte à partir du seuil indiqué dans le panier. En dessous, le montant exact s'affiche à l'étape de paiement, avant tout engagement.
+Je n'ai pas reçu mon colis dans les délais|Vérifiez d'abord le suivi transporteur depuis le lien de votre e-mail. Si le colis n'a pas bougé depuis plusieurs jours, écrivez-nous : nous ouvrons une enquête auprès du transporteur.
+Comment retourner un produit ?|Vous disposez de 14 jours après réception pour nous écrire. Nous vous indiquons la marche à suivre et l'adresse de retour." -%}
+    {%- assign faq_lines = faq_raw | strip | newline_to_br | split: '<br />' -%}
+    {%- for line in faq_lines -%}
+      {%- assign cells = line | strip_html | strip | split: '|' -%}
+      {%- if cells[0] != blank -%}
+        <details class="nat-suivi__item">
+          <summary>{{ cells[0] | strip }}</summary>
+          <div class="nat-suivi__answer">{{ cells[1] | strip }}</div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} ---------- nous ecrire ---------- {%- endcomment -%}
+  <div class="nat-suivi__contact">
+    <h2>{{ section.settings.contact_title | default: 'Une question sur votre commande ?' }}</h2>
+    <p>{{ section.settings.contact_text | default: "Indiquez-nous votre numéro de commande (il commence par #) et l'adresse e-mail utilisée : nous retrouvons tout en quelques minutes." }}</p>
+    <a class="nat-btn" href="{{ section.settings.contact_url | default: '/pages/contact' }}">{{ section.settings.contact_cta | default: 'Nous écrire' }}</a>
+  </div>
+
+  {%- comment -%}
+    Moyens de paiement reellement actifs : la liste vient de Shopify, elle ne
+    peut donc pas annoncer un moyen indisponible.
+  {%- endcomment -%}
+  {%- if shop.enabled_payment_types.size > 0 -%}
+    <div class="nat-suivi__pay">
+      <p>{{ section.settings.pay_title | default: 'Paiement sécurisé' }}</p>
+      <div class="nat-pay" aria-label="Moyens de paiement acceptés">
+        {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'nat-pay__icon' }}{%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Suivi de commande",
+  "settings": [
+      { "type": "header", "content": "Polices (cette section)" },
+      { "type": "select", "id": "heading_font_name", "label": "Police des titres", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Cormorant Garamond","label":"Cormorant Garamond"},{"value":"Playfair Display","label":"Playfair Display"},{"value":"EB Garamond","label":"EB Garamond"},{"value":"Lora","label":"Lora"},{"value":"Marcellus","label":"Marcellus"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Mulish","label":"Mulish"},{"value":"Raleway","label":"Raleway"}] },
+      { "type": "select", "id": "body_font_name", "label": "Police du texte", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Mulish","label":"Mulish"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Nunito Sans","label":"Nunito Sans"},{"value":"Work Sans","label":"Work Sans"},{"value":"Inter","label":"Inter"},{"value":"Raleway","label":"Raleway"},{"value":"Lora","label":"Lora"}] }
+    ,
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Votre commande" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Suivre ma commande" },
+    { "type": "textarea", "id": "intro", "label": "Chapô", "default": "Deux chemins mènent au suivi de votre colis. Le plus direct passe par l'e-mail de confirmation : son lien fonctionne même sans compte." },
+    { "type": "header", "content": "1. E-mail de confirmation" },
+    { "type": "text", "id": "way1_title", "label": "Titre", "default": "Depuis votre e-mail de confirmation" },
+    { "type": "textarea", "id": "way1_text", "label": "Texte", "default": "Chaque commande déclenche un e-mail contenant un lien « Voir ma commande ». Ce lien ouvre la page de suivi, avec le statut et le numéro de colis dès l'expédition. Il fonctionne sans compte : c'est le chemin le plus court." },
+    { "type": "text", "id": "way1_hint", "label": "Mention", "default": "E-mail introuvable ? Pensez à regarder dans les indésirables, ou écrivez-nous : nous vous renvoyons le lien." },
+    { "type": "header", "content": "2. Espace client" },
+    { "type": "text", "id": "way2_title", "label": "Titre", "default": "Depuis votre espace client" },
+    { "type": "textarea", "id": "way2_text", "label": "Texte", "default": "Si vous avez créé un compte avec la même adresse e-mail, toutes vos commandes y sont rassemblées, avec leur statut et leur historique." },
+    { "type": "text", "id": "way2_cta", "label": "Bouton", "default": "Ouvrir mon espace client" },
+    { "type": "header", "content": "Parcours d'une commande", "info": "Une étape par bloc, ajoutés ci-dessous." },
+    { "type": "text", "id": "steps_title", "label": "Titre", "default": "Le parcours d'une commande" },
+    { "type": "textarea", "id": "steps_note", "label": "Mention sous les étapes", "default": "Délais indicatifs en jours ouvrés, hors périodes de forte affluence." },
+    { "type": "header", "content": "Questions fréquentes" },
+    { "type": "text", "id": "faq_title", "label": "Titre", "default": "Questions fréquentes" },
+    { "type": "textarea", "id": "faq", "label": "Questions", "info": "Une question par ligne : question | réponse." },
+    { "type": "header", "content": "Nous écrire" },
+    { "type": "text", "id": "contact_title", "label": "Titre", "default": "Une question sur votre commande ?" },
+    { "type": "textarea", "id": "contact_text", "label": "Texte", "default": "Indiquez-nous votre numéro de commande (il commence par #) et l'adresse e-mail utilisée : nous retrouvons tout en quelques minutes." },
+    { "type": "text", "id": "contact_cta", "label": "Bouton", "default": "Nous écrire" },
+    { "type": "url", "id": "contact_url", "label": "Lien du bouton" },
+    { "type": "header", "content": "Paiement" },
+    { "type": "text", "id": "pay_title", "label": "Mention", "default": "Paiement sécurisé" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Étape", "settings": [
+      { "type": "text", "id": "title", "label": "Titre" },
+      { "type": "text", "id": "delay", "label": "Délai" },
+      { "type": "textarea", "id": "text", "label": "Texte" }
+    ] }
+  ],
+  "presets": [
+    { "name": "Suivi de commande", "blocks": [
+      { "type": "step", "settings": { "title": "Commande confirmée", "delay": "Immédiat", "text": "Un e-mail de confirmation part dès le paiement validé. Il contient le récapitulatif et le lien de suivi." } },
+      { "type": "step", "settings": { "title": "Préparation", "delay": "1 à 2 jours ouvrés", "text": "Votre commande est préparée et contrôlée dans nos locaux, puis remise au transporteur." } },
+      { "type": "step", "settings": { "title": "Expédition", "delay": "Jour de remise au transporteur", "text": "Un second e-mail vous annonce le départ du colis, avec le numéro de suivi du transporteur." } },
+      { "type": "step", "settings": { "title": "Livraison", "delay": "2 à 3 jours ouvrés après l'expédition", "text": "Le colis arrive à l'adresse indiquée. En cas d'absence, le transporteur laisse un avis de passage." } }
+    ] }
+  ]
+}
+{% endschema %}

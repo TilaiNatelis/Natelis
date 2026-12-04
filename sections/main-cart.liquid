@@ -1,87 +1,198 @@
 {% render 'section-fonts', section: section %}
-{%- assign threshold = section.settings.free_ship | default: 49 | times: 100 -%}
-<div style="max-width:1200px;margin:0 auto;padding:44px 48px 90px;">
-  <h1 class="nat-serif" style="font-size:46px;margin:0 0 30px;">{{ section.settings.title | default: 'Votre panier' }}</h1>
+{%- comment -%}
+  ---------- PANIER ----------
+  Seuil de livraison offerte : le reglage global du theme fait foi, pour que
+  cette page et le tiroir lateral (snippets/cart-drawer.liquid) ne puissent pas
+  diverger. A defaut on retombe sur l'ancien reglage de section, puis sur 49.
+{%- endcomment -%}
+{%- assign ship_free = settings.free_ship_threshold | default: section.settings.free_ship | default: 49 -%}
+{%- assign threshold = ship_free | times: 100 -%}
+
+<div class="nat-cart">
+  <h1 class="nat-cart__title">{{ section.settings.title | default: 'Votre panier' }}</h1>
 
   {%- if cart.item_count == 0 -%}
-    <div style="text-align:center;padding:70px 0;border:1px solid var(--border);border-radius:6px;background:#fff;">
-      <div style="font-size:17px;color:var(--brown);">{{ section.settings.empty_text | default: 'Votre panier est vide.' }}</div>
-      <a class="nat-btn" style="margin-top:22px;" href="{{ routes.all_products_collection_url }}">{{ section.settings.empty_cta | default: 'Découvrir nos cures' }}</a>
+    <div class="nat-cart__empty">
+      <p>{{ section.settings.empty_text | default: 'Votre panier est vide.' }}</p>
+      <a class="nat-btn" href="{{ routes.all_products_collection_url }}">{{ section.settings.empty_cta | default: 'Découvrir nos cures' }}</a>
     </div>
   {%- else -%}
-    {%- form 'cart', cart -%}
-    <div style="display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start;">
-      <!-- lignes -->
-      <div>
+    {%- form 'cart', cart, class: 'nat-cart__layout' -%}
+
+      {%- comment -%} ---------- lignes ---------- {%- endcomment -%}
+      <div class="nat-cart__lines">
         {%- for item in cart.items -%}
-          <div style="display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);">
-            <a href="{{ item.url }}" style="flex:none;width:104px;height:124px;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(135deg,#fff 0 12px,var(--beige) 12px 24px);">
-              {%- if item.image -%}<img src="{{ item.image | image_url: width: 200 }}" alt="" style="width:100%;height:100%;object-fit:cover;">{%- endif -%}
+          {%- assign v_duree = item.variant.metafields.custom.duree | default: item.product.metafields.custom.duree -%}
+          <div class="nat-cline">
+            <a href="{{ item.url }}" class="nat-cline__media">
+              {%- if item.image -%}<img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.product.title | escape }}">{%- endif -%}
             </a>
-            <div style="flex:1;display:flex;flex-direction:column;">
-              <div style="display:flex;justify-content:space-between;gap:16px;">
-                <div>
-                  <a href="{{ item.url }}" style="font-size:16px;font-weight:700;color:var(--green-deep);">{{ item.product.title }}</a>
-                  <div style="font-size:13px;color:var(--brown);margin-top:4px;">{{ item.variant.title | remove: 'Default Title' }}</div>
+            <div class="nat-cline__body">
+              <div class="nat-cline__top">
+                <div class="nat-cline__id">
+                  <a href="{{ item.url }}" class="nat-cline__name">{{ item.product.title }}</a>
+                  <div class="nat-cline__opt">
+                    {%- assign opt = item.variant.title | remove: 'Default Title' | strip -%}
+                    {%- if opt != blank -%}<span>{{ opt }}</span>{%- endif -%}
+                    {%- if v_duree != blank -%}<span class="nat-cline__duree">{{ v_duree }}</span>{%- endif -%}
+                  </div>
+                  {%- if item.quantity > 1 -%}
+                    <div class="nat-cline__unit">{{ item.final_price | money }} l'unité</div>
+                  {%- endif -%}
+                  {%- comment -%} remises appliquees a CETTE ligne (promotion automatique ou code) {%- endcomment -%}
+                  {%- for alloc in item.line_level_discount_allocations -%}
+                    <div class="nat-cline__disc">{{ alloc.discount_application.title }} · −{{ alloc.amount | money }}</div>
+                  {%- endfor -%}
                 </div>
-                <div style="font-size:16px;font-weight:700;color:var(--green-deep);white-space:nowrap;">{{ item.final_line_price | money }}</div>
+                <div class="nat-cline__price">
+                  {%- if item.original_line_price > item.final_line_price -%}
+                    <s>{{ item.original_line_price | money }}</s>
+                  {%- endif -%}
+                  {{ item.final_line_price | money }}
+                </div>
               </div>
-              <div style="flex:1;"></div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
-                <div class="nat-qty" style="border-radius:999px;">
-                  <a href="{{ item.url_to_remove }}" style="padding:9px 15px;">−</a>
-                  <span style="padding:0 4px;font-size:14px;font-weight:700;min-width:22px;text-align:center;">{{ item.quantity }}</span>
-                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" style="padding:9px 15px;">+</a>
+
+              <div class="nat-cline__bottom">
+                {%- comment -%}
+                  Le « − » retire UNE unite (et vide la ligne a 1), il ne supprime
+                  plus la ligne entiere. Des liens : le panier reste utilisable
+                  sans JavaScript.
+                {%- endcomment -%}
+                {%- assign qty_less = item.quantity | minus: 1 -%}
+                {%- assign qty_more = item.quantity | plus: 1 -%}
+                <div class="nat-qty nat-cline__qty">
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ qty_less }}"
+                     aria-label="Retirer une unité de {{ item.product.title | escape }}">−</a>
+                  <span aria-live="polite">{{ item.quantity }}</span>
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ qty_more }}"
+                     aria-label="Ajouter une unité de {{ item.product.title | escape }}">+</a>
                 </div>
-                <a href="{{ item.url_to_remove }}" style="font-size:12.5px;color:#9a8b6c;text-decoration:underline;text-underline-offset:3px;">Retirer</a>
+                <a href="{{ item.url_to_remove }}" class="nat-cline__remove">Retirer</a>
               </div>
             </div>
           </div>
         {%- endfor -%}
-        <a href="{{ routes.all_products_collection_url }}" style="display:inline-block;margin-top:24px;font-size:13px;color:var(--olive);font-weight:700;">← {{ section.settings.continue_label | default: 'Continuer mes achats' }}</a>
+
+        <a href="{{ routes.all_products_collection_url }}" class="nat-cart__back">← {{ section.settings.continue_label | default: 'Continuer mes achats' }}</a>
+
+        {%- comment -%} mot joint a la commande : transmis avec le panier au paiement {%- endcomment -%}
+        <div class="nat-cart__note">
+          <label for="NatCartNote">{{ section.settings.note_label | default: 'Un mot pour notre équipe (facultatif)' }}</label>
+          <textarea id="NatCartNote" name="note" rows="3" placeholder="{{ section.settings.note_hint | default: 'Instructions de livraison, demande particulière…' | escape }}">{{ cart.note }}</textarea>
+          <button type="submit" name="update" class="nat-cart__notesave">Enregistrer</button>
+        </div>
       </div>
 
-      <!-- récap -->
-      <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:28px;">
-        <div class="nat-serif" style="font-size:24px;margin-bottom:18px;">{{ section.settings.summary_title | default: 'Récapitulatif' }}</div>
-        <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--green-text);margin-bottom:12px;"><span>Sous-total</span><span style="font-weight:700;">{{ cart.total_price | money }}</span></div>
+      {%- comment -%} ---------- recapitulatif ---------- {%- endcomment -%}
+      <aside class="nat-cart__sum">
+        <div class="nat-cart__sumtitle">{{ section.settings.summary_title | default: 'Récapitulatif' }}</div>
+
+        {%- comment -%}
+          Sous-total AVANT remise, puis chaque remise, puis le total. Afficher
+          deux fois cart.total_price rendait toute reduction invisible.
+        {%- endcomment -%}
+        <div class="nat-cart__row">
+          <span>Sous-total{% if cart.item_count > 1 %} ({{ cart.item_count }} articles){% endif %}</span>
+          <strong>{{ cart.original_total_price | money }}</strong>
+        </div>
+
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <div class="nat-cart__row nat-cart__row--disc">
+            <span>{{ discount.title }}</span>
+            <strong>−{{ discount.total_allocated_amount | money }}</strong>
+          </div>
+        {%- endfor -%}
+
+        {%- assign line_disc = cart.original_total_price | minus: cart.total_price -%}
+        {%- if cart.cart_level_discount_applications.size == 0 and line_disc > 0 -%}
+          <div class="nat-cart__row nat-cart__row--disc">
+            <span>Remises</span><strong>−{{ line_disc | money }}</strong>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} jauge de livraison offerte, identique a celle du tiroir {%- endcomment -%}
         {%- assign remaining = threshold | minus: cart.total_price -%}
-        {%- assign remaining_str = remaining | money -%}
-        {%- assign pending_txt = section.settings.free_ship_pending | default: 'Plus que {montant} pour bénéficier de la livraison offerte.' | replace: '{montant}', remaining_str -%}
-        <div style="background:var(--pale);border-radius:6px;padding:12px 14px;font-size:12.5px;color:var(--green-text);line-height:1.5;">
-          {%- if cart.total_price >= threshold -%}{{ section.settings.free_ship_ok | default: '✦ Votre livraison est offerte.' }}
-          {%- else -%}{{ pending_txt }}{%- endif -%}
+        <div class="nat-cart__ship">
+          {%- if cart.total_price >= threshold -%}
+            <p class="nat-cart__shipok">{{ section.settings.free_ship_ok | default: '✦ Votre livraison est offerte.' }}</p>
+          {%- else -%}
+            {%- assign remaining_str = remaining | money -%}
+            {%- assign pct = cart.total_price | times: 100 | divided_by: threshold -%}
+            {%- comment -%}
+              Le gabarit du message contient un jeton entre accolades : il doit
+              etre assemble dans un {% assign %}, Liquid refusant une accolade
+              ouvrante a l'interieur d'une balise d'affichage.
+            {%- endcomment -%}
+            {%- assign pending_default = 'Plus que {montant} pour bénéficier de la livraison offerte.' -%}
+            {%- assign pending_txt = section.settings.free_ship_pending | default: pending_default | replace: '{montant}', remaining_str -%}
+            <p>{{ pending_txt }}</p>
+            <div class="nat-cart__bar"><span style="width:{{ pct }}%;"></span></div>
+          {%- endif -%}
         </div>
-        <div style="height:1px;background:var(--border);margin:18px 0;"></div>
-        <label style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green-deep);font-weight:700;">{{ section.settings.promo_label | default: 'Code promo' }}</label>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <input id="nat-promo-input" type="text" placeholder="Ex. AUTOMNE" autocomplete="off"
-            style="flex:1;border:1px solid var(--border);border-radius:8px;padding:11px 14px;font-family:var(--sans);font-size:13.5px;text-transform:uppercase;letter-spacing:.06em;">
-          <button type="button" id="nat-promo-btn" class="nat-btn nat-btn--sm" style="white-space:nowrap;">Appliquer</button>
+
+        <div class="nat-cart__sep"></div>
+
+        <label class="nat-cart__promolabel" for="nat-promo-input">{{ section.settings.promo_label | default: 'Code promo' }}</label>
+        <div class="nat-cart__promo">
+          <input id="nat-promo-input" type="text" placeholder="Ex. AUTOMNE" autocomplete="off">
+          <button type="button" id="nat-promo-btn" class="nat-btn nat-btn--sm">Appliquer</button>
         </div>
-        <div style="font-size:11.5px;color:#9a8b6c;margin-top:6px;">{{ section.settings.promo_hint | default: "La réduction s'affiche à l'étape de paiement." }}</div>
-        <div style="height:1px;background:var(--border);margin:18px 0;"></div>
-        <div style="display:flex;justify-content:space-between;font-size:18px;color:var(--green-deep);font-weight:700;"><span>Total</span><span>{{ cart.total_price | money }}</span></div>
-        <button type="submit" name="checkout" class="nat-btn" style="display:block;width:100%;margin-top:18px;">{{ section.settings.checkout_label | default: 'Passer la commande' }}</button>
-        <div style="text-align:center;font-size:11.5px;color:#9a8b6c;margin-top:14px;">{{ section.settings.reassurance | default: 'Paiement sécurisé · Satisfait ou remboursé 30 j' }}</div>
-      </div>
-    </div>
+        <p class="nat-cart__promohint">{{ section.settings.promo_hint | default: 'Le code est validé immédiatement : la remise apparaît ci-dessus.' }}</p>
+
+        <div class="nat-cart__sep"></div>
+
+        <div class="nat-cart__row nat-cart__row--total">
+          <span>Total</span><span>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="nat-cart__taxes">{{ section.settings.taxes_note | default: 'TVA incluse. Les frais de livraison sont calculés à l’étape suivante.' }}</p>
+
+        <button type="submit" name="checkout" class="nat-btn nat-cart__checkout">{{ section.settings.checkout_label | default: 'Passer la commande' }}</button>
+
+        <p class="nat-cart__eta" data-ship-days="{{ section.settings.ship_days | default: 3 }}"></p>
+
+        {%- comment -%}
+          Moyens de paiement reellement actifs sur la boutique : la liste vient
+          de Shopify, elle ne peut donc pas annoncer un moyen indisponible.
+        {%- endcomment -%}
+        {%- if shop.enabled_payment_types.size > 0 -%}
+          <div class="nat-pay" aria-label="Moyens de paiement acceptés">
+            {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'nat-pay__icon' }}{%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <p class="nat-cart__reassure">{{ section.settings.reassurance | default: 'Paiement sécurisé · Satisfait ou remboursé 30 j' }}</p>
+      </aside>
     {%- endform -%}
   {%- endif -%}
 </div>
 
 <script>
   (function(){
+    // Code promo : Shopify applique le code et renvoie sur le panier, ou le
+    // refuse en silence — d'ou le message d'aide sous le champ.
     var btn = document.getElementById('nat-promo-btn');
     var inp = document.getElementById('nat-promo-input');
-    if(!btn || !inp) return;
-    function apply(){
-      var code = (inp.value || '').trim();
-      if(!code) { inp.focus(); return; }
-      window.location.href = '/discount/' + encodeURIComponent(code) + '?redirect=/cart';
+    if(btn && inp){
+      var apply = function(){
+        var code = (inp.value || '').trim();
+        if(!code){ inp.focus(); return; }
+        window.location.href = '/discount/' + encodeURIComponent(code) + '?redirect=/cart';
+      };
+      btn.addEventListener('click', apply);
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); apply(); } });
     }
-    btn.addEventListener('click', apply);
-    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); apply(); } });
+
+    // Date de livraison estimee : on saute samedis et dimanches.
+    document.querySelectorAll('.nat-cart__eta').forEach(function(el){
+      var left = parseInt(el.dataset.shipDays, 10) || 3;
+      var d = new Date();
+      while(left > 0){
+        d.setDate(d.getDate() + 1);
+        if(d.getDay() !== 0 && d.getDay() !== 6) left--;
+      }
+      el.textContent = 'Livraison estimée le ' +
+        d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+    });
   })();
 </script>
 
@@ -100,13 +211,18 @@
     { "type": "text", "id": "empty_cta", "label": "Bouton", "default": "Découvrir nos cures" },
     { "type": "header", "content": "Récapitulatif" },
     { "type": "text", "id": "summary_title", "label": "Titre", "default": "Récapitulatif" },
-    { "type": "number", "id": "free_ship", "label": "Seuil livraison offerte (€)", "default": 49 },
+    { "type": "number", "id": "free_ship", "label": "Seuil livraison offerte (€)", "info": "Laissé ici pour mémoire : c'est le réglage global du thème qui fait foi, pour que le panier et le tiroir affichent le même seuil.", "default": 49 },
     { "type": "text", "id": "free_ship_ok", "label": "Message livraison offerte", "default": "✦ Votre livraison est offerte." },
     { "type": "text", "id": "free_ship_pending", "label": "Message seuil non atteint", "info": "Utilisez {montant} pour insérer le reste à atteindre.", "default": "Plus que {montant} pour bénéficier de la livraison offerte." },
     { "type": "text", "id": "promo_label", "label": "Libellé code promo", "default": "Code promo" },
-    { "type": "text", "id": "promo_hint", "label": "Aide code promo", "default": "La réduction s'affiche à l'étape de paiement." },
+    { "type": "text", "id": "promo_hint", "label": "Aide code promo", "default": "Le code est validé immédiatement : la remise apparaît ci-dessus." },
+    { "type": "text", "id": "taxes_note", "label": "Mention sous le total", "default": "TVA incluse. Les frais de livraison sont calculés à l’étape suivante." },
     { "type": "text", "id": "checkout_label", "label": "Bouton commande", "default": "Passer la commande" },
-    { "type": "text", "id": "reassurance", "label": "Réassurance", "default": "Paiement sécurisé · Satisfait ou remboursé 30 j" }
+    { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
+    { "type": "text", "id": "reassurance", "label": "Réassurance", "default": "Paiement sécurisé · Satisfait ou remboursé 30 j" },
+    { "type": "header", "content": "Mot joint à la commande" },
+    { "type": "text", "id": "note_label", "label": "Libellé", "default": "Un mot pour notre équipe (facultatif)" },
+    { "type": "text", "id": "note_hint", "label": "Exemple affiché", "default": "Instructions de livraison, demande particulière…" }
   ]
 }
 {% endschema %}

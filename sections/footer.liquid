@@ -1,7 +1,8 @@
 {%- comment -%}
   Pied de page : panneau d'inscription à gauche, colonnes de liens à droite,
-  puis une barre légale. Les colonnes se configurent par blocs (titre + menu) ;
-  sans configuration, on retombe sur les rubriques par défaut du site.
+  puis une barre légale portant les moyens de paiement réellement actifs.
+  Les colonnes se configurent par blocs (titre + menu) ; sans configuration,
+  on retombe sur les rubriques par défaut du site.
 {%- endcomment -%}
 {%- assign has_configured_blocks = false -%}
 {%- for block in section.blocks -%}
@@ -19,7 +20,7 @@
         <img class="nat-foot__logo" src="{{ section.settings.logo | image_url: height: flh3 }}"
              alt="{{ shop.name }}" style="height:{{ flh }}px;">
       {%- else -%}
-        <span class="nat-foot__word" style="font-size:{{ flh | times: 0.78 | round }}px;">Natélis</span>
+        <span class="nat-foot__word" style="font-size:{{ flh | times: 0.78 | round }}px;">{{ shop.name }}</span>
       {%- endif -%}
 
       <div class="nat-foot__jointitle">{{ section.settings.join_title | default: 'Rejoignez-nous' }}</div>
@@ -78,14 +79,14 @@
       {%- else -%}
         <div class="nat-foot__col">
           <div class="nat-foot__coltitle">Aide</div>
-          <a class="nat-foot__link" href="{{ routes.account_url | default: routes.account_login_url }}">Suivre ma commande</a>
+          <a class="nat-foot__link" href="{{ routes.root_url }}pages/suivi-commande">Suivre ma commande</a>
           <a class="nat-foot__link" href="{{ routes.root_url }}pages/livraison-retours">Livraison &amp; retours</a>
           <a class="nat-foot__link" href="{{ routes.root_url }}pages/conseils">Nos conseils</a>
           <a class="nat-foot__link" href="{{ routes.root_url }}pages/faq">Questions fréquentes</a>
           <a class="nat-foot__link" href="{{ routes.root_url }}pages/contact">Nous contacter</a>
         </div>
         <div class="nat-foot__col">
-          <div class="nat-foot__coltitle">Natélis</div>
+          <div class="nat-foot__coltitle">{{ shop.name }}</div>
           <a class="nat-foot__link" href="{{ routes.root_url }}pages/notre-histoire">Notre histoire</a>
           <a class="nat-foot__link" href="{{ routes.root_url }}pages/nos-engagements">Nos engagements</a>
           <a class="nat-foot__link" href="{{ routes.root_url }}pages/diagnostic">Faire mon diagnostic</a>
@@ -115,6 +116,15 @@
       <a href="{{ routes.root_url }}pages/livraison-retours">Livraison &amp; retours</a>
     </nav>
     <span class="nat-foot__copy">© {{ 'now' | date: '%Y' }} {{ shop.name }} en Provence</span>
+    {%- comment -%}
+      Moyens de paiement reellement actifs sur la boutique : la liste vient de
+      Shopify, elle ne peut donc pas annoncer un moyen indisponible.
+    {%- endcomment -%}
+    {%- if shop.enabled_payment_types.size > 0 -%}
+      <div class="nat-pay nat-foot__pay" aria-label="Moyens de paiement acceptés">
+        {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'nat-pay__icon' }}{%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </footer>
 

@@ -1,4 +1,10 @@
-{%- comment -%} Mini-panier latéral (drawer) avec ajout AJAX, sans quitter la page. {%- endcomment -%}
+{%- comment -%}
+  Mini-panier lateral (drawer) avec ajout AJAX, sans quitter la page.
+  Le seuil de livraison offerte vient du reglage global du theme : c'est la
+  meme source que la page panier (sections/main-cart.liquid), sans quoi les
+  deux affichages pouvaient annoncer des seuils differents.
+{%- endcomment -%}
+{%- assign drawer_free = settings.free_ship_threshold | default: 49 -%}
 <div class="nat-drawer-overlay" id="NatDrawerOverlay"></div>
 <aside class="nat-drawer" id="NatDrawer" aria-hidden="true" aria-label="Panier">
   <div class="nat-drawer__head">
@@ -8,23 +14,40 @@
   <div class="nat-drawer__ship" id="NatDrawerShip"></div>
   <div class="nat-drawer__body" id="NatDrawerBody"></div>
   <div class="nat-drawer__foot" id="NatDrawerFoot" style="display:none;">
+    <div class="nat-drawer__line" id="NatDrawerDiscRow" style="display:none;">
+      <span id="NatDrawerDiscName"></span><span id="NatDrawerDiscAmt"></span>
+    </div>
     <div class="nat-drawer__subtotal"><span>Sous-total</span><span id="NatDrawerSubtotal"></span></div>
+    <p class="nat-drawer__taxes">TVA incluse · livraison calculée au paiement</p>
     <a href="{{ routes.cart_url }}/checkout" class="nat-btn" style="display:block;text-align:center;width:100%;margin-top:12px;">Commander</a>
     <button type="button" class="nat-btn nat-btn--outline" id="NatDrawerContinue" style="width:100%;margin-top:10px;">Continuer mes achats</button>
     <a href="{{ routes.cart_url }}" class="nat-drawer__viewcart">Voir le panier</a>
+    {%- if shop.enabled_payment_types.size > 0 -%}
+      <div class="nat-pay nat-pay--drawer" aria-label="Moyens de paiement acceptés">
+        {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'nat-pay__icon' }}{%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </aside>
 
 <script>
 (function(){
-  var FREE = 4900; // seuil livraison offerte (49€ en centimes)
+  var FREE = {{ drawer_free | times: 100 | json }}; // seuil livraison offerte, en centimes
+  var CUR  = {{ cart.currency.iso_code | json }};
   var overlay = document.getElementById('NatDrawerOverlay');
   var drawer  = document.getElementById('NatDrawer');
   if(!drawer) return;
   var body = document.getElementById('NatDrawerBody');
   var foot = document.getElementById('NatDrawerFoot');
 
-  function eur(c){ return (c/100).toFixed(2).replace('.', ',') + ' €'; }
+  // Montants formates selon la devise reelle de la boutique.
+  var fmt;
+  try { fmt = new Intl.NumberFormat('fr-FR', { style:'currency', currency:CUR }); } catch(e){ fmt = null; }
+  function eur(c){ return fmt ? fmt.format(c/100) : (c/100).toFixed(2).replace('.', ',') + ' €'; }
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
   function open(){ overlay.classList.add('is-open'); drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
   function close(){ overlay.classList.remove('is-open'); drawer.classList.remove('is-open'); drawer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
 
@@ -46,21 +69,39 @@
       foot.style.display='none'; return;
     }
     foot.style.display='';
-    document.getElementById('NatDrawerSubtotal').textContent = eur(c.total_price);
+
+    // Sous-total avant remise, puis la remise eventuelle : sans cela, un code
+    // promo applique restait invisible jusqu'a la page de paiement.
+    document.getElementById('NatDrawerSubtotal').textContent = eur(c.original_total_price != null ? c.original_total_price : c.total_price);
+    var row = document.getElementById('NatDrawerDiscRow');
+    var saved = (c.original_total_price != null ? c.original_total_price : c.total_price) - c.total_price;
+    if(saved > 0){
+      var apps = c.cart_level_discount_applications || [];
+      document.getElementById('NatDrawerDiscName').textContent = apps.length ? apps[0].title : 'Remises';
+      document.getElementById('NatDrawerDiscAmt').textContent = '−' + eur(saved);
+      row.style.display = '';
+    } else { row.style.display = 'none'; }
+
     var html = '';
     c.items.forEach(function(it, i){
+      var opt = (it.variant_title && it.variant_title.indexOf('Default') < 0) ? it.variant_title : '';
+      var discs = (it.line_level_discount_allocations || []).map(function(a){
+        return '<div class="nat-dline__disc">'+esc(a.discount_application.title)+' · −'+eur(a.amount)+'</div>'; }).join('');
+      var was = (it.original_line_price > it.final_line_price)
+        ? '<s>'+eur(it.original_line_price)+'</s> ' : '';
       html += '<div class="nat-dline">'+
-        '<a href="'+it.url+'" class="nat-dline__media">'+(it.image?'<img src="'+it.image+'" alt="">':'')+'</a>'+
+        '<a href="'+esc(it.url)+'" class="nat-dline__media">'+(it.image?'<img src="'+esc(it.image)+'" alt="">':'')+'</a>'+
         '<div class="nat-dline__info">'+
-          '<a href="'+it.url+'" class="nat-dline__name">'+it.product_title+'</a>'+
-          (it.variant_title && it.variant_title.indexOf('Default')<0 ? '<div class="nat-dline__opt">'+it.variant_title+'</div>' : '')+
+          '<a href="'+esc(it.url)+'" class="nat-dline__name">'+esc(it.product_title)+'</a>'+
+          (opt ? '<div class="nat-dline__opt">'+esc(opt)+'</div>' : '')+
+          discs+
           '<div class="nat-dline__bottom">'+
             '<div class="nat-dqty">'+
-              '<button type="button" data-line="'+(i+1)+'" data-qty="'+(it.quantity-1)+'">−</button>'+
+              '<button type="button" data-line="'+(i+1)+'" data-qty="'+(it.quantity-1)+'" aria-label="Retirer une unité">−</button>'+
               '<span>'+it.quantity+'</span>'+
-              '<button type="button" data-line="'+(i+1)+'" data-qty="'+(it.quantity+1)+'">+</button>'+
+              '<button type="button" data-line="'+(i+1)+'" data-qty="'+(it.quantity+1)+'" aria-label="Ajouter une unité">+</button>'+
             '</div>'+
-            '<span class="nat-dline__price">'+eur(it.final_line_price)+'</span>'+
+            '<span class="nat-dline__price">'+was+eur(it.final_line_price)+'</span>'+
           '</div>'+
         '</div>'+
         '<button type="button" class="nat-dline__remove" data-line="'+(i+1)+'" data-qty="0" aria-label="Retirer">×</button>'+

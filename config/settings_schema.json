@@ -4,8 +4,8 @@
     "theme_name": "Navélie en Provence",
     "theme_version": "1.1.0",
     "theme_author": "Navélie",
-    "theme_documentation_url": "https://natelis.fr",
-    "theme_support_url": "https://natelis.fr"
+    "theme_documentation_url": "https://www.navelie.fr",
+    "theme_support_url": "https://www.navelie.fr"
   },
   {
     "name": "Couleurs",
@@ -24,6 +24,13 @@
       { "type": "color", "id": "color_autumn", "label": "Automne", "default": "#B5651D" },
       { "type": "color", "id": "color_terra", "label": "Alerte (terracotta)", "default": "#9a3b2e" },
       { "type": "color", "id": "color_border", "label": "Bordures", "default": "#ECE4D6" }
+    ]
+  },
+  {
+    "name": "Commande",
+    "settings": [
+      { "type": "paragraph", "content": "Ce seuil est la seule source : la page panier et le tiroir latéral le lisent tous les deux, ils ne peuvent donc plus afficher deux montants différents." },
+      { "type": "number", "id": "free_ship_threshold", "label": "Seuil de livraison offerte (€)", "default": 49 }
     ]
   },
   {

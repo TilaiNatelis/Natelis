@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-suivi",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Commande confirmée", "delay": "Immédiat", "text": "Un e-mail de confirmation part dès le paiement validé. Il contient le récapitulatif et le lien de suivi." } },
+        "s2": { "type": "step", "settings": { "title": "Préparation", "delay": "1 à 2 jours ouvrés", "text": "Votre commande est préparée et contrôlée dans nos locaux, puis remise au transporteur." } },
+        "s3": { "type": "step", "settings": { "title": "Expédition", "delay": "Jour de remise au transporteur", "text": "Un second e-mail vous annonce le départ du colis, avec le numéro de suivi du transporteur." } },
+        "s4": { "type": "step", "settings": { "title": "Livraison", "delay": "2 à 3 jours ouvrés après l'expédition", "text": "Le colis arrive à l'adresse indiquée. En cas d'absence, le transporteur laisse un avis de passage." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"]
+    }
+  },
+  "order": ["main"]
+}

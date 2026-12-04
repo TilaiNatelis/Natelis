@@ -47,7 +47,9 @@
     12. Fiche produit : galerie figee
     13. Plus de zoom au survol
     14. Selecteur de format
-    15. Reprises responsives
+    15. Panier
+    16. Suivi de commande
+    17. Reprises responsives
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -399,7 +401,160 @@ a.nat-promo__inner:hover .nat-promo__img,
 /* une seule option : rien a choisir, donc pas de curseur de clic */
 .nat-vars--single .nat-var{cursor:default;}
 
-/* --- 15. Reprises responsives -------------------------------------------- */
+/* --- 15. Panier -------------------------------------------------------- */
+/* Page panier et tiroir lateral. Le recapitulatif reste colle pendant qu'on
+   fait defiler les lignes, et toute la grille repasse sur une colonne des que
+   la fenetre descend sous 900px : l'ancienne grille 1fr/360px n'avait aucune
+   reprise et ecrasait les lignes sur telephone. */
+.nat-cart{max-width:var(--nat-list);margin:0 auto;padding:44px var(--nat-gutter) 90px;}
+.nat-cart__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-3xl);
+  line-height:1.1;color:var(--green-deep);margin:0 0 30px;}
+.nat-cart__empty{text-align:center;padding:70px 24px;border:1px solid var(--border);
+  border-radius:6px;background:#fff;}
+.nat-cart__empty p{font-size:var(--fs-md);color:var(--brown);margin:0 0 22px;}
+.nat-cart__layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start;}
+.nat-cart__lines{min-width:0;}
+
+.nat-cline{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);}
+.nat-cline__media{flex:none;width:104px;height:124px;border-radius:3px;overflow:hidden;
+  background:repeating-linear-gradient(135deg,#fff 0 12px,var(--beige) 12px 24px);}
+.nat-cline__media img{width:100%;height:100%;object-fit:cover;display:block;}
+.nat-cline__body{flex:1;min-width:0;display:flex;flex-direction:column;}
+.nat-cline__top{display:flex;justify-content:space-between;gap:16px;}
+.nat-cline__id{min-width:0;}
+.nat-cline__name{font-size:var(--fs-base);font-weight:700;color:var(--green-deep);}
+.nat-cline__opt{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:5px;
+  font-size:var(--fs-sm);color:var(--brown);}
+.nat-cline__duree{font-size:11px;line-height:1;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--green-deep);background:#EDF0E6;border-radius:999px;padding:4px 8px;white-space:nowrap;}
+.nat-cline__unit{font-size:var(--fs-xs);color:#9a8b6c;margin-top:5px;}
+.nat-cline__disc{font-size:var(--fs-xs);color:var(--olive);font-weight:700;margin-top:5px;}
+.nat-cline__price{flex:none;font-size:var(--fs-base);font-weight:700;color:var(--green-deep);
+  white-space:nowrap;text-align:right;}
+.nat-cline__price s{display:block;font-weight:400;font-size:var(--fs-sm);color:#9a8b6c;}
+.nat-cline__bottom{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:auto;padding-top:16px;}
+.nat-cline__qty{border-radius:999px;}
+.nat-cline__qty a{padding:9px 15px;}
+.nat-cline__qty span{padding:0 4px;font-size:var(--fs-sm);font-weight:700;min-width:22px;text-align:center;}
+.nat-cline__remove{font-size:var(--fs-xs);color:#9a8b6c;text-decoration:underline;text-underline-offset:3px;}
+
+.nat-cart__back{display:inline-block;margin-top:24px;font-size:var(--fs-sm);
+  color:var(--olive);font-weight:700;}
+.nat-cart__note{margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
+.nat-cart__note label{display:block;font-size:var(--fs-sm);color:var(--green-deep);
+  font-weight:600;margin-bottom:8px;}
+.nat-cart__note textarea{width:100%;border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--green-deep);
+  background:#fff;resize:vertical;}
+.nat-cart__note textarea:focus{outline:none;border-color:var(--olive);}
+.nat-cart__notesave{margin-top:10px;background:none;border:1px solid var(--border);
+  border-radius:999px;padding:7px 16px;font-family:var(--sans);font-size:var(--fs-xs);
+  color:var(--green-deep);cursor:pointer;transition:border-color .15s,color .15s;}
+.nat-cart__notesave:hover{border-color:var(--olive);color:var(--olive);}
+
+.nat-cart__sum{position:sticky;top:24px;background:#fff;border:1px solid var(--border);
+  border-radius:6px;padding:28px;min-width:0;}
+.nat-cart__sumtitle{font-family:var(--serif);font-size:var(--fs-xl);color:var(--green-deep);
+  margin-bottom:18px;}
+.nat-cart__row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:var(--fs-sm);color:var(--green-deep);margin-bottom:12px;}
+.nat-cart__row--disc{color:var(--olive);font-weight:600;}
+.nat-cart__row--total{font-size:var(--fs-md);font-weight:700;margin-bottom:0;}
+.nat-cart__ship{background:var(--pale);border-radius:6px;padding:12px 14px;margin-top:4px;}
+.nat-cart__ship p{font-size:var(--fs-xs);line-height:1.5;color:var(--green-deep);margin:0;}
+.nat-cart__shipok{font-weight:600;}
+.nat-cart__bar{height:4px;border-radius:999px;background:rgba(46,58,34,.12);margin-top:9px;overflow:hidden;}
+.nat-cart__bar span{display:block;height:100%;border-radius:999px;background:var(--olive);
+  transition:width .3s ease;}
+.nat-cart__sep{height:1px;background:var(--border);margin:18px 0;}
+.nat-cart__promolabel{display:block;font-size:var(--fs-xs);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--green-deep);font-weight:700;}
+.nat-cart__promo{display:flex;gap:8px;margin-top:8px;}
+.nat-cart__promo input{flex:1;min-width:0;border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;font-family:var(--sans);font-size:var(--fs-sm);
+  text-transform:uppercase;letter-spacing:.06em;}
+.nat-cart__promo input:focus{outline:none;border-color:var(--olive);}
+.nat-cart__promo .nat-btn{white-space:nowrap;}
+.nat-cart__promohint{font-size:11.5px;color:#9a8b6c;margin:6px 0 0;}
+.nat-cart__taxes{font-size:11.5px;color:#9a8b6c;margin:8px 0 0;}
+.nat-cart__checkout{display:block;width:100%;margin-top:18px;}
+.nat-cart__eta{font-size:var(--fs-xs);color:var(--green-deep);text-align:center;margin:12px 0 0;}
+.nat-cart__eta:empty{display:none;}
+.nat-cart__reassure{text-align:center;font-size:11.5px;color:#9a8b6c;margin:12px 0 0;}
+
+/* Moyens de paiement : rendus par Shopify, donc toujours a jour. */
+.nat-pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:7px;margin-top:16px;}
+.nat-pay svg,.nat-pay .nat-pay__icon{height:23px;width:auto;display:block;}
+.nat-pay--drawer{margin-top:14px;}
+/* barre legale du pied de page : fond sombre, les icones s'y posent a droite */
+.nat-foot__pay{margin-top:0;justify-content:flex-end;gap:6px;}
+.nat-foot__pay svg,.nat-foot__pay .nat-pay__icon{height:20px;}
+
+.nat-drawer__line{display:flex;justify-content:space-between;gap:12px;
+  font-size:var(--fs-sm);color:var(--olive);font-weight:600;margin-bottom:8px;}
+.nat-drawer__taxes{font-size:11.5px;color:#9a8b6c;margin:6px 0 0;}
+.nat-dline__disc{font-size:var(--fs-xs);color:var(--olive);font-weight:700;margin-top:4px;}
+
+/* --- 16. Suivi de commande --------------------------------------------- */
+/* Shopify heberge la page d'etat de commande et n'offre au theme aucune
+   recherche par numero : cette page conduit donc vers les deux chemins qui
+   fonctionnent vraiment, plutot que de promettre un formulaire qui echouerait. */
+.nat-suivi{max-width:980px;margin:0 auto;padding:52px var(--nat-gutter) 90px;}
+.nat-suivi__head{margin-bottom:40px;}
+.nat-suivi__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-3xl);
+  line-height:1.1;color:var(--green-deep);margin:0;}
+.nat-suivi__intro{font-size:var(--fs-md);line-height:27px;color:var(--brown);
+  margin:14px 0 0;max-width:680px;}
+.nat-suivi__h2{font-family:var(--serif);font-weight:500;font-size:var(--fs-2xl);
+  line-height:1.14;color:var(--green-deep);margin:56px 0 20px;}
+
+.nat-suivi__ways{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.nat-suivi__way{position:relative;background:#fff;border:1px solid var(--border);
+  border-radius:6px;padding:30px 28px 28px;min-width:0;}
+.nat-suivi__num{display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:999px;background:var(--olive);color:#fff;
+  font-size:var(--fs-sm);font-weight:700;margin-bottom:14px;}
+.nat-suivi__way h2{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);
+  line-height:1.2;color:var(--green-deep);margin:0 0 10px;}
+.nat-suivi__way p{font-size:var(--fs-sm);line-height:22px;color:var(--brown);margin:0 0 12px;}
+.nat-suivi__hint{font-size:var(--fs-xs);color:#9a8b6c;}
+.nat-suivi__way .nat-btn{margin-top:4px;}
+
+.nat-suivi__steps{list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.nat-suivi__step{position:relative;padding:28px 18px 0 0;min-width:0;}
+.nat-suivi__step::before{content:"";position:absolute;top:7px;left:0;right:0;height:1px;
+  background:var(--border);}
+.nat-suivi__step:last-child::before{right:auto;width:7px;}
+.nat-suivi__stepdot{position:absolute;top:0;left:0;width:15px;height:15px;border-radius:999px;
+  background:#fff;border:3px solid var(--olive);}
+.nat-suivi__step h3{font-size:var(--fs-base);font-weight:700;color:var(--green-deep);margin:0;}
+.nat-suivi__delay{font-size:var(--fs-xs);letter-spacing:.03em;text-transform:uppercase;
+  color:var(--olive);font-weight:700;margin:6px 0 0;}
+.nat-suivi__step p{font-size:var(--fs-sm);line-height:21px;color:var(--brown);margin:8px 0 0;}
+.nat-suivi__note{font-size:var(--fs-xs);color:#9a8b6c;margin:22px 0 0;}
+
+.nat-suivi__faq{border-top:1px solid var(--border);}
+.nat-suivi__item{border-bottom:1px solid var(--border);}
+.nat-suivi__item summary{list-style:none;cursor:pointer;padding:18px 32px 18px 0;
+  position:relative;font-size:var(--fs-base);color:var(--green-deep);}
+.nat-suivi__item summary::-webkit-details-marker{display:none;}
+.nat-suivi__item summary::after{content:"+";position:absolute;right:4px;top:50%;
+  transform:translateY(-50%);font-size:var(--fs-md);color:var(--olive);line-height:1;}
+.nat-suivi__item[open] summary::after{content:"\2013";}
+.nat-suivi__answer{font-size:var(--fs-sm);line-height:23px;color:var(--brown);padding:0 32px 20px 0;}
+
+.nat-suivi__contact{margin-top:56px;background:var(--pale);border-radius:6px;padding:34px 32px;}
+.nat-suivi__contact h2{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);
+  color:var(--green-deep);margin:0 0 10px;}
+.nat-suivi__contact p{font-size:var(--fs-sm);line-height:22px;color:var(--brown);margin:0 0 18px;max-width:620px;}
+.nat-suivi__pay{margin-top:40px;text-align:center;}
+.nat-suivi__pay p{font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--green-deep);font-weight:700;margin:0;}
+
+/* --- 17. Reprises responsives -------------------------------------------- */
 @media (max-width:1400px){
   .nat-slider > *{flex-basis:calc((100% - 3 * var(--nat-gap-prod)) / 4);}
 }
@@ -420,6 +575,10 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-slider > *{flex-basis:calc((100% - 2 * var(--nat-gap-prod)) / 3);}
 }
 @media (max-width:900px){
+  .nat-cart__layout{grid-template-columns:1fr;gap:34px;}
+  .nat-cart__sum{position:static;}
+  .nat-suivi__ways{grid-template-columns:1fr;}
+  .nat-suivi__steps{grid-template-columns:repeat(2,1fr);row-gap:30px;}
   .nat-grid-3,.nat-grid-4,.nat-grid-5,.nat-grid--season,
   .nat-univ__grid,.nat-valeurs{gap:16px;}
   .nat-univ__head,.nat-section-head{flex-direction:column;align-items:flex-start;gap:14px;}
@@ -454,6 +613,13 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-band{aspect-ratio:4/3;}
   .nat-crail__arrow{top:36vw;}
   .nat-var{flex-basis:100%;}
+  .nat-cline{gap:14px;}
+  .nat-cline__media{width:82px;height:98px;}
+  .nat-cline__top{flex-direction:column;gap:6px;}
+  .nat-cline__price{text-align:left;}
+  .nat-suivi__steps{grid-template-columns:1fr;row-gap:26px;}
+  .nat-suivi__step{padding:28px 0 0;}
+  .nat-suivi__step::before{right:auto;width:7px;}
 }
 @media (max-width:560px){
   .nat-univ__label{top:14px;left:14px;font-size:var(--fs-sm);}
