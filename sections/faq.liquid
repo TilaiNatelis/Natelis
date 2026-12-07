@@ -8,6 +8,10 @@
 </div>
 
 <div class="nat-wrap" style="max-width:820px;padding-top:40px;padding-bottom:30px;">
+  {%- comment -%} le texte de la page (Admin > Pages > FAQ) sert d'introduction, au-dessus des questions {%- endcomment -%}
+  {%- if page.content != blank -%}
+    <div class="nat-rte nat-faq__intro">{{ page.content }}</div>
+  {%- endif -%}
   {%- comment -%}
     Les blocs « Rubrique » posent un titre de groupe entre les questions.
   {%- endcomment -%}
@@ -25,9 +29,6 @@
   </div>
 </div>
 
-{%- if page.content != blank -%}
-  <div class="nat-wrap nat-rte" style="max-width:820px;padding-bottom:40px;font-size:15.5px;line-height:1.8;color:var(--brown-dark);">{{ page.content }}</div>
-{%- endif -%}
 
 <div style="text-align:center;padding-bottom:74px;">
   <a class="nat-btn nat-btn--outline" href="{{ routes.root_url }}pages/contact">Une autre question ? Contactez-nous</a>

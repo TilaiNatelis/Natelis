@@ -887,6 +887,8 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
 .nat-faq__group{margin:46px 0 8px;font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);
   line-height:1.2;color:var(--green-deep);}
 .nat-faq__group:first-child{margin-top:0;}
+.nat-faq__intro{margin:0 0 34px;font-size:var(--fs-base);line-height:1.7;color:var(--brown-dark);}
+.nat-faq__intro p{margin:0;}
 .nat-faq .nat-acc__body p{margin:0 0 10px;}
 .nat-faq .nat-acc__body p:last-child{margin-bottom:0;}
 .nat-faq .nat-acc__body a{color:var(--olive);text-decoration:underline;text-underline-offset:3px;}

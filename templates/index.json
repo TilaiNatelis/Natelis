@@ -1,38 +1,21 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "home-hero",
       "blocks": {
-        "slide_hNjwCe": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_wi96qswi96qswi96.png",
-            "eyebrow": "",
-            "title": "",
-            "cta_label": "",
-            "cta_url": "",
-            "text_position": "",
-            "text_theme": ""
-          }
-        },
-        "slide_jiPhhD": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_15_18_00.png",
-            "eyebrow": "",
-            "title": "",
-            "cta_label": "",
-            "cta_url": "",
-            "text_position": "",
-            "text_theme": ""
-          }
-        },
         "slide_GVRzrt": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_15_45_58.png",
+            "image": "shopify://shop_images/Gemini_Generated_Image_ok8ufbok8ufbok8u.jpg",
             "eyebrow": "",
             "title": "La nature, à sa juste mesure",
             "cta_label": "Découvrir nos cures",
@@ -44,7 +27,7 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_15_45_50.png",
+            "image": "shopify://shop_images/Gemini_Generated_Image_l75sdml75sdml75s_1.jpg",
             "eyebrow": "",
             "title": "Des compléments que l'on comprend",
             "cta_label": "Voir nos formules",
@@ -67,8 +50,6 @@
         }
       },
       "block_order": [
-        "slide_hNjwCe",
-        "slide_jiPhhD",
         "slide_GVRzrt",
         "s1",
         "s2"
@@ -94,6 +75,41 @@
         "collection_nouveautes": "nouveautes"
       }
     },
+    "offres": {
+      "type": "home-offres",
+      "blocks": {
+        "o1": {
+          "type": "offre",
+          "settings": {
+            "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
+            "title": "Trouvez votre cure en 2 minutes",
+            "text": "Cinq questions sur vos objectifs, ce qui vous gêne et votre quotidien. Nous composons une cure précise : quels compléments, et à quel moment les prendre.",
+            "code": "",
+            "cta": "Créer ma cure",
+            "link": "/pages/diagnostic"
+          }
+        },
+        "o2": {
+          "type": "offre",
+          "settings": {
+            "image": "shopify://shop_images/Image_ChatGPT_7_dec._2026_18_56_17.png",
+            "title": "La sélection d'hiver",
+            "text": "Quand les jours raccourcissent : nos compléments de la saison froide, de la vitamine D3 au magnésium.",
+            "code": "",
+            "cta": "Voir la sélection",
+            "link": "/collections/selection-hiver"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2"
+      ],
+      "settings": {
+        "heading_font_name": "",
+        "body_font_name": ""
+      }
+    },
     "univers": {
       "type": "home-univers",
       "blocks": {
@@ -101,7 +117,7 @@
           "type": "univers",
           "settings": {
             "collection": "energie-vitalite",
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_17_06_31.png",
+            "image": "shopify://shop_images/gabrielle-henderson-GaA5PrMn-co-unsplash.jpg",
             "title": "Énergie & Vitalité",
             "cta": "Découvrir",
             "link": ""
@@ -111,7 +127,7 @@
           "type": "univers",
           "settings": {
             "collection": "sommeil-stress",
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_16_52_20.png",
+            "image": "shopify://shop_images/vitaly-gariev-k1gJ1x8e81o-unsplash_1.jpg",
             "title": "Sommeil & Stress",
             "cta": "Découvrir",
             "link": ""
@@ -121,7 +137,7 @@
           "type": "univers",
           "settings": {
             "collection": "beaute-eclat",
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_17_14_04.png",
+            "image": "shopify://shop_images/cheyenne-doig-dPs0DEGrM9A-unsplash.jpg",
             "title": "Beauté & Éclat",
             "cta": "Découvrir",
             "link": ""
@@ -131,7 +147,7 @@
           "type": "univers",
           "settings": {
             "collection": "sport-mobilite",
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_17_03_55.png",
+            "image": "shopify://shop_images/venti-views-delyHN7g3HY-unsplash.jpg",
             "title": "Sport & Mobilité",
             "cta": "Découvrir",
             "link": ""
@@ -153,110 +169,6 @@
         "all_label": "Voir tous les univers",
         "all_link": ""
       }
-    },
-    "offres": {
-      "type": "home-offres",
-      "blocks": {
-        "o1": {
-          "type": "offre",
-          "settings": {
-            "image": "shopify://shop_images/Complement_Zinc_Bisglycinate_en_Provence.png",
-            "title": "Trouvez votre cure en 2 minutes",
-            "text": "Cinq questions sur vos objectifs, ce qui vous gêne et votre quotidien. Nous composons une cure précise : quels compléments, et à quel moment les prendre.",
-            "code": "",
-            "cta": "Créer ma cure",
-            "link": "/pages/diagnostic"
-          }
-        },
-        "o2": {
-          "type": "offre",
-          "settings": {
-            "image": "shopify://shop_images/Flacon_Navelie_dans_un_decor_provencal.png",
-            "title": "La sélection d'hiver",
-            "text": "Quand les jours raccourcissent : nos compléments de la saison froide, de la vitamine D3 au magnésium.",
-            "code": "",
-            "cta": "Voir la sélection",
-            "link": "/collections/selection-hiver"
-          }
-        }
-      },
-      "block_order": [
-        "o1",
-        "o2"
-      ],
-      "settings": {
-        "heading_font_name": "",
-        "body_font_name": ""
-      }
-    },
-    "social": {
-      "type": "home-social",
-      "settings": {
-        "heading_font_name": "",
-        "body_font_name": "",
-        "eyebrow": "",
-        "title": "Suivez-nous",
-        "handle": "Voir sur Instagram",
-        "link": ""
-      },
-      "blocks": {
-        "p1": {
-          "type": "post",
-          "settings": {
-            "image": "",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p2": {
-          "type": "post",
-          "settings": {
-            "image": "",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p3": {
-          "type": "post",
-          "settings": {
-            "image": "",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p4": {
-          "type": "post",
-          "settings": {
-            "image": "",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p5": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
-            "alt": "Oméga 3 Navélie dans un jardin méditerranéen",
-            "link": ""
-          }
-        },
-        "p6": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_zduswjzduswjzdus.jpg",
-            "alt": "Magnésium Navélie",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6"
-      ]
     },
     "qualite": {
       "type": "home-qualite",
@@ -285,7 +197,7 @@
         "q1": {
           "type": "point",
           "settings": {
-            "image": "shopify://shop_images/Vitamine_C_liposomale_en_Provence.png",
+            "image": "shopify://shop_images/BLOG-NATUREL-CHIMIQUE-NATURE.avif",
             "caption": "Des actifs choisis pour leur assimilation",
             "link": ""
           }
@@ -293,7 +205,7 @@
         "q2": {
           "type": "point",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_i6d9ci6d9ci6d9ci.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_ok8ufbok8ufbok8u.jpg",
             "caption": "Des formules courtes et lisibles",
             "link": ""
           }
@@ -301,7 +213,7 @@
         "q3": {
           "type": "point",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_q97iuzq97iuzq97i.jpg",
+            "image": "shopify://shop_images/linh-nguyen-fnaVlvnuG34-unsplash.jpg",
             "caption": "Fabriqué en France",
             "link": ""
           }
@@ -309,7 +221,7 @@
         "q4": {
           "type": "point",
           "settings": {
-            "image": "shopify://shop_images/Collagene_marin_dans_un_decor_mediterraneen.png",
+            "image": "shopify://shop_images/ochir-erdene-oyunmedeg-nHVrk02meXs-unsplash.jpg",
             "caption": "Un emballage 100 % naturel",
             "link": ""
           }
@@ -327,11 +239,79 @@
       "settings": {
         "heading_font_name": "",
         "body_font_name": "",
+        "show_press": true,
+        "press_interval": 6,
         "title": "Ce qui fait la différence",
         "cta": "",
-        "link": "",
-        "show_press": true,
-        "press_interval": 6
+        "link": ""
+      }
+    },
+    "social": {
+      "type": "home-social",
+      "blocks": {
+        "p1": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/jorge-alberto-vega-barrera-wbNL7hPVh_o-unsplash.jpg",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Collagene_marin_dans_un_decor_mediterraneen.png",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p4": {
+          "type": "post",
+          "settings": {
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p5": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
+            "alt": "Oméga 3 Navélie dans un jardin méditerranéen",
+            "link": ""
+          }
+        },
+        "p6": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/logo_navelie_4.png",
+            "alt": "Magnésium Navélie",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "settings": {
+        "heading_font_name": "",
+        "body_font_name": "",
+        "eyebrow": "",
+        "title": "Suivez-nous",
+        "handle": "Voir sur Instagram",
+        "link": ""
       }
     }
   },
