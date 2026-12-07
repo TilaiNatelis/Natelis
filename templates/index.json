@@ -287,7 +287,65 @@
         "title": "Suivez-nous",
         "handle": "Voir sur Instagram",
         "link": ""
-      }
+      },
+      "blocks": {
+        "p1": {
+          "type": "post",
+          "settings": {
+            "image": "",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p2": {
+          "type": "post",
+          "settings": {
+            "image": "",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p3": {
+          "type": "post",
+          "settings": {
+            "image": "",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p4": {
+          "type": "post",
+          "settings": {
+            "image": "",
+            "alt": "",
+            "link": ""
+          }
+        },
+        "p5": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
+            "alt": "Oméga 3 Navélie dans un jardin méditerranéen",
+            "link": ""
+          }
+        },
+        "p6": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_zduswjzduswjzdus.jpg",
+            "alt": "Magnésium Navélie",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ]
     },
     "qualite": {
       "type": "home-qualite",

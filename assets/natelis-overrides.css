@@ -589,6 +589,13 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-cat-filters[hidden]{display:none;}
 .nat-list__empty{grid-column:1 / -1;color:var(--brown);}
 .nat-list__pages{margin-top:48px;text-align:center;}
+.nat-search{display:flex;max-width:520px;margin:18px auto 0;}
+.nat-search__input{flex:1;min-width:0;height:48px;padding:0 18px;border:1px solid var(--border);border-right:0;
+  background:#fff;font-family:var(--sans);font-size:var(--fs-base);color:var(--green-deep);}
+.nat-search__input:focus{outline:none;border-color:var(--olive);}
+.nat-search__btn{flex:none;height:48px;padding:0 22px;border:1px solid var(--green-deep);background:var(--green-deep);
+  color:#fff;font-family:var(--sans);font-size:var(--fs-sm);font-weight:600;cursor:pointer;}
+.nat-search__sub{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);color:var(--green-deep);margin:56px 0 18px;}
 
 /* Tuile auto-promo : classe propre, .nat-promo étant la barre d'annonce. */
 .nat-gpromo{position:relative;display:block;overflow:hidden;min-height:320px;

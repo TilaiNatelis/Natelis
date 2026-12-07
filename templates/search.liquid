@@ -1,24 +1,65 @@
-<div class="nat-wrap" style="padding-top:48px;padding-bottom:72px;">
-  <h1 class="nat-serif" style="font-size:42px;margin:0 0 24px;">Recherche</h1>
-  <form action="{{ routes.search_url }}" method="get" role="search" style="margin-bottom:32px;">
-    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Rechercher un complément, un objectif…"
-      style="width:100%;max-width:480px;padding:14px 18px;border:1px solid var(--border);border-radius:6px;font-family:var(--sans);font-size:14px;">
-  </form>
-  {%- if search.performed -%}
-    <p style="font-size:13.5px;color:var(--brown);margin-bottom:24px;">{{ search.results_count }} résultat(s) pour « {{ search.terms }} »</p>
-    <div class="nat-grid-4" style="gap:28px 24px;">
-      {%- for item in search.results -%}
-        {%- if item.object_type == 'product' -%}
-          {%- render 'product-card', product: item -%}
-        {%- else -%}
-          <a class="nat-post" href="{{ item.url }}">
-            <div class="nat-post__title" style="font-size:20px;">{{ item.title }}</div>
-            <div class="nat-post__excerpt">{{ item.content | strip_html | truncatewords: 16 }}</div>
-          </a>
-        {%- endif -%}
-      {%- else -%}
-        <p>Aucun résultat.</p>
-      {%- endfor -%}
+{%- comment -%}
+  Résultats de recherche, dans la même mise en page que les autres pages de
+  liste (conteneur centré, bannière, grille de quatre colonnes) : les produits
+  d'abord, puis les articles et pages trouvés.
+{%- endcomment -%}
+<div class="nat-wrap nat-wrap--season nat-list__top">
+  <nav class="nat-list__crumbs" aria-label="Fil d'Ariane">
+    <a href="{{ routes.root_url }}">Accueil</a> · <span>Recherche</span>
+  </nav>
+  <div class="nat-season-banner nat-season-banner--plain">
+    <div class="nat-season-banner__body">
+      <h1 class="nat-season-banner__title">Recherche</h1>
+      <form class="nat-search" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="nat-visually-hidden" for="NatSearchPage">Rechercher</label>
+        <input class="nat-search__input" id="NatSearchPage" type="search" name="q" value="{{ search.terms | escape }}"
+               placeholder="Rechercher un complément, un objectif…" autocomplete="off">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="nat-search__btn" type="submit">Rechercher</button>
+      </form>
     </div>
+  </div>
+</div>
+
+<div class="nat-cat-grid nat-list">
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <div class="nat-list__bar">
+        <div class="nat-list__left">
+          <span class="nat-list__count">{{ search.results_count }} résultat{% if search.results_count > 1 %}s{% endif %} pour « {{ search.terms | escape }} »</span>
+        </div>
+      </div>
+
+      {%- assign found_other = false -%}
+      <div class="nat-grid-4 nat-grid--products">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {%- render 'product-card', product: item -%}
+          {%- else -%}
+            {%- assign found_other = true -%}
+          {%- endif -%}
+        {%- else -%}
+          <p class="nat-list__empty">Aucun résultat. Essayez un actif (« magnésium »), un objectif (« sommeil ») ou <a href="{{ routes.root_url }}pages/diagnostic">faites le diagnostic</a>.</p>
+        {%- endfor -%}
+      </div>
+
+      {%- if found_other -%}
+        <h2 class="nat-search__sub">Articles et pages</h2>
+        <div class="nat-grid-3 nat-search__posts">
+          {%- for item in search.results -%}
+            {%- unless item.object_type == 'product' -%}
+              <a class="nat-post" href="{{ item.url }}">
+                <div class="nat-post__title">{{ item.title }}</div>
+                <div class="nat-post__excerpt">{{ item.content | strip_html | truncatewords: 16 }}</div>
+              </a>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <div class="nat-list__pages">{{ paginate | default_pagination: previous: '← Précédent', next: 'Suivant →' }}</div>
+      {%- endif -%}
+    {%- endpaginate -%}
   {%- endif -%}
 </div>
