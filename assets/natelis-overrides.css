@@ -625,11 +625,13 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-cat-filters[hidden]{display:none;}
 .nat-list__empty{grid-column:1 / -1;color:var(--brown);}
 .nat-list__pages{margin-top:48px;text-align:center;}
-.nat-search{display:flex;max-width:520px;margin:18px auto 0;}
-.nat-search__input{flex:1;min-width:0;height:48px;padding:0 18px;border:1px solid var(--border);border-right:0;
+/* Formulaire de la page de recherche : classe propre, .nat-search étant le
+   champ de l'en-tête (masqué sur mobile par natelis.css). */
+.nat-psearch{display:flex;max-width:520px;margin:18px auto 0;}
+.nat-psearch__input{flex:1;min-width:0;height:48px;padding:0 18px;border:1px solid var(--border);border-right:0;
   background:#fff;font-family:var(--sans);font-size:var(--fs-base);color:var(--green-deep);}
-.nat-search__input:focus{outline:none;border-color:var(--olive);}
-.nat-search__btn{flex:none;height:48px;padding:0 22px;border:1px solid var(--green-deep);background:var(--green-deep);
+.nat-psearch__input:focus{outline:none;border-color:var(--olive);}
+.nat-psearch__btn{flex:none;height:48px;padding:0 22px;border:1px solid var(--green-deep);background:var(--green-deep);
   color:#fff;font-family:var(--sans);font-size:var(--fs-sm);font-weight:600;cursor:pointer;}
 .nat-search__sub{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);color:var(--green-deep);margin:56px 0 18px;}
 
@@ -732,6 +734,16 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
 .nat-nav__item--saison{background:var(--beige-gold);color:var(--autumn-deep);font-weight:600;
   padding:0 21px;margin:0;border-radius:0;letter-spacing:.01em;box-shadow:none;}
 .nat-nav__item--saison:hover,.nat-nav__item--saison.is-active{background:#dccdb2;color:var(--autumn-deep);box-shadow:none;}
+/* Tiroirs (panier, menu mobile) : fermés, ils attendent hors champ, mais leur
+   ombre de 40px débordait dans la page et grisait les deux bords de chaque
+   écran. L'ombre n'existe plus que tiroir ouvert ; fermé, le tiroir est aussi
+   masqué aux lecteurs d'écran et au clavier. */
+.nat-drawer,.nat-mnav{box-shadow:none;visibility:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s linear .35s;}
+.nat-drawer.is-open,.nat-mnav.is-open{visibility:visible;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s;}
+.nat-drawer.is-open{box-shadow:-10px 0 40px rgba(12,17,14,.2);}
+.nat-mnav.is-open{box-shadow:10px 0 40px rgba(12,17,14,.2);}
 /* Texte lu par les lecteurs d'écran mais non affiché. */
 .nat-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}

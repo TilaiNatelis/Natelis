@@ -10,12 +10,12 @@
   <div class="nat-season-banner nat-season-banner--plain">
     <div class="nat-season-banner__body">
       <h1 class="nat-season-banner__title">Recherche</h1>
-      <form class="nat-search" action="{{ routes.search_url }}" method="get" role="search">
+      <form class="nat-psearch" action="{{ routes.search_url }}" method="get" role="search">
         <label class="nat-visually-hidden" for="NatSearchPage">Rechercher</label>
-        <input class="nat-search__input" id="NatSearchPage" type="search" name="q" value="{{ search.terms | escape }}"
+        <input class="nat-psearch__input" id="NatSearchPage" type="search" name="q" value="{{ search.terms | escape }}"
                placeholder="Rechercher un complément, un objectif…" autocomplete="off">
         <input type="hidden" name="options[prefix]" value="last">
-        <button class="nat-search__btn" type="submit">Rechercher</button>
+        <button class="nat-psearch__btn" type="submit">Rechercher</button>
       </form>
     </div>
   </div>
