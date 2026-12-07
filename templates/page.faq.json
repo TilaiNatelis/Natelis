@@ -3,16 +3,184 @@
     "main": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "qa", "settings": { "q": "Quels sont les délais et frais de livraison ?", "a": "La livraison est offerte dès 49€ d'achat. En dessous, des frais réduits s'appliquent. Les commandes sont expédiées sous 24–48 h ouvrées." } },
-        "q2": { "type": "qa", "settings": { "q": "Quels moyens de paiement acceptez-vous ?", "a": "Carte bancaire, Apple Pay, Google Pay et PayPal, via un paiement 100% sécurisé." } },
-        "q3": { "type": "qa", "settings": { "q": "Puis-je retourner un produit ?", "a": "Vous disposez de 30 jours (satisfait ou remboursé). Pour des raisons d'hygiène, les produits ouverts ne peuvent être repris." } },
-        "q4": { "type": "qa", "settings": { "q": "Combien de temps dure une cure ?", "a": "La plupart de nos cures se prennent sur 1 à 3 mois. Comptez 2 à 4 semaines pour les premiers ressentis." } },
-        "q5": { "type": "qa", "settings": { "q": "Peut-on associer plusieurs compléments ?", "a": "Oui : un actif principal et un ou deux compléments de soutien suffisent. Notre outil « Ma cure » compose une routine équilibrée pour vous." } },
-        "q6": { "type": "qa", "settings": { "q": "Vos compléments conviennent-ils à tout le monde ?", "a": "Nos formules sont d'origine naturelle, sans additifs controversés. En cas de grossesse, d'allaitement, de traitement ou de doute, demandez conseil à un professionnel de santé." } },
-        "q7": { "type": "qa", "settings": { "q": "Où sont fabriqués vos produits ?", "a": "Nos compléments alimentaires sont formulés en Provence (près d'Aix-en-Provence) et fabriqués en France." } }
+        "r1": {
+          "type": "rubrique",
+          "settings": {
+            "title": "Commande et livraison"
+          }
+        },
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "q": "Où livrez-vous, et combien coûte la livraison ?",
+            "a": "<p>En France, votre colis est livré à domicile par Mondial Relay. La livraison est <strong>offerte dès 49 € d'achat</strong> ; en dessous, elle coûte 6,99 €. Si vous commandez depuis un autre pays, les options et les tarifs disponibles s'affichent au moment de saisir votre adresse de livraison.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "q": "Quels sont les délais de livraison ?",
+            "a": "<p>Votre commande est préparée sous 24 à 72 h, puis livrée en 2 à 5 jours après son expédition (délais indicatifs). Une date de livraison estimée s'affiche sur chaque fiche produit.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "q": "Comment suivre ma commande ?",
+            "a": "<p>Dès l'expédition, vous recevez un e-mail avec le lien de suivi de votre colis. Vous retrouvez aussi vos commandes depuis la page <a href=\"/pages/suivi-commande\">Suivre ma commande</a> et dans votre espace client.</p>"
+          }
+        },
+        "r2": {
+          "type": "rubrique",
+          "settings": {
+            "title": "Paiement et offres"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "q": "Quels moyens de paiement acceptez-vous ?",
+            "a": "<p>Cartes Bancaires, Visa, Mastercard, American Express, Apple Pay, Google Pay et PayPal. Le paiement est sécurisé : vos données bancaires ne sont jamais conservées par Navélie.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "q": "Avez-vous une offre de bienvenue ?",
+            "a": "<p>Oui : <strong>−15 % sur votre première commande</strong> avec le code <strong>BIENVENUE</strong>, à saisir au moment du paiement. Le code est utilisable une fois par client.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "q": "Vos prix sont-ils TTC ?",
+            "a": "<p>Oui, nos prix sont indiqués en euros, toutes taxes comprises. Les éventuels frais de livraison s'affichent avant la validation de votre commande.</p>"
+          }
+        },
+        "r3": {
+          "type": "rubrique",
+          "settings": {
+            "title": "Retours et réclamations"
+          }
+        },
+        "q7": {
+          "type": "qa",
+          "settings": {
+            "q": "Puis-je retourner un produit ?",
+            "a": "<p>Oui, dans les 14 jours suivant la réception, à condition que le produit soit <strong>non ouvert, non descellé et dans son emballage d'origine</strong> : pour des raisons d'hygiène, un complément ouvert ne peut pas être repris. Prévenez-nous par e-mail avant tout envoi ; les frais de retour sont à votre charge. Le remboursement intervient sous 14 jours, sur le moyen de paiement utilisé. Tous les détails figurent dans notre <a href=\"/policies/refund-policy\">politique de retour</a>.</p>"
+          }
+        },
+        "q8": {
+          "type": "qa",
+          "settings": {
+            "q": "Mon colis est arrivé abîmé, ou il manque un produit : que faire ?",
+            "a": "<p>Signalez-le-nous au plus vite depuis la page <a href=\"/pages/contact\">Contact</a>, et émettez si possible des réserves auprès du transporteur. Nous remplaçons ou remboursons le produit concerné, frais de retour compris.</p>"
+          }
+        },
+        "r4": {
+          "type": "rubrique",
+          "settings": {
+            "title": "Nos compléments"
+          }
+        },
+        "q9": {
+          "type": "qa",
+          "settings": {
+            "q": "Où sont fabriqués vos compléments ?",
+            "a": "<p>Nos formules sont conçues en Provence et fabriquées en France. L'origine des actifs est précisée dans la rubrique « Provenance » des fiches produits.</p>"
+          }
+        },
+        "q10": {
+          "type": "qa",
+          "settings": {
+            "q": "Comment lire la composition d'un produit ?",
+            "a": "<p>Chaque fiche détaille la quantité de chaque actif pour la dose journalière — avec, pour les vitamines et les minéraux, le pourcentage des valeurs nutritionnelles de référence (VNR) —, puis la liste complète des ingrédients, les allergènes et les précautions d'emploi.</p>"
+          }
+        },
+        "q11": {
+          "type": "qa",
+          "settings": {
+            "q": "Avez-vous des produits vegan ? Et des allergènes ?",
+            "a": "<p>Oui, plusieurs de nos formules sont vegan : tapez « vegan » dans la recherche pour les retrouver. D'autres contiennent du poisson (oméga 3, collagène marin) ou du soja ; les allergènes sont signalés dans la rubrique « Allergènes » de chaque produit.</p>"
+          }
+        },
+        "q12": {
+          "type": "qa",
+          "settings": {
+            "q": "Combien de temps dure une cure ?",
+            "a": "<p>Chaque boîte indique sa durée : de 15 jours à 2 mois selon le produit. Une cure se suit en général sur un à trois mois ; certains produits existent en lot de 3 pour couvrir une cure plus longue.</p>"
+          }
+        },
+        "q13": {
+          "type": "qa",
+          "settings": {
+            "q": "Peut-on associer plusieurs compléments ?",
+            "a": "<p>Oui : un actif principal et un ou deux compléments de soutien suffisent. Évitez de cumuler deux produits qui apportent le même actif (deux sources de magnésium, par exemple). Notre outil <a href=\"/pages/diagnostic\">Ma cure</a> compose pour vous une association équilibrée.</p>"
+          }
+        },
+        "q14": {
+          "type": "qa",
+          "settings": {
+            "q": "À quel moment prendre mes compléments ?",
+            "a": "<p>La rubrique « Conseils d'utilisation » de chaque fiche précise la dose et le moment de prise : le matin, au cours d'un repas ou le soir. « Ma cure » vous propose aussi un rituel matin, journée et soir.</p>"
+          }
+        },
+        "q15": {
+          "type": "qa",
+          "settings": {
+            "q": "Puis-je en prendre si je suis enceinte, si j'allaite ou si je suis un traitement ?",
+            "a": "<p>Demandez d'abord l'avis d'un professionnel de santé : c'est indispensable en cas de grossesse, d'allaitement, de traitement médical en cours, et pour les moins de 18 ans. Dans tous les cas, ne dépassez pas la dose journalière indiquée et tenez les produits hors de portée des jeunes enfants. Les compléments alimentaires ne remplacent pas une alimentation variée et équilibrée, ni un mode de vie sain.</p>"
+          }
+        },
+        "r5": {
+          "type": "rubrique",
+          "settings": {
+            "title": "Ma cure et nos conseils"
+          }
+        },
+        "q16": {
+          "type": "qa",
+          "settings": {
+            "q": "Comment fonctionne « Ma cure » ?",
+            "a": "<p>En cinq questions — vos objectifs, ce qui vous gêne, votre quotidien —, <a href=\"/pages/diagnostic\">Ma cure</a> compose une cure de un à quatre compléments, avec le moment de prise de chacun. Comptez environ une minute. Vos réponses ne sont pas enregistrées : la cure est calculée directement dans votre navigateur. Elle ne remplace pas un avis médical.</p>"
+          }
+        },
+        "q17": {
+          "type": "qa",
+          "settings": {
+            "q": "Comment recevoir vos conseils et vos nouveautés ?",
+            "a": "<p>Inscrivez-vous à notre lettre, en bas de chaque page : conseils de saison et nouveautés. Vous pouvez vous désinscrire en un clic, à tout moment.</p>"
+          }
+        }
       },
-      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7"]
+      "block_order": [
+        "r1",
+        "q1",
+        "q2",
+        "q3",
+        "r2",
+        "q4",
+        "q5",
+        "q6",
+        "r3",
+        "q7",
+        "q8",
+        "r4",
+        "q9",
+        "q10",
+        "q11",
+        "q12",
+        "q13",
+        "q14",
+        "q15",
+        "r5",
+        "q16",
+        "q17"
+      ],
+      "settings": {}
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

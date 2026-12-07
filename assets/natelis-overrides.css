@@ -43,6 +43,7 @@
     22. Reprises responsives
     23. Recherche predictive
     24. Page d'attente (mot de passe)
+    25. FAQ : rubriques
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -157,11 +158,11 @@
 
 /* --- 4. Univers ----------------------------------------------------------- */
 /* « Ce dont votre corps a besoin » presente les quatre categories de produits.
-   Comme sur la reference : bande de couleur pleine largeur — ici le « fond de
-   section » vert pale de la palette Navelie —, titre a gauche et lien « tout
+   Comme sur la reference, sans fond de couleur (retire a la demande) : titre a
+   gauche et lien « tout
    voir » a droite, quatre photos 2/3 jointes par un ecart de 2,4 % de la
    colonne, et le NOM DE LA CATEGORIE pose sur la photo, en haut a gauche. */
-.nat-univ-band{background:var(--pale);margin-top:var(--nat-space);padding:var(--nat-space) 0;}
+.nat-univ-band{background:none;margin-top:var(--nat-space);padding:0;}
 .nat-univ__head{display:flex;align-items:flex-end;justify-content:space-between;
   gap:20px;margin-bottom:clamp(18px, 1.8vw, 30px);}
 .nat-univ__title{font-family:var(--serif);font-weight:500;text-transform:none;
@@ -371,10 +372,16 @@
   transition:background .2s,color .2s;}
 .nat-band__btn:hover{background:#fff;color:var(--green-deep);}
 
-/* Rangee sociale : six visuels carres dans la colonne, ecart des cartes
-   produit. */
+/* « Suivez-nous » : bande de couleur pleine largeur (fond au choix dans
+   l'editeur : vert pale, beige ou aucun), six visuels dans la colonne, un peu
+   moins hauts que larges (5/4) pour une rangee plus compacte. */
+.nat-social-band > .nat-wrap{padding-top:clamp(36px, 3.4vw, 62px);padding-bottom:clamp(36px, 3.4vw, 62px);}
+.nat-social-band--pale{background:var(--pale);}
+.nat-social-band--beige{background:var(--beige, #F4EEE3);}
+.nat-social-band--none{background:none;}
+.nat-social-band--none > .nat-wrap{padding-top:0;}
 .nat-social{grid-template-columns:repeat(6,1fr);gap:var(--nat-gap-prod);margin-left:0;margin-right:0;}
-.nat-social__item{aspect-ratio:1/1;}
+.nat-social__item{aspect-ratio:5/4;}
 
 /* Fleches du rail : centrees sur le visuel (carte de (colonne - 4 ecarts) / 4,25,
    visuel au ratio 4/5, donc milieu a 5/8 de la largeur de carte). */
@@ -541,11 +548,11 @@ a.nat-promo__inner:hover .nat-promo__img,
 /* Bandeau de réassurance : les quatre arguments occupent toute la largeur de
    la colonne (le premier calé à gauche, le dernier à droite) au lieu de se
    tasser à gauche de leur quart. */
-.nat-reassure__inner{justify-content:space-between;gap:20px 32px;padding-top:24px;padding-bottom:24px;}
-.nat-reassure__item{flex:0 1 auto;min-width:0;gap:13px;}
-.nat-reassure__icon{font-size:20px;}
-.nat-reassure__title{font-size:var(--fs-base);}
-.nat-reassure__text{font-size:var(--fs-sm);}
+.nat-reassure__inner{justify-content:space-between;gap:20px 32px;padding-top:34px;padding-bottom:34px;}
+.nat-reassure__item{flex:0 1 auto;min-width:0;gap:15px;}
+.nat-reassure__icon{font-size:26px;}
+.nat-reassure__title{font-size:var(--fs-md);}
+.nat-reassure__text{font-size:14px;margin-top:2px;}
 
 /* Moyens de paiement : rendus par Shopify, donc toujours a jour. */
 .nat-pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -875,6 +882,14 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
   .nat-soon__input{flex:0 0 auto;width:100%;border-right:1px solid var(--green-deep);}
   .nat-soon__btn{margin-top:8px;}
 }
+
+/* --- 25. FAQ : rubriques ---------------------------------------------- */
+.nat-faq__group{margin:46px 0 8px;font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);
+  line-height:1.2;color:var(--green-deep);}
+.nat-faq__group:first-child{margin-top:0;}
+.nat-faq .nat-acc__body p{margin:0 0 10px;}
+.nat-faq .nat-acc__body p:last-child{margin-bottom:0;}
+.nat-faq .nat-acc__body a{color:var(--olive);text-decoration:underline;text-underline-offset:3px;}
 
 /* --- 22. Reprises responsives -------------------------------------------- */
 @media (max-width:1240px){
