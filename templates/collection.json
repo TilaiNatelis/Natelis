@@ -9,7 +9,7 @@
             "image": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
             "title": "Trouvez votre cure en 2 minutes",
             "text": "Quelques questions sur vos objectifs : nous composons la cure qui vous correspond.",
-            "cta": "Faire mon diagnostic",
+            "cta": "Créer ma cure",
             "link": "/pages/diagnostic",
             "position": 3,
             "span": "1",
@@ -17,7 +17,9 @@
           }
         }
       },
-      "block_order": ["promo_diag"],
+      "block_order": [
+        "promo_diag"
+      ],
       "settings": {
         "heading_font_name": "",
         "body_font_name": "",
@@ -40,5 +42,8 @@
       }
     }
   },
-  "order": ["main", "newsletter"]
+  "order": [
+    "main",
+    "newsletter"
+  ]
 }

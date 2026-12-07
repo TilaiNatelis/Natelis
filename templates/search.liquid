@@ -2,7 +2,53 @@
   Résultats de recherche, dans la même mise en page que les autres pages de
   liste (conteneur centré, bannière, grille de quatre colonnes) : les produits
   d'abord, puis les articles et pages trouvés.
+
+  PRÉCISION. La recherche Shopify de la boutique est « sémantique » : elle
+  lit aussi les descriptions et ramène des produits voisins (« vitamines »
+  renvoyait presque tout le catalogue). On ne garde donc que les résultats
+  dont le titre, la gamme, les tags ou le type contiennent CHAQUE mot de la
+  requête — en début de mot, sans accents, singulier ou pluriel, synonymes
+  compris (snippets/nat-search-syn). S'il n'y en a aucun, on montre les
+  résultats approchés de Shopify, annoncés comme tels.
 {%- endcomment -%}
+
+{%- comment -%} ---- 1. la requête, découpée en groupes de mots ---- {%- endcomment -%}
+{%- capture q_norm -%}{% render 'nat-norm', s: search.terms %}{%- endcapture -%}
+{%- capture syn_raw -%}{% render 'nat-search-syn' %}{%- endcapture -%}
+{%- assign syn_entries = syn_raw | strip | split: ';' -%}
+{%- assign stop = ' de la le les des du et ou pour a au aux en un une mon ma mes je j l avec sans sur par que qui plus moins me m se s ce cet cette ' -%}
+{%- assign groups = '' -%}
+{%- assign q_words = q_norm | split: ' ' -%}
+{%- for w in q_words -%}
+  {%- assign wpad = ' ' | append: w | append: ' ' -%}
+  {%- if w.size < 2 or stop contains wpad -%}{%- continue -%}{%- endif -%}
+  {%- assign st = w -%}
+  {%- if w.size > 3 -%}
+    {%- assign lastc = w | slice: -1 -%}
+    {%- if lastc == 's' or lastc == 'x' -%}{%- assign n1 = w.size | minus: 1 -%}{%- assign st = w | slice: 0, n1 -%}{%- endif -%}
+  {%- endif -%}
+  {%- assign members = st -%}
+  {%- for e in syn_entries -%}
+    {%- assign kv = e | split: '=' -%}
+    {%- assign k = kv[0] | strip -%}
+    {%- if k == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign hit = false -%}
+    {%- if st == k -%}
+      {%- assign hit = true -%}
+    {%- elsif k.size >= 4 -%}
+      {%- assign pre = st | slice: 0, k.size -%}
+      {%- if pre == k -%}{%- assign hit = true -%}{%- endif -%}
+    {%- endif -%}
+    {%- if hit == false and st.size >= 4 -%}
+      {%- assign kpre = k | slice: 0, st.size -%}
+      {%- if kpre == st -%}{%- assign hit = true -%}{%- endif -%}
+    {%- endif -%}
+    {%- if hit -%}{%- assign members = members | append: ' ' | append: kv[1] -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if groups == '' -%}{%- assign groups = members -%}{%- else -%}{%- assign groups = groups | append: '|' | append: members -%}{%- endif -%}
+{%- endfor -%}
+{%- assign group_list = groups | split: '|' -%}
+
 <div class="nat-wrap nat-wrap--season nat-list__top">
   <nav class="nat-list__crumbs" aria-label="Fil d'Ariane">
     <a href="{{ routes.root_url }}">Accueil</a> · <span>Recherche</span>
@@ -10,7 +56,7 @@
   <div class="nat-season-banner nat-season-banner--plain">
     <div class="nat-season-banner__body">
       <h1 class="nat-season-banner__title">Recherche</h1>
-      <form class="nat-psearch" action="{{ routes.search_url }}" method="get" role="search">
+      <form class="nat-psearch" action="{{ routes.search_url }}" method="get" role="search" data-nat-ps data-index-url="{{ routes.collections_url }}/all?view=nat-index">
         <label class="nat-visually-hidden" for="NatSearchPage">Rechercher</label>
         <input class="nat-psearch__input" id="NatSearchPage" type="search" name="q" value="{{ search.terms | escape }}"
                placeholder="Rechercher un complément, un objectif…" autocomplete="off">
@@ -23,38 +69,104 @@
 
 <div class="nat-cat-grid nat-list">
   {%- if search.performed -%}
-    {%- paginate search.results by 24 -%}
-      <div class="nat-list__bar">
-        <div class="nat-list__left">
-          <span class="nat-list__count">{{ search.results_count }} résultat{% if search.results_count > 1 %}s{% endif %} pour « {{ search.terms | escape }} »</span>
-        </div>
-      </div>
+    {%- paginate search.results by 50 -%}
+      {%- comment -%} ---- 2. tri des résultats : précis / approchés ---- {%- endcomment -%}
+      {%- assign n_strong = 0 -%}{%- assign n_weak = 0 -%}{%- assign n_all = 0 -%}
+      {%- assign n_posts = 0 -%}{%- assign n_posts_all = 0 -%}
+      {%- capture cards_strong -%}{%- endcapture -%}
+      {%- capture cards_weak -%}{%- endcapture -%}
+      {%- capture cards_all -%}{%- endcapture -%}
+      {%- capture posts_precise -%}{%- endcapture -%}
+      {%- capture posts_all -%}{%- endcapture -%}
 
-      {%- assign found_other = false -%}
-      <div class="nat-grid-4 nat-grid--products">
-        {%- for item in search.results -%}
-          {%- if item.object_type == 'product' -%}
-            {%- render 'product-card', product: item -%}
-          {%- else -%}
-            {%- assign found_other = true -%}
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}
+          {%- assign tags_j = item.tags | join: ' ' -%}
+          {%- capture hay_title -%} {% render 'nat-norm', s: item.title %} {%- endcapture -%}
+          {%- capture hay -%} {{ hay_title }} {% render 'nat-norm', s: item.metafields.custom.subtitle %} {% render 'nat-norm', s: tags_j %} {% render 'nat-norm', s: item.type %} {%- endcapture -%}
+        {%- else -%}
+          {%- assign tags_j = item.tags | join: ' ' -%}
+          {%- capture hay_title -%} {% render 'nat-norm', s: item.title %} {%- endcapture -%}
+          {%- capture hay -%} {{ hay_title }} {% render 'nat-norm', s: tags_j %} {%- endcapture -%}
+        {%- endif -%}
+        {%- assign hay = ' ' | append: hay -%}
+        {%- assign hay_title = ' ' | append: hay_title -%}
+
+        {%- assign ok = true -%}
+        {%- assign in_title = false -%}
+        {%- comment -%} sans mot significatif (« c », « de »…), tout résultat est gardé {%- endcomment -%}
+        {%- for g in group_list -%}
+          {%- assign ms = g | split: ' ' -%}
+          {%- assign gok = false -%}
+          {%- for m in ms -%}
+            {%- assign needle = ' ' | append: m -%}
+            {%- if hay contains needle -%}
+              {%- assign gok = true -%}
+              {%- if forloop.parentloop.first and hay_title contains needle -%}{%- assign in_title = true -%}{%- endif -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- unless gok -%}{%- assign ok = false -%}{%- break -%}{%- endunless -%}
+        {%- endfor -%}
+
+        {%- if item.object_type == 'product' -%}
+          {%- assign n_all = n_all | plus: 1 -%}
+          {%- capture card -%}{% render 'product-card', product: item %}{%- endcapture -%}
+          {%- capture cards_all -%}{{ cards_all }}{{ card }}{%- endcapture -%}
+          {%- if ok and in_title -%}
+            {%- assign n_strong = n_strong | plus: 1 -%}
+            {%- capture cards_strong -%}{{ cards_strong }}{{ card }}{%- endcapture -%}
+          {%- elsif ok -%}
+            {%- assign n_weak = n_weak | plus: 1 -%}
+            {%- capture cards_weak -%}{{ cards_weak }}{{ card }}{%- endcapture -%}
           {%- endif -%}
         {%- else -%}
-          <p class="nat-list__empty">Aucun résultat. Essayez un actif (« magnésium »), un objectif (« sommeil ») ou <a href="{{ routes.root_url }}pages/diagnostic">faites le diagnostic</a>.</p>
-        {%- endfor -%}
+          {%- capture post -%}
+            <a class="nat-post" href="{{ item.url }}">
+              <div class="nat-post__title">{{ item.title }}</div>
+              <div class="nat-post__excerpt">{{ item.content | strip_html | truncatewords: 16 }}</div>
+            </a>
+          {%- endcapture -%}
+          {%- assign n_posts_all = n_posts_all | plus: 1 -%}
+          {%- capture posts_all -%}{{ posts_all }}{{ post }}{%- endcapture -%}
+          {%- if ok -%}
+            {%- assign n_posts = n_posts | plus: 1 -%}
+            {%- capture posts_precise -%}{{ posts_precise }}{{ post }}{%- endcapture -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign n_precise = n_strong | plus: n_weak -%}
+      {%- assign approx = false -%}
+      {%- if n_precise == 0 and n_all > 0 -%}{%- assign approx = true -%}{%- endif -%}
+      {%- if n_posts == 0 -%}{%- assign posts_shown = posts_all -%}{%- assign n_posts_shown = n_posts_all -%}{%- else -%}{%- assign posts_shown = posts_precise -%}{%- assign n_posts_shown = n_posts -%}{%- endif -%}
+      {%- if approx -%}{%- assign n_shown = n_all -%}{%- else -%}{%- assign n_shown = n_precise -%}{%- endif -%}
+
+      <div class="nat-list__bar">
+        <div class="nat-list__left">
+          <span class="nat-list__count">
+            {%- if approx -%}
+              Aucun produit ne porte exactement « {{ search.terms | escape }} » : voici les plus proches.
+            {%- else -%}
+              {{ n_shown }} produit{% if n_shown > 1 %}s{% endif %} pour « {{ search.terms | escape }} »
+            {%- endif -%}
+          </span>
+        </div>
       </div>
 
-      {%- if found_other -%}
+      <div class="nat-grid-4 nat-grid--products">
+        {%- if approx -%}
+          {{ cards_all }}
+        {%- elsif n_precise > 0 -%}
+          {{ cards_strong }}{{ cards_weak }}
+        {%- else -%}
+          <p class="nat-list__empty">Aucun résultat. Essayez un actif (« magnésium »), un objectif (« sommeil ») ou <a href="{{ routes.root_url }}pages/diagnostic">créez votre cure</a>.</p>
+        {%- endif -%}
+      </div>
+
+      {%- if n_posts_shown > 0 -%}
         <h2 class="nat-search__sub">Articles et pages</h2>
-        <div class="nat-grid-3 nat-search__posts">
-          {%- for item in search.results -%}
-            {%- unless item.object_type == 'product' -%}
-              <a class="nat-post" href="{{ item.url }}">
-                <div class="nat-post__title">{{ item.title }}</div>
-                <div class="nat-post__excerpt">{{ item.content | strip_html | truncatewords: 16 }}</div>
-              </a>
-            {%- endunless -%}
-          {%- endfor -%}
-        </div>
+        <div class="nat-grid-3 nat-search__posts">{{ posts_shown }}</div>
       {%- endif -%}
 
       {%- if paginate.pages > 1 -%}

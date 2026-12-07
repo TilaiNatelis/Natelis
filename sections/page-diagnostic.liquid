@@ -146,7 +146,7 @@
     </div>
 
     <div class="nat-finder__result-actions">
-      <button type="button" class="nat-finder__ghost" data-action="restart">Refaire le diagnostic</button>
+      <button type="button" class="nat-finder__ghost" data-action="restart">Recommencer</button>
     </div>
     <p class="nat-finder__note">{{ section.settings.result_note }}</p>
   </div>
@@ -178,17 +178,32 @@
   ];
 
   // ---- objectifs ----
+  // Formulés comme ce que la personne cherche (« Mieux dormir »), et non comme
+  // une catégorie de produits (« Sommeil ») : OBJ à la première personne, pour
+  // les choix et les pastilles ; OBJ_VOUS pour les phrases du résultat.
   var OBJ = {
-    energie:      'Énergie & vitalité',
-    immunite:     'Défenses immunitaires',
-    sommeil:      'Sommeil',
-    stress:       'Stress & sérénité',
-    beaute:       'Peau, cheveux & ongles',
-    articulations:'Articulations & os',
-    digestion:    'Confort digestif',
-    coeur:        'Cœur, cerveau & vision',
-    feminin:      'Équilibre féminin',
-    silhouette:   'Drainage & silhouette'
+    energie:      'Être en meilleure forme',
+    immunite:     'Prendre soin de mes défenses',
+    sommeil:      'Mieux dormir',
+    stress:       'Être plus serein·e',
+    beaute:       'Améliorer ma peau, mes cheveux et mes ongles',
+    articulations:'Préserver mes articulations et mes os',
+    digestion:    'Mieux digérer',
+    coeur:        'Prendre soin de mon cœur et de mon cerveau',
+    feminin:      'Accompagner mon équilibre féminin',
+    silhouette:   'Me sentir plus léger·e'
+  };
+  var OBJ_VOUS = {
+    energie:      'être en meilleure forme',
+    immunite:     'prendre soin de vos défenses',
+    sommeil:      'mieux dormir',
+    stress:       'être plus serein·e',
+    beaute:       'améliorer votre peau, vos cheveux et vos ongles',
+    articulations:'préserver vos articulations et vos os',
+    digestion:    'mieux digérer',
+    coeur:        'prendre soin de votre cœur et de votre cerveau',
+    feminin:      'accompagner votre équilibre féminin',
+    silhouette:   'vous sentir plus léger·e'
   };
 
   // ---- table du catalogue ----
@@ -244,18 +259,18 @@
   // multi : plusieurs réponses ; max : plafond ; solo : réponse exclusive
   var QUESTIONS = [
     { key:'obj', name:'Objectifs', multi:true, max:4,
-      q:'Quels sont vos objectifs ?', hint:'Jusqu’à 4 choix. Le premier coché compte un peu plus.',
+      q:'Que souhaitez-vous en ce moment ?', hint:'Jusqu’à 4 choix. Le premier coché compte un peu plus.',
       options:[
-        {v:'energie',       label:'Énergie & vitalité',     note:'Coups de fatigue, manque de tonus'},
-        {v:'immunite',      label:'Défenses immunitaires',  note:'Passer l’hiver sereinement'},
-        {v:'sommeil',       label:'Sommeil',                note:'Endormissement, nuits courtes'},
-        {v:'stress',        label:'Stress & sérénité',      note:'Tension nerveuse, charge mentale'},
-        {v:'beaute',        label:'Peau, cheveux & ongles', note:'Éclat et fermeté'},
-        {v:'articulations', label:'Articulations & os',     note:'Souplesse et mobilité'},
-        {v:'digestion',     label:'Confort digestif',       note:'Transit, ballonnements'},
-        {v:'coeur',         label:'Cœur, cerveau & vision', note:'Les oméga 3 au quotidien'},
-        {v:'feminin',       label:'Équilibre féminin',      note:'Cycle, peau'},
-        {v:'silhouette',    label:'Drainage & silhouette',  note:'Sensation de légèreté'}
+        {v:'sommeil',       label:OBJ.sommeil,       note:'M’endormir plus facilement, des nuits plus calmes'},
+        {v:'energie',       label:OBJ.energie,       note:'Moins de coups de fatigue, plus de tonus'},
+        {v:'stress',        label:OBJ.stress,        note:'Moins de tension, une charge mentale plus légère'},
+        {v:'immunite',      label:OBJ.immunite,      note:'Passer l’hiver sereinement'},
+        {v:'beaute',        label:OBJ.beaute,        note:'Éclat, fermeté'},
+        {v:'articulations', label:OBJ.articulations, note:'Garder souplesse et mobilité'},
+        {v:'digestion',     label:OBJ.digestion,     note:'Transit, ballonnements'},
+        {v:'coeur',         label:OBJ.coeur,         note:'Les oméga 3 au quotidien, pour la vision aussi'},
+        {v:'feminin',       label:OBJ.feminin,       note:'Cycle, peau'},
+        {v:'silhouette',    label:OBJ.silhouette,    note:'Drainage, sensation de légèreté'}
       ]},
     { key:'gene', name:'Gênes', multi:true,
       q:'Qu’est-ce qui vous gêne en ce moment ?', hint:'Plusieurs réponses possibles.',
@@ -436,7 +451,7 @@
     var qG = QUESTIONS[1], qV = QUESTIONS[2];
     var gTxt = genes.filter(function(v){ return v!=='rien'; });
     var vTxt = vie.filter(function(v){ return v!=='rien'; });
-    var recap = (firstName ? firstName + ', vos' : 'Vos') + ' priorités : ' + joinFr(objs.map(function(k){ return lower(OBJ[k]); })) + '.';
+    var recap = (firstName ? firstName + ', vous' : 'Vous') + ' souhaitez ' + joinFr(objs.map(function(k){ return OBJ_VOUS[k]; })) + '.';
     if(gTxt.length) recap += ' Ce qui vous gêne : ' + joinFr(labels(qG, gTxt).map(lower)) + '.';
     if(vTxt.length) recap += ' Au quotidien : ' + joinFr(labels(qV, vTxt).map(lower)) + '.';
     $('[data-el="recRecap"]').textContent = recap;
@@ -512,7 +527,7 @@
       ? 'Choisis pour vos objectifs parmi nos formules. Chaque boîte indique sa durée ; une cure se suit en général un à trois mois.'
       : '';
     if(missing.length){
-      sub += (sub ? ' ' : '') + 'Pour ' + joinFr(missing.map(function(k){ return '« ' + lower(OBJ[k]) + ' »'; })) +
+      sub += (sub ? ' ' : '') + 'Pour ' + joinFr(missing.map(function(k){ return '« ' + OBJ_VOUS[k] + ' »'; })) +
              ', nous n’avons pas de formule compatible avec vos réponses' + (has('vie','nofish') || has('vie','vegan') ? ' (régime alimentaire)' : '') + '.';
     }
     $('[data-el="cureSub"]').textContent = sub;
@@ -524,7 +539,7 @@
       var p = x.p;
       var why = Object.keys(x.info.obj).filter(function(k){ return W[k] > 0; })
                       .sort(function(a,b){ return (W[b]*x.info.obj[b]) - (W[a]*x.info.obj[a]); })
-                      .map(function(k){ return OBJ[k]; });
+                      .map(function(k){ return OBJ_VOUS[k]; });
       var el = document.createElement('div'); el.className = 'nat-cure-item';
       el.innerHTML =
         '<a class="nat-cure-item__media" href="'+esc(p.url)+'">'+(p.img ? '<img src="'+esc(p.img)+'" alt="">' : '')+'</a>'+
@@ -614,17 +629,17 @@
 
 {% schema %}
 {
-  "name": "Page Diagnostic",
+  "name": "Page Ma cure",
   "settings": [
       { "type": "header", "content": "Polices (cette section)" },
       { "type": "select", "id": "heading_font_name", "label": "Police des titres", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Cormorant Garamond","label":"Cormorant Garamond"},{"value":"Playfair Display","label":"Playfair Display"},{"value":"EB Garamond","label":"EB Garamond"},{"value":"Lora","label":"Lora"},{"value":"Marcellus","label":"Marcellus"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Mulish","label":"Mulish"},{"value":"Raleway","label":"Raleway"}] },
       { "type": "select", "id": "body_font_name", "label": "Police du texte", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Mulish","label":"Mulish"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Nunito Sans","label":"Nunito Sans"},{"value":"Work Sans","label":"Work Sans"},{"value":"Inter","label":"Inter"},{"value":"Raleway","label":"Raleway"},{"value":"Lora","label":"Lora"}] }
     ,
     { "type": "header", "content": "Introduction" },
-    { "type": "text", "id": "intro_eyebrow", "label": "Sur-titre", "default": "Diagnostic personnalisé" },
+    { "type": "text", "id": "intro_eyebrow", "label": "Sur-titre", "default": "Ma cure" },
     { "type": "text", "id": "intro_title", "label": "Titre", "default": "Composons votre cure ensemble" },
     { "type": "textarea", "id": "intro_text", "label": "Texte d'intro", "default": "Cinq questions sur vos objectifs, ce qui vous gêne et votre quotidien — plusieurs réponses possibles. Nous en tirons une cure précise : quels compléments, et à quel moment les prendre." },
-    { "type": "text", "id": "start_label", "label": "Bouton de démarrage", "default": "Commencer le diagnostic" },
+    { "type": "text", "id": "start_label", "label": "Bouton de démarrage", "default": "Composer ma cure" },
     { "type": "textarea", "id": "intro_note", "label": "Mention sous le bouton", "default": "Environ 1 minute. Aucune donnée n'est enregistrée : votre cure est calculée directement dans votre navigateur." },
     { "type": "header", "content": "Résultat" },
     { "type": "textarea", "id": "result_note", "label": "Mention sous le résultat", "default": "Cette recommandation est établie à partir de vos réponses et ne remplace pas un avis médical. Ne dépassez pas la dose journalière indiquée sur chaque produit. En cas de grossesse, d'allaitement, de traitement en cours ou de doute, demandez conseil à un professionnel de santé." },
@@ -640,6 +655,6 @@
     { "type": "header", "content": "Réglages" },
     { "type": "collection", "id": "collection", "label": "Collection source (produits recommandés)", "info": "Par défaut « Tous nos compléments ». Seuls les produits publiés et disponibles sont proposés." }
   ],
-  "presets": [ { "name": "Page Diagnostic" } ]
+  "presets": [ { "name": "Page Ma cure" } ]
 }
 {% endschema %}

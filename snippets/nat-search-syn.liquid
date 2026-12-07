@@ -1,0 +1,12 @@
+{%- comment -%}
+  Synonymes de la recherche — SOURCE UNIQUE, lue à la fois par la page de
+  résultats (templates/search.liquid) et par la recherche prédictive
+  (assets/natelis-search.js, via l'index templates/collection.nat-index.liquid).
+
+  Format : clé=mots;clé=mots;…  tout en minuscules, sans accents.
+  Une requête profite d'une entrée quand son mot (au singulier) est égal à la
+  clé, commence par la clé (clés d'au moins 4 lettres), ou — pendant la
+  saisie — en est le début. Les mots ajoutés sont cherchés en début de mot
+  dans le titre, la gamme, les tags et le type des produits.
+{%- endcomment -%}
+dorm=sommeil endormissement;endorm=sommeil endormissement;insomni=sommeil endormissement;nuit=sommeil;reveil=sommeil;sommeil=sommeil endormissement;fatigu=fatigue energie tonus vitalite;forme=energie vitalite tonus;tonus=tonus energie vitalite;energi=energie vitalite tonus;vitalit=vitalite energie;stres=stress serenite;anxi=stress serenite;angoiss=stress serenite;calm=serenite detente;zen=serenite detente;detent=detente serenite;seren=serenite stress;humeur=serenite equilibre;peau=peau beaute;ride=anti eclat beaute;eclat=eclat beaute;beaut=beaute eclat peau;cheveu=cheveux;ongle=ongles;articul=articulations cartilages;genou=articulations cartilages;cartilag=cartilages articulations;os=os ossature;muscl=muscles;sport=muscles articulations energie;immun=immunite;defens=immunite;rhum=immunite;hiver=immunite;digest=digestion digestif;ventre=digestion digestif;ballon=digestion digestif;transit=digestion digestif;intestin=digestion digestif ferments;probiot=ferments digestion;minc=silhouette metabolisme drainage;poids=silhouette metabolisme;maigr=silhouette metabolisme;silhouet=silhouette metabolisme;drain=drainage draineur;soleil=solaire bronzage;bronz=bronzage solaire;cardi=coeur;memoir=cerveau;concentr=cerveau;yeux=vision;vue=vision;femme=femmes;regle=femmes cyclique;cycl=cyclique femmes;menopaus=femmes;vegetal=vegan vegetale;vit=vitamine;collag=collagene;magnes=magnesium

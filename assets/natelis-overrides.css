@@ -41,6 +41,8 @@
     20. Navigation de saison, accessibilite
     21. Diagnostic : choix multiples
     22. Reprises responsives
+    23. Recherche predictive
+    24. Page d'attente (mot de passe)
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -62,6 +64,9 @@
   --nat-col:min(var(--nat-colmax), 100% - 2 * var(--nat-side));
   --nat-colw:min(var(--nat-colmax), 100vw - 2 * var(--nat-side));  /* pour les calculs */
   --nat-edge:max(var(--nat-side), (100% - var(--nat-colmax)) / 2);
+  /* meme bord, rapporte a la fenetre : pour les elements dont le parent n'est
+     pas pleine largeur (panneaux d'une grille bord a bord) */
+  --nat-edge-vw:max(var(--nat-side), (100vw - var(--nat-colmax)) / 2);
   --nat-gutter:var(--nat-side);
   --nat-space:clamp(44px, 4.2vw, 80px);  /* respiration entre deux blocs */
   --nat-gap-prod:8px;                    /* 3,5 / 605 de la colonne */
@@ -152,10 +157,11 @@
 
 /* --- 4. Univers ----------------------------------------------------------- */
 /* « Ce dont votre corps a besoin » presente les quatre categories de produits.
-   Comme sur la reference : bande gris clair, titre a gauche et lien « tout
+   Comme sur la reference : bande de couleur pleine largeur — ici le « fond de
+   section » vert pale de la palette Navelie —, titre a gauche et lien « tout
    voir » a droite, quatre photos 2/3 jointes par un ecart de 2,4 % de la
    colonne, et le NOM DE LA CATEGORIE pose sur la photo, en haut a gauche. */
-.nat-univ-band{background:#F1F1EE;margin-top:var(--nat-space);padding:var(--nat-space) 0;}
+.nat-univ-band{background:var(--pale);margin-top:var(--nat-space);padding:var(--nat-space) 0;}
 .nat-univ__head{display:flex;align-items:flex-end;justify-content:space-between;
   gap:20px;margin-bottom:clamp(18px, 1.8vw, 30px);}
 .nat-univ__title{font-family:var(--serif);font-weight:500;text-transform:none;
@@ -327,11 +333,16 @@
 .nat-section-head .nat-link:hover,.nat-univ__all:hover{background:none;color:var(--olive);}
 
 /* --- 10. Bandes et rangees de l'accueil ----------------------------------- */
-/* Duo d'offres : deux panneaux dans la colonne, separes par l'ecart des
-   cartes. Ils ne vont plus d'un bord a l'autre. */
-.nat-offres{box-sizing:border-box;width:var(--nat-col);margin:var(--nat-space) auto 0;
-  grid-template-columns:1fr 1fr;gap:var(--nat-gap-card);}
-.nat-offre{min-height:0;aspect-ratio:8/7;}
+/* Duo d'offres (« Trouvez votre cure » et « La selection d'hiver ») : la SEULE
+   bande de contenu qui va d'un bord a l'autre, pour rompre le rythme de la
+   colonne. Les photos sont jointives ; les cartes blanches, elles, restent
+   alignees sur les bords de la colonne. */
+.nat-offres{box-sizing:border-box;width:100%;margin:var(--nat-space) 0 0;
+  grid-template-columns:1fr 1fr;gap:0;}
+.nat-offre{min-height:0;aspect-ratio:4/3;}
+.nat-offre:first-child{padding-left:var(--nat-edge-vw);justify-content:flex-start;}
+.nat-offre:last-child{padding-right:var(--nat-edge-vw);justify-content:flex-end;}
+.nat-offre__card{max-width:600px;}
 
 /* Bande editoriale : photo pleine largeur, texte centre par-dessus. */
 .nat-band{position:relative;display:flex;align-items:center;justify-content:center;
@@ -526,6 +537,15 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-cart__eta{font-size:var(--fs-xs);color:var(--green-deep);text-align:center;margin:12px 0 0;}
 .nat-cart__eta:empty{display:none;}
 .nat-cart__reassure{text-align:center;font-size:11.5px;color:#9a8b6c;margin:12px 0 0;}
+
+/* Bandeau de réassurance : les quatre arguments occupent toute la largeur de
+   la colonne (le premier calé à gauche, le dernier à droite) au lieu de se
+   tasser à gauche de leur quart. */
+.nat-reassure__inner{justify-content:space-between;gap:20px 32px;padding-top:24px;padding-bottom:24px;}
+.nat-reassure__item{flex:0 1 auto;min-width:0;gap:13px;}
+.nat-reassure__icon{font-size:20px;}
+.nat-reassure__title{font-size:var(--fs-base);}
+.nat-reassure__text{font-size:var(--fs-sm);}
 
 /* Moyens de paiement : rendus par Shopify, donc toujours a jour. */
 .nat-pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -732,11 +752,12 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
 .nat-qual__cta{margin-top:30px;}
 
 /* --- 20. Navigation de saison, accessibilité ---------------------------- */
-/* L'entrée de saison (« Sélection d'hiver ») garde la pastille de l'ancienne
-   entrée d'automne, sous un nom de classe qui ne dépend plus de la saison. */
-.nat-nav__item--saison{background:var(--beige-gold);color:var(--autumn-deep);font-weight:600;
+/* L'entrée de saison (« Sélection d'hiver ») : pastille aux couleurs de
+   l'hiver — bleu givré, texte bleu nuit —, et non plus le beige de l'automne.
+   Les deux teintes se règlent dans Paramètres du thème > Couleurs. */
+.nat-nav__item--saison{background:var(--winter, #DDE7EE);color:var(--winter-deep, #29475A);font-weight:600;
   padding:0 21px;margin:0;border-radius:0;letter-spacing:.01em;box-shadow:none;}
-.nat-nav__item--saison:hover,.nat-nav__item--saison.is-active{background:#dccdb2;color:var(--autumn-deep);box-shadow:none;}
+.nat-nav__item--saison:hover,.nat-nav__item--saison.is-active{background:var(--winter-hover, #CCDBE5);color:var(--winter-deep, #29475A);box-shadow:none;}
 /* Tiroirs (panier, menu mobile) : fermés, ils attendent hors champ, mais leur
    ombre de 40px débordait dans la page et grisait les deux bords de chaque
    écran. L'ombre n'existe plus que tiroir ouvert ; fermé, le tiroir est aussi
@@ -763,6 +784,97 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
 .nat-cure-item__sub{font-size:var(--fs-sm);color:var(--brown);margin:4px 0 0;}
 .nat-cure-item__usage{font-size:var(--fs-xs);line-height:1.55;color:#9a8b6c;margin:10px 0 0;}
 .nat-ritual--3{grid-template-columns:repeat(3,1fr);}
+
+/* --- 23. Recherche prédictive ------------------------------------------ */
+/* Panneau sous le champ (en-tête et page de recherche), rempli par
+   assets/natelis-search.js : produits avec vignette et prix, univers et
+   pages, conseils, puis « Voir tous les résultats ». */
+.nat-search,.nat-psearch{position:relative;}
+.nat-search input::placeholder{color:#9a8b6c;}
+.nat-season-banner--plain{overflow:visible;}
+.nat-ps{position:absolute;top:calc(100% + 10px);left:0;z-index:80;box-sizing:border-box;
+  width:min(600px, calc(100vw - 32px));max-height:min(72vh, 640px);overflow:auto;
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  box-shadow:0 18px 50px rgba(12,17,14,.16);padding:8px 0 10px;text-align:left;
+  font-family:var(--sans);color:var(--green-deep);}
+.nat-ps[hidden]{display:none;}
+.nat-psearch .nat-ps{width:100%;}
+.nat-ps__label{margin:12px 18px 6px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--olive-light);}
+.nat-ps__item{display:flex;align-items:center;gap:14px;padding:8px 18px;color:var(--green-deep);
+  text-decoration:none;line-height:1.3;}
+.nat-ps__item:hover,.nat-ps__item.is-active{background:var(--pale);}
+.nat-ps__thumb{flex:none;width:52px;height:52px;border-radius:4px;overflow:hidden;background:#F4F3F1;}
+.nat-ps__thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.nat-ps__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.nat-ps__name{font-size:var(--fs-base);font-weight:500;}
+.nat-ps__name mark{background:none;color:inherit;font-weight:800;}
+.nat-ps__sub,.nat-ps__meta{font-size:var(--fs-sm);color:var(--brown);}
+.nat-ps__item:not(.nat-ps__item--prod) .nat-ps__meta{margin-left:auto;}
+.nat-ps__price{flex:none;font-size:var(--fs-base);font-weight:700;}
+.nat-ps__chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 8px;}
+.nat-ps__chip{border:1px solid var(--border);border-radius:999px;background:#fff;padding:7px 14px;
+  font-family:var(--sans);font-size:var(--fs-sm);color:var(--green-deep);cursor:pointer;}
+.nat-ps__chip:hover{border-color:var(--olive-light);background:var(--pale);}
+.nat-ps__empty{margin:10px 18px 4px;font-size:var(--fs-sm);color:var(--brown);}
+.nat-ps__all{margin:8px 0 0;padding:14px 18px 6px;border-top:1px solid var(--border);
+  font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+
+/* --- 24. Page d'attente (boutique protégée par mot de passe) ----------- */
+/* Panneau de texte et photo à parts égales, comme le carré d'inscription ;
+   décompte en quatre cases, formulaire d'une ligne, puis l'aperçu des
+   univers (mêmes tuiles que l'accueil) et la bande de réassurance. */
+.nat-soon{display:grid;grid-template-columns:1fr 1fr;min-height:min(100vh, 900px);background:#fff;}
+.nat-soon__panel{display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(40px, 5vw, 90px) clamp(24px, 6vw, 110px);}
+.nat-soon__logo img{display:block;height:clamp(38px, 3.2vw, 52px);width:auto;}
+.nat-soon__logo .nat-logo-text{font-size:clamp(38px, 3.4vw, 54px);}
+.nat-soon__eyebrow{margin:clamp(28px, 3vw, 46px) 0 0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--olive-light);}
+.nat-soon__title{margin:12px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(34px, 3.4vw, 54px);
+  line-height:1.06;color:var(--green-deep);}
+.nat-soon__text{max-width:520px;margin:18px 0 0;font-size:var(--fs-md);line-height:1.65;color:var(--brown-dark);}
+.nat-soon__count{display:flex;gap:10px;margin:30px 0 0;}
+.nat-soon__count[hidden]{display:none;}
+.nat-soon__unit{min-width:84px;padding:14px 10px 11px;background:var(--pale);text-align:center;}
+.nat-soon__unit span{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(30px, 2.5vw, 42px);
+  line-height:1;color:var(--green-deep);font-variant-numeric:tabular-nums;}
+.nat-soon__unit small{display:block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--olive-light);}
+.nat-soon__done{margin:30px 0 0;font-family:var(--serif);font-size:var(--fs-xl);color:var(--green-deep);}
+.nat-soon__form{margin:30px 0 0;max-width:500px;}
+.nat-soon__row{display:flex;}
+.nat-soon__input{flex:1;min-width:0;height:52px;padding:0 18px;border:1px solid var(--green-deep);border-right:0;
+  border-radius:0!important;background:#fff;font-family:var(--sans);font-size:var(--fs-base);color:var(--green-deep);}
+.nat-soon__input:focus{outline:2px solid var(--olive);outline-offset:-2px;}
+.nat-soon__btn{flex:none;height:52px;padding:0 26px;border:1px solid var(--green-deep);background:var(--green-deep);
+  color:#fff;font-family:var(--sans);font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;transition:background .15s;}
+.nat-soon__btn:hover{background:var(--olive);}
+.nat-soon__ok{margin:0;padding:14px 18px;background:var(--pale);font-weight:600;color:var(--green-deep);}
+.nat-soon__err{margin:10px 0 0;font-size:var(--fs-sm);color:var(--terra);}
+.nat-soon__legal{max-width:500px;margin:12px 0 0;font-size:var(--fs-xs);line-height:1.5;color:var(--brown);}
+.nat-soon__media{position:relative;min-height:420px;background:var(--pale);}
+.nat-soon__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.nat-soon__cats{padding:var(--nat-space) 0;}
+.nat-soon__catstitle{margin:0 0 clamp(18px, 1.8vw, 30px);}
+.nat-soon__staff{padding:22px var(--nat-side) 28px;text-align:center;font-size:var(--fs-sm);color:var(--brown);}
+.nat-soon__staff summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.nat-soon__staffrow{display:flex;justify-content:center;gap:8px;margin-top:12px;}
+.nat-soon__staffrow input{height:40px;padding:0 14px;border:1px solid var(--border);font-family:var(--sans);}
+.nat-soon__staffrow button{height:40px;padding:0 18px;border:1px solid var(--green-deep);background:#fff;
+  color:var(--green-deep);font-family:var(--sans);font-weight:600;cursor:pointer;}
+.nat-soon__copy{margin:14px 0 0;font-size:var(--fs-xs);}
+@media (max-width:900px){
+  .nat-soon{grid-template-columns:1fr;min-height:0;}
+  .nat-soon__media{order:-1;min-height:240px;}
+  .nat-soon__unit{flex:1;min-width:0;}
+}
+@media (max-width:560px){
+  .nat-soon__row{flex-direction:column;}
+  .nat-soon__input{border-right:1px solid var(--green-deep);}
+  .nat-soon__btn{margin-top:8px;}
+}
 
 /* --- 22. Reprises responsives -------------------------------------------- */
 @media (max-width:1240px){
@@ -798,6 +910,9 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
   .nat-univ__head,.nat-section-head{flex-direction:row;align-items:flex-end;gap:14px;}
   .nat-univ__grid,.nat-valeurs,.nat-qual__grid{grid-template-columns:repeat(2,1fr);}
   .nat-offres{grid-template-columns:1fr;}
+  .nat-offre,.nat-offre:first-child,.nat-offre:last-child{padding-left:var(--nat-side);
+    padding-right:var(--nat-side);justify-content:center;}
+  .nat-offre__card{max-width:none;}
   .nat-crail__track > .nat-ccard{flex-basis:calc((100% - var(--nat-gap-card)) / 2.15);}
   .nat-crail__arrow{top:calc((var(--nat-colw) - var(--nat-gap-card)) / 2.15 * .625);}
   .nat-offers__inner{padding:18px 0 24px;}
@@ -836,6 +951,8 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
   .nat-suivi__step{padding:28px 0 0;}
   .nat-suivi__step::before{right:auto;width:7px;}
   .nat-qual__grid{gap:26px 12px;margin-top:28px;}
+  .nat-reassure__inner{justify-content:flex-start;gap:16px 14px;}
+  .nat-reassure__item{flex:1 1 calc(50% - 14px);}
   .nat-press__sources{gap:22px 36px;}
   .nat-press__src::after{width:10px;}
   .nat-press__src.is-active::after{width:34px;}

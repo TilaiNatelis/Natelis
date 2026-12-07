@@ -1,0 +1,20 @@
+{%- comment -%}
+  Normalise un texte pour la recherche : minuscules, sans accents, ponctuation
+  remplacée par des espaces. Même règle que norm() dans assets/natelis-search.js.
+  Usage : {% capture x %}{% render 'nat-norm', s: texte %}{% endcapture %}
+{%- endcomment -%}
+{%- liquid
+  assign n = s | append: '' | strip_newlines | downcase
+  assign n = n | replace: 'œ', 'oe' | replace: 'æ', 'ae'
+  assign n = n | replace: 'é', 'e' | replace: 'è', 'e' | replace: 'ê', 'e' | replace: 'ë', 'e'
+  assign n = n | replace: 'à', 'a' | replace: 'â', 'a' | replace: 'ä', 'a' | replace: 'á', 'a'
+  assign n = n | replace: 'î', 'i' | replace: 'ï', 'i' | replace: 'í', 'i'
+  assign n = n | replace: 'ô', 'o' | replace: 'ö', 'o' | replace: 'ó', 'o'
+  assign n = n | replace: 'ù', 'u' | replace: 'û', 'u' | replace: 'ü', 'u' | replace: 'ú', 'u'
+  assign n = n | replace: 'ç', 'c' | replace: 'ñ', 'n' | replace: 'ÿ', 'y'
+  assign n = n | replace: '’', ' ' | replace: "'", ' ' | replace: '-', ' ' | replace: '—', ' ' | replace: '–', ' '
+  assign n = n | replace: '&', ' ' | replace: ',', ' ' | replace: '.', ' ' | replace: '/', ' ' | replace: '+', ' '
+  assign n = n | replace: '(', ' ' | replace: ')', ' ' | replace: ':', ' ' | replace: ';', ' ' | replace: '«', ' ' | replace: '»', ' '
+  assign n = n | replace: '!', ' ' | replace: '?', ' ' | replace: '"', ' ' | replace: '®', ' ' | replace: '·', ' ' | replace: '%', ' '
+  echo n
+-%}

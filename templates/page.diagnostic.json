@@ -5,10 +5,10 @@
       "settings": {
         "heading_font_name": "",
         "body_font_name": "",
-        "intro_eyebrow": "Diagnostic personnalisé",
+        "intro_eyebrow": "Ma cure",
         "intro_title": "Composons votre cure ensemble",
         "intro_text": "Cinq questions sur vos objectifs, ce qui vous gêne et votre quotidien — plusieurs réponses possibles. Nous en tirons une cure précise : quels compléments, et à quel moment les prendre.",
-        "start_label": "Commencer le diagnostic",
+        "start_label": "Composer ma cure",
         "intro_note": "Environ 1 minute. Aucune donnée n'est enregistrée : votre cure est calculée directement dans votre navigateur.",
         "result_note": "Cette recommandation est établie à partir de vos réponses et ne remplace pas un avis médical. Ne dépassez pas la dose journalière indiquée sur chaque produit. En cas de grossesse, d'allaitement, de traitement en cours ou de doute, demandez conseil à un professionnel de santé.",
         "faq_url": "",

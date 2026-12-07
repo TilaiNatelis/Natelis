@@ -33,7 +33,7 @@
   {%- endfor -%}
 </div>
 
-<!-- composer sa routine + diagnostic -->
+<!-- composer sa routine + ma cure -->
 <div class="nat-wrap" style="padding-top:56px;padding-bottom:56px;">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;box-shadow:0 1px 16px rgba(12,17,14,.07);">
     {%- if section.settings.image != blank -%}{%- assign cons_img = section.settings.image | image_url: width: 1000 -%}{%- else -%}{%- assign cons_img = 'prov-lavande.jpg' | asset_url -%}{%- endif -%}
@@ -48,7 +48,7 @@
         {%- endfor -%}
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;">
-        <a class="nat-btn" href="{{ section.settings.diag_url | default: '/pages/diagnostic' }}">Faire mon diagnostic</a>
+        <a class="nat-btn" href="{{ section.settings.diag_url | default: '/pages/diagnostic' }}">Créer ma cure</a>
         <a class="nat-btn nat-btn--outline" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Consulter la FAQ</a>
       </div>
     </div>
@@ -146,7 +146,7 @@
     { "type": "blog", "id": "blog", "label": "Blog des conseils", "info": "Chaque rayon puise ses articles dans ce blog, filtré par thématique." },
     { "type": "header", "content": "Bloc routine" },
     { "type": "image_picker", "id": "image", "label": "Image routine" },
-    { "type": "url", "id": "diag_url", "label": "Lien diagnostic" },
+    { "type": "url", "id": "diag_url", "label": "Lien « Ma cure »" },
     { "type": "url", "id": "faq_url", "label": "Lien FAQ" }
   ],
   "blocks": [

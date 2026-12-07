@@ -21,6 +21,8 @@
       { "type": "color", "id": "color_brown", "label": "Texte secondaire (brun)", "default": "#7B6C50" },
       { "type": "color", "id": "color_logo", "label": "Logo texte", "default": "#4F7A1F" },
       { "type": "header", "content": "Saison & alertes" },
+      { "type": "color", "id": "color_winter", "label": "Hiver : fond de la pastille « Sélection d'hiver »", "default": "#DDE7EE" },
+      { "type": "color", "id": "color_winter_text", "label": "Hiver : texte de la pastille", "default": "#29475A" },
       { "type": "color", "id": "color_autumn", "label": "Automne", "default": "#B5651D" },
       { "type": "color", "id": "color_terra", "label": "Alerte (terracotta)", "default": "#9a3b2e" },
       { "type": "color", "id": "color_border", "label": "Bordures", "default": "#ECE4D6" }

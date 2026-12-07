@@ -64,6 +64,9 @@
       --brown: {{ settings.color_brown | default: '#7B6C50' }};
       --autumn: {{ settings.color_autumn | default: '#B5651D' }};
       --terra: {{ settings.color_terra | default: '#9a3b2e' }};
+      --winter: {{ settings.color_winter | default: '#DDE7EE' }};
+      --winter-deep: {{ settings.color_winter_text | default: '#29475A' }};
+      --winter-hover: {{ settings.color_winter | default: '#DDE7EE' | color_darken: 6 }};
       --border: {{ settings.color_border | default: '#ECE4D6' }};
       --serif: "{{ hfont }}", Georgia, serif;
       --sans: "{{ bfont }}", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -90,6 +93,7 @@
   {% section 'footer' %}
   {% section 'popup-welcome' %}
   {% render 'cart-drawer' %}
+  <script src="{{ 'natelis-search.js' | asset_url }}" defer></script>
 
 </body>
 </html>

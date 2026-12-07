@@ -15,7 +15,7 @@
       {%- assign t = link.title | downcase -%}
       {%- comment -%} entrée de saison mise en avant : « Sélection d'hiver », d'automne… {%- endcomment -%}
       {%- if t contains 'hiver' or t contains 'automne' or t contains 'saison' -%}{%- assign cls = 'nat-nav__item nat-nav__item--saison' -%}
-      {%- elsif t contains 'diagnostic' -%}{%- assign cls = 'nat-nav__item nat-nav__item--diag' -%}
+      {%- elsif t contains 'diagnostic' or t contains 'ma cure' or link.url contains '/pages/diagnostic' -%}{%- assign cls = 'nat-nav__item nat-nav__item--diag' -%}
       {%- else -%}{%- assign cls = 'nat-nav__item' -%}{%- endif -%}
 
       {%- comment -%}
@@ -86,7 +86,7 @@
       <a class="nat-nav__item" href="{{ routes.root_url }}collections/nouveautes">Nouveautés</a>
       <a class="nat-nav__item" href="{{ routes.all_products_collection_url }}">Produits</a>
       <a class="nat-nav__item" href="{{ routes.root_url }}pages/conseils">Conseils</a>
-      <a class="nat-nav__item nat-nav__item--diag" href="{{ routes.root_url }}pages/diagnostic">Diagnostic</a>
+      <a class="nat-nav__item nat-nav__item--diag" href="{{ routes.root_url }}pages/diagnostic">Ma cure</a>
     {%- endfor -%}
   </div>
 </nav>

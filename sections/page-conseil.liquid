@@ -47,7 +47,7 @@
 <!-- en-tête -->
 <div style="background:var(--pale);">
   <div style="max-width:920px;margin:0 auto;padding:64px 48px 56px;text-align:center;">
-    <div class="nat-eyebrow" style="letter-spacing:.28em;">Le guide Natélis · {{ sub }}</div>
+    <div class="nat-eyebrow" style="letter-spacing:.28em;">Le guide Navélie · {{ sub }}</div>
     <h1 class="nat-serif" style="font-size:54px;line-height:1.04;margin:16px 0 0;">{{ page.title }}</h1>
     <p style="font-size:16.5px;line-height:1.7;color:var(--green-text);margin:16px auto 0;max-width:600px;">{{ intro }}</p>
   </div>
@@ -107,12 +107,12 @@
   <div class="nat-conseil-cta">
     <div class="nat-conseil-cta__media" style="background-image:url('{{ hero_src }}');"></div>
     <div class="nat-conseil-cta__body">
-      <p class="nat-section-head__eyebrow">Le guide Natélis</p>
+      <p class="nat-section-head__eyebrow">Le guide Navélie</p>
       <h2 class="nat-serif" style="font-size:34px;line-height:1.1;margin:0 0 12px;">Explorer tous nos conseils</h2>
       <p style="font-size:15px;line-height:1.7;color:var(--brown-dark);margin:0 0 24px;max-width:460px;">Immunité, sommeil, beauté, énergie, terroir : retrouvez l'ensemble de nos articles, classés par thématique.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a class="nat-btn" href="{{ section.settings.all_url | default: '/pages/conseils' }}">Tous nos conseils</a>
-        <a class="nat-btn nat-btn--outline" href="{{ section.settings.diag_url | default: '/pages/diagnostic' }}">Faire mon diagnostic</a>
+        <a class="nat-btn nat-btn--outline" href="{{ section.settings.diag_url | default: '/pages/diagnostic' }}">Créer ma cure</a>
       </div>
     </div>
   </div>
@@ -169,7 +169,7 @@
     { "type": "header", "content": "Bas de page" },
     { "type": "image_picker", "id": "hero_image", "label": "Image du bloc de renvoi" },
     { "type": "url", "id": "all_url", "label": "Lien « Tous nos conseils »" },
-    { "type": "url", "id": "diag_url", "label": "Lien diagnostic" }
+    { "type": "url", "id": "diag_url", "label": "Lien « Ma cure »" }
   ]
 }
 {% endschema %}

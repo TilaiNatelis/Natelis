@@ -1,0 +1,45 @@
+{%- layout none -%}
+{%- comment -%}
+  Index de la recherche prédictive : /collections/all?view=nat-index
+  Chargé une seule fois, à la première frappe dans un champ de recherche, puis
+  filtré dans le navigateur (assets/natelis-search.js). Clés courtes pour
+  rester léger : t titre, u lien, i vignette, p prix, d « dès », s gamme,
+  g tags, y type.
+{%- endcomment -%}
+{%- capture syn -%}{% render 'nat-search-syn' %}{%- endcapture -%}
+{%- paginate collection.products by 50 -%}
+{"syn":{{ syn | strip | json }},
+"products":[
+{%- for p in collection.products -%}
+  {%- assign sub = p.metafields.custom.subtitle | default: p.type -%}
+  {%- if p.featured_image != blank -%}{%- assign img = p.featured_image | image_url: width: 160 -%}{%- else -%}{%- assign img = '' -%}{%- endif -%}
+  {"t":{{ p.title | json }},"u":{{ p.url | json }},"i":{{ img | json }},"p":{{ p.price | money | strip_html | json }},"d":{{ p.price_varies | json }},"s":{{ sub | json }},"g":{{ p.tags | join: ' ' | json }},"y":{{ p.type | json }}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+],
+"collections":[
+{%- assign first = true -%}
+{%- for c in collections -%}
+  {%- if c.handle == 'all' or c.handle == 'frontpage' or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+  {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+  {"t":{{ c.title | json }},"u":{{ c.url | json }},"n":{{ c.products_count }}}
+{%- endfor -%}
+],
+"articles":[
+{%- assign blog = blogs['carnet-de-la-vigne'] -%}
+{%- for a in blog.articles limit: 40 -%}
+  {%- if a.image != blank -%}{%- assign aimg = a.image | image_url: width: 160 -%}{%- else -%}{%- assign aimg = '' -%}{%- endif -%}
+  {"t":{{ a.title | json }},"u":{{ a.url | json }},"i":{{ aimg | json }},"g":{{ a.tags | join: ' ' | json }}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+],
+"pages":[
+{%- assign plist = 'diagnostic|Ma cure|cure diagnostic quiz test questionnaire composer personnalise conseil;conseils|Conseils|conseil guide article blog;faq|Questions fréquentes|faq question aide reponse;suivi-commande|Suivre ma commande|suivi commande colis livraison expedition;contact|Nous contacter|contact service client email telephone aide;notre-histoire|Notre histoire|histoire marque provence fondatrice;nos-engagements|Nos engagements|engagement qualite tracabilite france' | split: ';' -%}
+{%- assign first = true -%}
+{%- for row in plist -%}
+  {%- assign cols = row | split: '|' -%}
+  {%- assign pg = pages[cols[0]] -%}
+  {%- if pg == blank or pg.url == blank -%}{%- continue -%}{%- endif -%}
+  {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+  {"t":{{ cols[1] | json }},"u":{{ pg.url | json }},"k":{{ cols[2] | json }}}
+{%- endfor -%}
+]}
+{%- endpaginate -%}

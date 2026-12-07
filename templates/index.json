@@ -59,7 +59,7 @@
             "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_15_45_36.png",
             "eyebrow": "",
             "title": "Trouvez la cure qui vous ressemble",
-            "cta_label": "Faire le diagnostic",
+            "cta_label": "Créer ma cure",
             "cta_url": "",
             "text_position": "left",
             "text_theme": "light"
@@ -164,7 +164,7 @@
             "title": "Trouvez votre cure en 2 minutes",
             "text": "Cinq questions sur vos objectifs, ce qui vous gêne et votre quotidien. Nous composons une cure précise : quels compléments, et à quel moment les prendre.",
             "code": "",
-            "cta": "Faire mon diagnostic",
+            "cta": "Créer ma cure",
             "link": "/pages/diagnostic"
           }
         },
@@ -187,91 +187,6 @@
       "settings": {
         "heading_font_name": "",
         "body_font_name": ""
-      }
-    },
-    "experience": {
-      "type": "home-experience",
-      "blocks": {
-        "e1": {
-          "type": "card",
-          "settings": {
-            "title": "Diagnostic personnalisé",
-            "text": "Votre cure sur-mesure en 5 questions.",
-            "cta": "Faire le test",
-            "link": "/pages/diagnostic"
-          }
-        },
-        "e2": {
-          "type": "card",
-          "settings": {
-            "title": "Notre savoir-faire",
-            "text": "Des formules naturelles, dosées avec exigence.",
-            "cta": "Découvrir",
-            "link": "/pages/science-de-la-plante"
-          }
-        },
-        "e3": {
-          "type": "card",
-          "settings": {
-            "title": "Nos terres de Provence",
-            "text": "Des actifs cultivés au plus près de la garrigue.",
-            "cta": "En savoir plus",
-            "link": "/pages/terres-de-provence"
-          }
-        },
-        "e4": {
-          "type": "card",
-          "settings": {
-            "title": "Le guide Navélie",
-            "text": "Bien choisir et bien associer ses compléments.",
-            "cta": "Lire nos conseils",
-            "link": "/pages/conseils"
-          }
-        },
-        "e5": {
-          "type": "card",
-          "settings": {
-            "title": "Nos engagements",
-            "text": "Origine, fabrication et emballage.",
-            "cta": "Nos valeurs",
-            "link": "/pages/nos-engagements"
-          }
-        },
-        "e6": {
-          "type": "card",
-          "settings": {
-            "title": "Notre histoire",
-            "text": "Née d'une conviction simple, en Provence.",
-            "cta": "Découvrir",
-            "link": "/pages/notre-histoire"
-          }
-        }
-      },
-      "block_order": [
-        "e1",
-        "e2",
-        "e3",
-        "e4",
-        "e5",
-        "e6"
-      ],
-      "settings": {
-        "heading_font_name": "",
-        "body_font_name": "",
-        "eyebrow": "",
-        "title": "Mieux nous connaître",
-        "cta": "",
-        "link": ""
-      }
-    },
-    "journal": {
-      "type": "home-journal",
-      "settings": {
-        "heading_font_name": "",
-        "body_font_name": "",
-        "eyebrow": "",
-        "title": "Le carnet Navélie",
-        "blog": "carnet-de-la-vigne"
       }
     },
     "social": {
@@ -425,9 +340,7 @@
     "selection",
     "offres",
     "univers",
-    "experience",
     "qualite",
-    "social",
-    "journal"
+    "social"
   ]
 }
