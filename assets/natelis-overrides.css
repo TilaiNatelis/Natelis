@@ -872,7 +872,7 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
 }
 @media (max-width:560px){
   .nat-soon__row{flex-direction:column;}
-  .nat-soon__input{border-right:1px solid var(--green-deep);}
+  .nat-soon__input{flex:0 0 auto;width:100%;border-right:1px solid var(--green-deep);}
   .nat-soon__btn{margin-top:8px;}
 }
 
@@ -966,7 +966,8 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
 @media (max-width:560px){
   .nat-finder__options.is-multi{grid-template-columns:1fr;}
   .nat-nlsq__form{flex-direction:column;}
-  .nat-nlsq__input{border-right:1px solid #fff;}
+  /* en colonne, flex:1 (base 0) écrasait le champ à la hauteur de son texte */
+  .nat-nlsq__input{flex:0 0 auto;width:100%;border-right:1px solid #fff;}
   .nat-nlsq__btn{margin-top:8px;}
   .nat-list__count{display:none;}
   .nat-univ__label{top:14px;left:14px;font-size:var(--fs-sm);}
