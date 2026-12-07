@@ -103,7 +103,6 @@
             "collection": "energie-vitalite",
             "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_17_06_31.png",
             "title": "Énergie & Vitalité",
-            "subtitle": "Pour les coups de fatigue et les défenses qui faiblissent.",
             "cta": "Découvrir",
             "link": ""
           }
@@ -112,9 +111,8 @@
           "type": "univers",
           "settings": {
             "collection": "sommeil-stress",
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_17_14_04.png",
+            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_16_52_20.png",
             "title": "Sommeil & Stress",
-            "subtitle": "Pour les nuits courtes et les périodes chargées.",
             "cta": "Découvrir",
             "link": ""
           }
@@ -123,9 +121,8 @@
           "type": "univers",
           "settings": {
             "collection": "beaute-eclat",
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_16_52_20.png",
+            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_17_14_04.png",
             "title": "Beauté & Éclat",
-            "subtitle": "Pour la peau, les cheveux et les ongles.",
             "cta": "Découvrir",
             "link": ""
           }
@@ -136,7 +133,6 @@
             "collection": "sport-mobilite",
             "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_17_03_55.png",
             "title": "Sport & Mobilité",
-            "subtitle": "Pour les articulations, les os et les muscles.",
             "cta": "Découvrir",
             "link": ""
           }
@@ -350,6 +346,27 @@
     "qualite": {
       "type": "home-qualite",
       "blocks": {
+        "a1": {
+          "type": "avis",
+          "settings": {
+            "quote": "[Exemple] Une marque provençale qui mise sur des formules courtes et des dosages lisibles.",
+            "source": "Nom du média"
+          }
+        },
+        "a2": {
+          "type": "avis",
+          "settings": {
+            "quote": "[Exemple] Remplacez ce texte par la citation exacte d'un journaliste, avec son accord.",
+            "source": "Magazine"
+          }
+        },
+        "a3": {
+          "type": "avis",
+          "settings": {
+            "quote": "[Exemple] Remplacez ce texte par l'avis d'une marque partenaire, cité mot pour mot.",
+            "source": "Marque partenaire"
+          }
+        },
         "q1": {
           "type": "point",
           "settings": {
@@ -384,6 +401,9 @@
         }
       },
       "block_order": [
+        "a1",
+        "a2",
+        "a3",
         "q1",
         "q2",
         "q3",
@@ -395,8 +415,8 @@
         "title": "Ce qui fait la différence",
         "cta": "",
         "link": "",
-        "quote": "",
-        "quote_source": ""
+        "show_press": true,
+        "press_interval": 6
       }
     }
   },

@@ -1,9 +1,10 @@
 {% render 'section-fonts', section: section %}
 {%- comment -%}
-  « Ce dont votre corps a besoin » — quatre cartes editoriales, sur le modele
-  de la rangee de rubriques de la reference : visuel au ratio 4/5, titre,
-  phrase courte, puis bouton borde. Ici les quatre blocs remplissent la
-  rangee : il n'y a pas de cinquieme carte en debord.
+  « Ce dont votre corps a besoin » — les quatre catégories de produits.
+  Sur le modèle de la référence : bande gris clair, titre à gauche, lien
+  « tout voir » à droite, puis quatre photos au format 2/3 avec le NOM DE LA
+  CATÉGORIE posé sur la photo, en haut à gauche. Toute la photo est le lien ;
+  au survol, un bouton « Découvrir » apparaît en bas.
 {%- endcomment -%}
 <div class="nat-univ-band">
   <div class="nat-wrap">
@@ -43,13 +44,12 @@
         {%- assign u_link = block.settings.link | default: uc.url | default: routes.all_products_collection_url -%}
         {%- assign u_cta = block.settings.cta | default: 'Découvrir' -%}
 
-        {%- render 'card-rail',
-              cr_image: u_img,
-              cr_title: u_title,
-              cr_text: block.settings.subtitle,
-              cr_cta: u_cta,
-              cr_link: u_link,
-              cr_attrs: block.shopify_attributes -%}
+        <a class="nat-ucat" href="{{ u_link }}" {{ block.shopify_attributes }}>
+          <img class="nat-ucat__img" src="{{ u_img }}" alt="" loading="lazy">
+          <span class="nat-ucat__veil" aria-hidden="true"></span>
+          <span class="nat-ucat__label">{{ u_title }}</span>
+          <span class="nat-ucat__go" aria-hidden="true">{{ u_cta }} →</span>
+        </a>
       {%- endfor -%}
     </div>
   </div>
@@ -66,7 +66,7 @@
     ,
     { "type": "text", "id": "eyebrow", "label": "Sur-titre" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Ce dont votre corps a besoin" },
-    { "type": "textarea", "id": "intro", "label": "Phrase d'introduction", "default": "Des formules ciblées, des dosages lisibles, et rien de superflu." },
+    { "type": "textarea", "id": "intro", "label": "Phrase d'introduction (facultative)" },
     { "type": "text", "id": "all_label", "label": "Lien « tout voir »", "default": "Voir tous les univers" },
     { "type": "url", "id": "all_link", "label": "Cible du lien « tout voir »" }
   ],
@@ -76,10 +76,9 @@
       "name": "Univers",
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "image_picker", "id": "image", "label": "Visuel", "info": "À défaut, le visuel de la collection est utilisé." },
-        { "type": "text", "id": "title", "label": "Titre" },
-        { "type": "text", "id": "subtitle", "label": "Phrase courte" },
-        { "type": "text", "id": "cta", "label": "Bouton", "default": "Découvrir" },
+        { "type": "image_picker", "id": "image", "label": "Visuel (portrait 2/3)", "info": "À défaut, le visuel de la collection est utilisé. Le haut de la photo porte le nom de la catégorie." },
+        { "type": "text", "id": "title", "label": "Nom de la catégorie", "info": "Affiché en capitales sur la photo. À défaut, le titre de la collection." },
+        { "type": "text", "id": "cta", "label": "Bouton au survol", "default": "Découvrir" },
         { "type": "url", "id": "link", "label": "Lien" }
       ]
     }

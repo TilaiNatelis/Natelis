@@ -5,8 +5,8 @@
 {%- endcomment -%}
 {%- assign blog = blogs[section.settings.blog] -%}
 {%- if blog == blank or blog.articles_count == 0 -%}{%- assign blog = blogs['carnet-de-la-vigne'] -%}{%- endif -%}
-<div style="background:var(--pale);">
-  <div class="nat-wrap" style="padding-top:52px;padding-bottom:52px;">
+<div class="nat-journal-band nat-band-sec">
+  <div class="nat-wrap">
     <div class="nat-section-head">
       <div>
         {%- if section.settings.eyebrow != blank -%}<div class="nat-eyebrow">{{ section.settings.eyebrow }}</div>{%- endif -%}
