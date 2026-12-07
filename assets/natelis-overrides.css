@@ -118,7 +118,10 @@
   overflow:hidden;height:60px;line-height:30px;margin-top:0;
   font-size:var(--fs-lg);font-weight:400;color:var(--olive);}
 .nat-card__rating{height:30px;line-height:30px;margin-top:0;
-  font-size:var(--fs-base);color:var(--green-deep);letter-spacing:.05em;}
+  font-size:var(--fs-base);color:var(--green-deep);letter-spacing:.05em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* une seule ligne : sur une carte etroite, « avis » passait a la ligne et
+   venait se poser sur le prix */
 .nat-card__rating span{font-size:var(--fs-sm);color:var(--brown);letter-spacing:0;margin-left:5px;}
 .nat-card__row{margin-top:auto;}
 .nat-card__price{display:block;height:30px;line-height:30px;margin:0 0 14px;
