@@ -13,15 +13,35 @@
 {%- for p in collection.products -%}
   {%- assign sub = p.metafields.custom.subtitle | default: p.type -%}
   {%- if p.featured_image != blank -%}{%- assign img = p.featured_image | image_url: width: 160 -%}{%- else -%}{%- assign img = '' -%}{%- endif -%}
-  {"t":{{ p.title | json }},"u":{{ p.url | json }},"i":{{ img | json }},"p":{{ p.price | money | strip_html | json }},"d":{{ p.price_varies | json }},"s":{{ sub | json }},"g":{{ p.tags | join: ' ' | json }},"y":{{ p.type | json }}}{%- unless forloop.last -%},{%- endunless -%}
+  {%- comment -%} les tags de durée (« Cure 30 jours ») sont communs à tous les produits : ils ne servent pas à chercher {%- endcomment -%}
+  {%- assign gtags = '' -%}
+  {%- for tg in p.tags -%}{%- assign tg5 = tg | slice: 0, 5 -%}{%- unless tg5 == 'Cure ' -%}{%- assign gtags = gtags | append: ' ' | append: tg -%}{%- endunless -%}{%- endfor -%}
+  {"t":{{ p.title | json }},"u":{{ p.url | json }},"i":{{ img | json }},"p":{{ p.price | money | strip_html | json }},"d":{{ p.price_varies | json }},"s":{{ sub | json }},"g":{{ gtags | strip | json }},"y":{{ p.type | json }}}{%- unless forloop.last -%},{%- endunless -%}
 {%- endfor -%}
 ],
 "collections":[
+{%- comment -%}
+  Seules les collections du menu principal (univers, saison, nouveautés,
+  routines…) sont suggérées : la boutique compte aussi des collections
+  secondaires (« Sommeil », « Sérénité & Sommeil »…) qui feraient doublon.
+{%- endcomment -%}
 {%- assign first = true -%}
-{%- for c in collections -%}
-  {%- if c.handle == 'all' or c.handle == 'frontpage' or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
-  {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
-  {"t":{{ c.title | json }},"u":{{ c.url | json }},"n":{{ c.products_count }}}
+{%- assign seen = '|' -%}
+{%- for l1 in linklists['main-menu'].links -%}
+  {%- assign urls = l1.url -%}
+  {%- for l2 in l1.links -%}{%- assign urls = urls | append: ' ' | append: l2.url -%}{%- endfor -%}
+  {%- assign url_list = urls | split: ' ' -%}
+  {%- for u in url_list -%}
+    {%- unless u contains '/collections/' -%}{%- continue -%}{%- endunless -%}
+    {%- assign ch = u | split: '/collections/' | last | split: '?' | first | split: '/' | first -%}
+    {%- assign mark = '|' | append: ch | append: '|' -%}
+    {%- if seen contains mark -%}{%- continue -%}{%- endif -%}
+    {%- assign c = collections[ch] -%}
+    {%- if c == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+    {%- assign seen = seen | append: ch | append: '|' -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+    {"t":{{ c.title | json }},"u":{{ c.url | json }},"n":{{ c.products_count }}}
+  {%- endfor -%}
 {%- endfor -%}
 ],
 "articles":[

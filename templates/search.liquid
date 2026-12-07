@@ -81,7 +81,9 @@
 
       {%- for item in search.results -%}
         {%- if item.object_type == 'product' -%}
-          {%- assign tags_j = item.tags | join: ' ' -%}
+          {%- comment -%} sans les tags de durée (« Cure 30 jours »), communs à tous les produits {%- endcomment -%}
+          {%- assign tags_j = '' -%}
+          {%- for tg in item.tags -%}{%- assign tg5 = tg | slice: 0, 5 -%}{%- unless tg5 == 'Cure ' -%}{%- assign tags_j = tags_j | append: ' ' | append: tg -%}{%- endunless -%}{%- endfor -%}
           {%- capture hay_title -%} {% render 'nat-norm', s: item.title %} {%- endcapture -%}
           {%- capture hay -%} {{ hay_title }} {% render 'nat-norm', s: item.metafields.custom.subtitle %} {% render 'nat-norm', s: tags_j %} {% render 'nat-norm', s: item.type %} {%- endcapture -%}
         {%- else -%}
