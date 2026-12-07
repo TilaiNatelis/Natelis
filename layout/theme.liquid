@@ -13,7 +13,7 @@
     <title>{{ page_title }}{% if current_tags %} – {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} – Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
   {%- endif -%}
 
-  {%- capture default_desc -%}Natélis, compléments alimentaires d'origine naturelle formulés en Provence, près d'Aix-en-Provence. Immunité, sommeil, stress, beauté, énergie : des cures ciblées, traçables et fabriquées en France.{%- endcapture -%}
+  {%- capture default_desc -%}{{ shop.name }}, compléments alimentaires d'origine naturelle formulés en Provence, près d'Aix-en-Provence. Immunité, sommeil, stress, beauté, énergie : des cures ciblées, traçables et fabriquées en France.{%- endcapture -%}
   {%- if page_description != blank -%}
     <meta name="description" content="{{ page_description | escape }}">
   {%- else -%}
@@ -80,9 +80,16 @@
     {{ content_for_layout }}
   </main>
 
+  {%- comment -%}
+    Bandeau de réassurance (livraison, fabrication, paiement, remboursement) :
+    rendu ici pour figurer au-dessus du pied de page de TOUTES les pages.
+  {%- endcomment -%}
+  {% section 'reassurance' %}
+
   {%- comment -%} L'inscription à la lettre est désormais intégrée au pied de page. {%- endcomment -%}
   {% section 'footer' %}
   {% section 'popup-welcome' %}
   {% render 'cart-drawer' %}
+
 </body>
 </html>

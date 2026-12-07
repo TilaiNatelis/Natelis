@@ -1,23 +1,44 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "main-collection",
+      "blocks": {
+        "promo_diag": {
+          "type": "visuel",
+          "settings": {
+            "image": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
+            "title": "Trouvez votre cure en 2 minutes",
+            "text": "Quelques questions sur vos objectifs : nous composons la cure qui vous correspond.",
+            "cta": "Faire mon diagnostic",
+            "link": "/pages/diagnostic",
+            "position": 3,
+            "span": "1",
+            "theme": "light"
+          }
+        }
+      },
+      "block_order": ["promo_diag"],
       "settings": {
         "heading_font_name": "",
-        "body_font_name": ""
+        "body_font_name": "",
+        "show_intro": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-square",
+      "settings": {
+        "heading_font_name": "",
+        "body_font_name": "",
+        "title": "−15 % sur votre première cure",
+        "lead": "Conseils de saison, nouveautés : tout dans votre boîte mail",
+        "text": "Inscrivez-vous à notre lettre : lancements, conseils d'utilisation et offres réservées, au rythme des saisons.",
+        "placeholder": "Votre adresse e-mail",
+        "cta": "S'inscrire",
+        "success": "Merci, votre inscription est confirmée.",
+        "legal": "Désinscription en un clic, à tout moment.",
+        "image": "shopify://shop_images/Vitamine_C_liposomale_en_Provence.png"
       }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["main", "newsletter"]
 }

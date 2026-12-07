@@ -1,0 +1,63 @@
+{% render 'section-fonts', section: section %}
+{%- comment -%}
+  Carré d'inscription à la lettre, sur le modèle d'Horace : un panneau sombre
+  (titre, accroche, champ e-mail et bouton) à gauche, une photo à droite.
+  Placé sous la grille des pages de liste.
+
+  Sur les pages qui l'affichent, le formulaire du pied de page est masqué
+  (voir natelis-overrides.css) : deux inscriptions l'une sous l'autre
+  faisaient doublon.
+{%- endcomment -%}
+{%- assign nl_id = 'NatNlsq-' | append: section.id -%}
+<section class="nat-nlsq">
+  <div class="nat-nlsq__box{% if section.settings.image == blank %} nat-nlsq__box--solo{% endif %}">
+    <div class="nat-nlsq__panel">
+      {%- if section.settings.title != blank -%}<h2 class="nat-nlsq__title">{{ section.settings.title }}</h2>{%- endif -%}
+      {%- if section.settings.lead != blank -%}<p class="nat-nlsq__lead">{{ section.settings.lead }}</p>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="nat-nlsq__text">{{ section.settings.text }}</p>{%- endif -%}
+
+      {%- form 'customer', id: nl_id -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="nat-nlsq__ok" role="status">{{ section.settings.success | default: 'Merci, votre inscription est confirmée.' }}</p>
+        {%- else -%}
+          {%- if form.errors -%}<div class="nat-nlsq__err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <div class="nat-nlsq__form">
+            <label class="nat-visually-hidden" for="{{ nl_id }}-email">Adresse e-mail</label>
+            <input class="nat-nlsq__input" id="{{ nl_id }}-email" type="email" name="contact[email]"
+                   placeholder="{{ section.settings.placeholder | default: 'Votre adresse e-mail' }}" autocomplete="email" required>
+            <button type="submit" class="nat-nlsq__btn">{{ section.settings.cta | default: "S'inscrire" }}</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+
+      {%- if section.settings.legal != blank -%}<p class="nat-nlsq__legal">{{ section.settings.legal }}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.image != blank -%}
+      <div class="nat-nlsq__media">
+        <img src="{{ section.settings.image | image_url: width: 1100 }}" alt="" loading="lazy">
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Carré d'inscription",
+  "settings": [
+      { "type": "header", "content": "Polices (cette section)" },
+      { "type": "select", "id": "heading_font_name", "label": "Police des titres", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Cormorant Garamond","label":"Cormorant Garamond"},{"value":"Playfair Display","label":"Playfair Display"},{"value":"EB Garamond","label":"EB Garamond"},{"value":"Lora","label":"Lora"},{"value":"Marcellus","label":"Marcellus"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Mulish","label":"Mulish"},{"value":"Raleway","label":"Raleway"}] },
+      { "type": "select", "id": "body_font_name", "label": "Police du texte", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Mulish","label":"Mulish"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Nunito Sans","label":"Nunito Sans"},{"value":"Work Sans","label":"Work Sans"},{"value":"Inter","label":"Inter"},{"value":"Raleway","label":"Raleway"},{"value":"Lora","label":"Lora"}] }
+    ,
+    { "type": "text", "id": "title", "label": "Titre", "default": "−15 % sur votre première cure" },
+    { "type": "text", "id": "lead", "label": "Accroche (en gras)", "default": "Conseils de saison, nouveautés : tout dans votre boîte mail" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Inscrivez-vous à notre lettre : lancements, conseils d'utilisation et offres réservées, au rythme des saisons." },
+    { "type": "text", "id": "placeholder", "label": "Champ e-mail", "default": "Votre adresse e-mail" },
+    { "type": "text", "id": "cta", "label": "Bouton", "default": "S'inscrire" },
+    { "type": "text", "id": "success", "label": "Message de confirmation", "default": "Merci, votre inscription est confirmée." },
+    { "type": "textarea", "id": "legal", "label": "Mention sous le formulaire", "default": "Désinscription en un clic, à tout moment." },
+    { "type": "image_picker", "id": "image", "label": "Photo (à droite)" }
+  ],
+  "presets": [ { "name": "Carré d'inscription" } ]
+}
+{% endschema %}

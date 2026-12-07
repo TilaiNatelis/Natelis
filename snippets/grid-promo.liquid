@@ -1,0 +1,33 @@
+{%- comment -%}
+  Visuel « auto-promo » glissé dans une grille de produits, sur le modèle de la
+  référence : l'image occupe toute la case et prend la hauteur de la rangée,
+  le titre se pose en haut, le bouton en bas.
+
+  Classe dédiée (.nat-gpromo) : .nat-promo désigne déjà la barre d'annonce,
+  et ses règles s'appliqueraient à la tuile.
+
+  Paramètres : gp_blocks (blocs « visuel »), gp_index (rang courant, entier).
+{%- endcomment -%}
+{%- for b in gp_blocks -%}
+  {%- if b.settings.position == gp_index -%}
+    {%- if b.settings.image != blank or b.settings.title != blank -%}
+      {%- assign gp_cls = 'nat-gpromo' -%}
+      {%- if b.settings.span == '2' -%}{%- assign gp_cls = gp_cls | append: ' nat-gpromo--wide' -%}{%- endif -%}
+      {%- if b.settings.theme == 'dark' -%}{%- assign gp_cls = gp_cls | append: ' nat-gpromo--dark' -%}{%- endif -%}
+      {%- if b.settings.link != blank -%}{%- assign gp_tag = 'a' -%}{%- else -%}{%- assign gp_tag = 'div' -%}{%- endif -%}
+      <{{ gp_tag }} class="{{ gp_cls }}"{% if b.settings.link != blank %} href="{{ b.settings.link }}"{% endif %} {{ b.shopify_attributes }}>
+        {%- if b.settings.image != blank -%}
+          <img class="nat-gpromo__img" src="{{ b.settings.image | image_url: width: 900 }}" alt="" loading="lazy">
+        {%- endif -%}
+        <span class="nat-gpromo__veil" aria-hidden="true"></span>
+        <span class="nat-gpromo__body">
+          <span class="nat-gpromo__top">
+            {%- if b.settings.title != blank -%}<span class="nat-gpromo__title">{{ b.settings.title }}</span>{%- endif -%}
+            {%- if b.settings.text != blank -%}<span class="nat-gpromo__text">{{ b.settings.text }}</span>{%- endif -%}
+          </span>
+          {%- if b.settings.cta != blank -%}<span class="nat-gpromo__btn">{{ b.settings.cta }}</span>{%- endif -%}
+        </span>
+      </{{ gp_tag }}>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

@@ -49,7 +49,12 @@
     14. Selecteur de format
     15. Panier
     16. Suivi de commande
-    17. Reprises responsives
+    17. Pages de liste : outils et auto-promo
+    18. Carre d'inscription (facon Horace)
+    19. Bloc qualite (facon Horace)
+    20. Navigation de saison, accessibilite
+    21. Diagnostic : choix multiples
+    22. Reprises responsives
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -554,7 +559,129 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-suivi__pay p{font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;
   color:var(--green-deep);font-weight:700;margin:0;}
 
-/* --- 17. Reprises responsives -------------------------------------------- */
+/* --- 17. Pages de liste : outils et auto-promo ------------------------- */
+/* Une seule page de liste pour tout le site (sections/main-collection) :
+   fil d'Ariane, bannière, puis la barre d'outils de la référence — tri dans
+   une pastille à gauche, « Filtrer » à droite — et la grille. */
+.nat-list__top{padding-top:18px;}
+.nat-list__crumbs{font-size:var(--fs-xs);color:#9a8b6c;margin:0 0 12px;}
+.nat-list__crumbs a{color:inherit;}
+.nat-list__crumbs span{color:var(--green-deep);}
+.nat-season-banner--plain{background:var(--pale);}
+.nat-season-banner--plain .nat-season-banner__body,
+.nat-season-banner--plain .nat-season-banner__title,
+.nat-season-banner--plain .nat-season-banner__sub{color:var(--green-deep);text-shadow:none;}
+.nat-cat-grid.nat-list{padding-top:26px;}
+.nat-list__bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;}
+.nat-list__left{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.nat-list__count{font-size:var(--fs-sm);color:var(--brown);}
+.nat-pill{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 18px;
+  border:1px solid var(--green-deep);border-radius:999px;background:#fff;color:var(--green-deep);
+  font-family:var(--sans);font-size:var(--fs-base);cursor:pointer;transition:background .15s,color .15s;}
+.nat-pill:hover{background:var(--green-deep);color:#fff;}
+.nat-pill__icon{flex:none;}
+.nat-pill--select{position:relative;padding:0;}
+.nat-pill--select:hover{background:var(--soft);color:var(--green-deep);}
+.nat-pill--select select{appearance:none;-webkit-appearance:none;border:0;background:transparent;height:100%;
+  padding:0 42px 0 18px;font:inherit;color:inherit;cursor:pointer;border-radius:999px;}
+.nat-pill--select select:focus-visible{outline:2px solid var(--olive);outline-offset:2px;}
+.nat-pill--select .nat-pill__icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;}
+.nat-cat-filters[hidden]{display:none;}
+.nat-list__empty{grid-column:1 / -1;color:var(--brown);}
+.nat-list__pages{margin-top:48px;text-align:center;}
+
+/* Tuile auto-promo : classe propre, .nat-promo étant la barre d'annonce. */
+.nat-gpromo{position:relative;display:block;overflow:hidden;min-height:320px;
+  background:var(--green-deep);color:#fff;text-decoration:none;}
+.nat-gpromo--wide{grid-column:span 2;}
+.nat-gpromo__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.nat-gpromo__veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,26,16,.62) 0%,rgba(20,26,16,.12) 46%,rgba(20,26,16,.48) 100%);}
+.nat-gpromo--dark{background:var(--pale);color:var(--green-deep);}
+.nat-gpromo--dark .nat-gpromo__veil{display:none;}
+.nat-gpromo__body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  align-items:center;text-align:center;padding:28px 22px 22px;}
+.nat-gpromo__top{display:flex;flex-direction:column;gap:10px;}
+.nat-gpromo__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);line-height:1.15;}
+.nat-gpromo__text{font-size:var(--fs-sm);line-height:1.5;}
+.nat-gpromo__btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;
+  background:#fff;color:var(--green-deep);font-size:var(--fs-base);border-radius:4px;transition:background .15s;}
+.nat-gpromo:hover .nat-gpromo__btn{background:var(--pale);}
+.nat-gpromo--dark .nat-gpromo__btn{background:var(--green-deep);color:#fff;}
+
+/* --- 18. Carré d'inscription (façon Horace) ----------------------------- */
+/* Panneau sombre et photo à parts égales, sous la grille des pages de liste. */
+.nat-nlsq{padding:24px var(--nat-gutter) 72px;}
+.nat-nlsq__box{max-width:var(--nat-list);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;
+  min-height:420px;background:var(--green-deep);}
+.nat-nlsq__box--solo{grid-template-columns:1fr;}
+.nat-nlsq__panel{display:flex;flex-direction:column;justify-content:center;padding:56px 7%;color:#fff;}
+.nat-nlsq__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-2xl);line-height:1.12;margin:0;color:#fff;}
+.nat-nlsq__lead{font-weight:700;font-size:var(--fs-base);margin:18px 0 0;}
+.nat-nlsq__text{font-size:var(--fs-base);line-height:1.6;margin:6px 0 0;opacity:.9;}
+.nat-nlsq__form{display:flex;margin-top:26px;max-width:440px;}
+.nat-nlsq__input{flex:1;min-width:0;height:48px;padding:0 16px;border:1px solid #fff;border-right:0;
+  background:transparent;color:#fff;font-family:var(--sans);font-size:var(--fs-sm);}
+.nat-nlsq__input::placeholder{color:rgba(255,255,255,.72);}
+.nat-nlsq__input:focus{outline:none;background:rgba(255,255,255,.08);}
+.nat-nlsq__btn{flex:none;height:48px;padding:0 24px;border:1px solid #fff;background:#fff;color:var(--green-deep);
+  font-family:var(--sans);font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;}
+.nat-nlsq__btn:hover{background:var(--pale);}
+.nat-nlsq__ok{margin:22px 0 0;font-weight:600;}
+.nat-nlsq__err{margin-top:18px;font-size:var(--fs-sm);color:#ffd9cf;}
+.nat-nlsq__legal{font-size:var(--fs-xs);opacity:.72;margin:14px 0 0;}
+.nat-nlsq__media{position:relative;min-height:320px;}
+.nat-nlsq__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+/* Là où le carré est présent, l'inscription du pied de page ferait doublon. */
+body:has(.nat-nlsq) .nat-foot__jointitle,
+body:has(.nat-nlsq) .nat-foot__joindesc,
+body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
+
+/* --- 19. Bloc qualité (façon Horace) ------------------------------------ */
+/* Titre centré, trait épais dessous, quatre visuels carrés légendés en gras.
+   Le bandeau citation, facultatif, ne s'affiche que s'il est renseigné. */
+.nat-qual{padding-bottom:64px;}
+.nat-qual__press{background:var(--green-deep);color:#fff;text-align:center;padding:52px var(--nat-gutter) 46px;}
+.nat-qual__quote{max-width:780px;margin:0 auto;}
+.nat-qual__quote p{font-family:var(--serif);font-style:italic;font-size:var(--fs-xl);line-height:1.35;margin:0;}
+.nat-qual__quote cite{display:block;margin-top:12px;font-style:normal;font-size:var(--fs-sm);opacity:.8;}
+.nat-qual__logos{display:flex;justify-content:center;align-items:center;gap:12%;margin-top:28px;}
+.nat-qual__logo img{height:36px;width:auto;display:block;filter:brightness(0) invert(1);}
+.nat-qual__inner{max-width:var(--nat-list);margin:0 auto;padding:56px var(--nat-gutter) 0;text-align:center;}
+.nat-qual__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-2xl);line-height:1.14;color:var(--green-deep);margin:0;}
+.nat-qual__bar{display:block;width:96px;height:4px;background:var(--green-deep);margin:18px auto 0;}
+.nat-qual__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,48px);margin-top:44px;}
+.nat-qual__item{min-width:0;}
+.nat-qual__link{display:block;color:inherit;}
+.nat-qual__media{display:block;aspect-ratio:1/1;overflow:hidden;background:#F4F3F1;}
+.nat-qual__media img{width:100%;height:100%;object-fit:cover;display:block;}
+.nat-qual__caption{display:block;margin-top:14px;font-weight:700;font-size:var(--fs-base);line-height:1.4;color:var(--green-deep);}
+.nat-qual__cta{margin-top:30px;}
+
+/* --- 20. Navigation de saison, accessibilité ---------------------------- */
+/* L'entrée de saison (« Sélection d'hiver ») garde la pastille de l'ancienne
+   entrée d'automne, sous un nom de classe qui ne dépend plus de la saison. */
+.nat-nav__item--saison{background:var(--beige-gold);color:var(--autumn-deep);font-weight:600;
+  padding:0 21px;margin:0;border-radius:0;letter-spacing:.01em;box-shadow:none;}
+.nat-nav__item--saison:hover,.nat-nav__item--saison.is-active{background:#dccdb2;color:var(--autumn-deep);box-shadow:none;}
+/* Texte lu par les lecteurs d'écran mais non affiché. */
+.nat-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* --- 21. Diagnostic : choix multiples ----------------------------------- */
+.nat-finder__hint{font-size:var(--fs-sm);color:var(--brown);text-align:center;margin:-12px 0 18px;}
+.nat-finder__hint:empty{display:none;}
+.nat-finder__options.is-multi{grid-template-columns:repeat(2,1fr);gap:10px;max-width:760px;}
+.nat-finder__options.is-multi .nat-finder__opt{min-height:auto;padding:14px 44px 14px 18px;}
+.nat-finder__opt.is-disabled{opacity:.45;cursor:not-allowed;}
+.nat-finder__opt.is-disabled:hover{transform:none;border-color:var(--border);background:#fff;}
+.nat-finder__alert{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:3px solid var(--terra);
+  background:#fbf3f1;color:var(--brown-dark);font-size:var(--fs-sm);line-height:1.55;}
+.nat-cure-item__sub{font-size:var(--fs-sm);color:var(--brown);margin:4px 0 0;}
+.nat-cure-item__usage{font-size:var(--fs-xs);line-height:1.55;color:#9a8b6c;margin:10px 0 0;}
+.nat-ritual--3{grid-template-columns:repeat(3,1fr);}
+
+/* --- 22. Reprises responsives -------------------------------------------- */
 @media (max-width:1400px){
   .nat-slider > *{flex-basis:calc((100% - 3 * var(--nat-gap-prod)) / 4);}
 }
@@ -575,6 +702,10 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-slider > *{flex-basis:calc((100% - 2 * var(--nat-gap-prod)) / 3);}
 }
 @media (max-width:900px){
+  .nat-nlsq__box{grid-template-columns:1fr;}
+  .nat-nlsq__panel{padding:44px 28px;}
+  .nat-nlsq__media{min-height:260px;}
+  .nat-ritual--3{grid-template-columns:1fr;}
   .nat-cart__layout{grid-template-columns:1fr;gap:34px;}
   .nat-cart__sum{position:static;}
   .nat-suivi__ways{grid-template-columns:1fr;}
@@ -620,8 +751,20 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-suivi__steps{grid-template-columns:1fr;row-gap:26px;}
   .nat-suivi__step{padding:28px 0 0;}
   .nat-suivi__step::before{right:auto;width:7px;}
+  .nat-qual__grid{grid-template-columns:repeat(2,1fr);gap:26px 16px;margin-top:32px;}
+  .nat-qual__inner{padding-top:44px;}
+  .nat-gpromo{min-height:260px;}
+  .nat-gpromo--wide{grid-column:1 / -1;}
+  .nat-gpromo__title{font-size:var(--fs-lg);}
+  .nat-pill{height:38px;padding:0 14px;font-size:var(--fs-sm);}
+  .nat-pill--select{padding:0;}
 }
 @media (max-width:560px){
+  .nat-finder__options.is-multi{grid-template-columns:1fr;}
+  .nat-nlsq__form{flex-direction:column;}
+  .nat-nlsq__input{border-right:1px solid #fff;}
+  .nat-nlsq__btn{margin-top:8px;}
+  .nat-list__count{display:none;}
   .nat-univ__label{top:14px;left:14px;font-size:var(--fs-sm);}
   .nat-valeur{padding:14px;}
 }

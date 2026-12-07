@@ -1,0 +1,107 @@
+{% render 'section-fonts', section: section %}
+{%- comment -%}
+  « Ce qui fait la différence » — sur le modèle d'Horace : un titre centré
+  souligné d'un trait, puis quatre visuels carrés légendés.
+
+  Le bandeau de citation (avis presse ou client) ne s'affiche que s'il est
+  renseigné : on ne publie jamais une citation ou un logo de média inventé.
+  Il remplace les anciennes sections « Nos valeurs » et « Notre savoir-faire ».
+{%- endcomment -%}
+<section class="nat-qual">
+  {%- if section.settings.quote != blank -%}
+    <div class="nat-qual__press">
+      <blockquote class="nat-qual__quote">
+        <p>{{ section.settings.quote }}</p>
+        {%- if section.settings.quote_source != blank -%}<cite>{{ section.settings.quote_source }}</cite>{%- endif -%}
+      </blockquote>
+      {%- assign logos = section.blocks | where: 'type', 'logo' -%}
+      {%- if logos.size > 0 -%}
+        <div class="nat-qual__logos">
+          {%- for block in logos -%}
+            {%- if block.settings.image != blank -%}
+              <span class="nat-qual__logo" {{ block.shopify_attributes }}>
+                <img src="{{ block.settings.image | image_url: height: 80 }}" alt="{{ block.settings.alt | escape }}" loading="lazy">
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="nat-qual__inner">
+    {%- if section.settings.title != blank -%}
+      <h2 class="nat-qual__title">{{ section.settings.title }}</h2>
+      <span class="nat-qual__bar" aria-hidden="true"></span>
+    {%- endif -%}
+
+    <div class="nat-qual__grid">
+      {%- assign qual_defaults = 'prov-lavande.jpg,prov-vignes.jpg,prov-calanque.jpg,prov-calanque2.jpg' | split: ',' -%}
+      {%- assign n = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'point' -%}{%- continue -%}{%- endif -%}
+        {%- if block.settings.image != blank -%}
+          {%- assign q_img = block.settings.image | image_url: width: 700 -%}
+        {%- else -%}
+          {%- assign def = qual_defaults[n] | default: qual_defaults.first -%}
+          {%- assign q_img = def | asset_url -%}
+        {%- endif -%}
+        {%- assign n = n | plus: 1 -%}
+        <div class="nat-qual__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a class="nat-qual__link" href="{{ block.settings.link }}">{%- endif -%}
+            <span class="nat-qual__media"><img src="{{ q_img }}" alt="{{ block.settings.caption | strip_html | escape }}" loading="lazy"></span>
+            <span class="nat-qual__caption">{{ block.settings.caption }}</span>
+          {%- if block.settings.link != blank -%}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.cta != blank -%}
+      <div class="nat-qual__cta"><a class="nat-link" href="{{ section.settings.link | default: '/pages/notre-histoire' }}">{{ section.settings.cta }} →</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Qualité (façon Horace)",
+  "max_blocks": 8,
+  "settings": [
+      { "type": "header", "content": "Polices (cette section)" },
+      { "type": "select", "id": "heading_font_name", "label": "Police des titres", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Cormorant Garamond","label":"Cormorant Garamond"},{"value":"Playfair Display","label":"Playfair Display"},{"value":"EB Garamond","label":"EB Garamond"},{"value":"Lora","label":"Lora"},{"value":"Marcellus","label":"Marcellus"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Mulish","label":"Mulish"},{"value":"Raleway","label":"Raleway"}] },
+      { "type": "select", "id": "body_font_name", "label": "Police du texte", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Mulish","label":"Mulish"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Nunito Sans","label":"Nunito Sans"},{"value":"Work Sans","label":"Work Sans"},{"value":"Inter","label":"Inter"},{"value":"Raleway","label":"Raleway"},{"value":"Lora","label":"Lora"}] }
+    ,
+    { "type": "text", "id": "title", "label": "Titre", "default": "Ce qui fait la différence" },
+    { "type": "text", "id": "cta", "label": "Lien sous les visuels (facultatif)" },
+    { "type": "url", "id": "link", "label": "Cible du lien" },
+    { "type": "header", "content": "Bandeau citation (facultatif)", "info": "Laissé vide, le bandeau ne s'affiche pas. N'y mettez qu'une citation réelle, avec sa source." },
+    { "type": "textarea", "id": "quote", "label": "Citation" },
+    { "type": "text", "id": "quote_source", "label": "Source de la citation" }
+  ],
+  "blocks": [
+    {
+      "type": "point", "name": "Visuel légendé",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Visuel (carré)" },
+        { "type": "text", "id": "caption", "label": "Légende" },
+        { "type": "url", "id": "link", "label": "Lien (facultatif)" }
+      ]
+    },
+    {
+      "type": "logo", "name": "Logo de média",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "alt", "label": "Nom du média" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Qualité (façon Horace)", "blocks": [
+      { "type": "point", "settings": { "caption": "Des actifs choisis pour leur assimilation" } },
+      { "type": "point", "settings": { "caption": "Des formules courtes et lisibles" } },
+      { "type": "point", "settings": { "caption": "Fabriqué en France" } },
+      { "type": "point", "settings": { "caption": "Un emballage 100 % naturel" } }
+    ] }
+  ]
+}
+{% endschema %}

@@ -2,12 +2,6 @@
   "sections": {
     "main": {
       "type": "page-conseils",
-      "settings": {
-        "blog": "carnet-de-la-vigne",
-        "hero_eyebrow": "Le guide Natélis",
-        "hero_title": "Bien choisir ses compléments alimentaires",
-        "hero_text": "Pas besoin d'accumuler les compléments. Partez d'un objectif, choisissez les bons actifs, installez un rituel — on vous explique tout, depuis la Provence."
-      },
       "blocks": {
         "r_general": {
           "type": "rail",
@@ -25,8 +19,8 @@
             "title": "Nos produits",
             "subtitle": "Bien choisir, bien associer et bien utiliser chaque cure.",
             "tag": "Produits",
-            "show_chips": "false",
-            "limit": 12
+            "limit": 12,
+            "show_chips": "false"
           }
         },
         "r_blog": {
@@ -35,19 +29,21 @@
             "title": "Le blog",
             "subtitle": "Nos publications et nos lectures, en Provence et ailleurs.",
             "tag": "Blog",
-            "show_chips": "false",
-            "limit": 12
+            "limit": 12,
+            "show_chips": "false"
           }
         }
       },
-      "block_order": [
-        "r_general",
-        "r_produits",
-        "r_blog"
-      ]
+      "block_order": ["r_general", "r_produits", "r_blog"],
+      "settings": {
+        "heading_font_name": "",
+        "body_font_name": "",
+        "blog": "carnet-de-la-vigne",
+        "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_16_49_03.png",
+        "diag_url": "",
+        "faq_url": ""
+      }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["main"]
 }

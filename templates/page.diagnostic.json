@@ -1,1 +1,26 @@
-{ "sections": { "main": { "type": "page-diagnostic" } }, "order": ["main"] }
+{
+  "sections": {
+    "main": {
+      "type": "page-diagnostic",
+      "settings": {
+        "heading_font_name": "",
+        "body_font_name": "",
+        "intro_eyebrow": "Diagnostic personnalisé",
+        "intro_title": "Composons votre cure ensemble",
+        "intro_text": "Cinq questions sur vos objectifs, ce qui vous gêne et votre quotidien — plusieurs réponses possibles. Nous en tirons une cure précise : quels compléments, et à quel moment les prendre.",
+        "start_label": "Commencer le diagnostic",
+        "intro_note": "Environ 1 minute. Aucune donnée n'est enregistrée : votre cure est calculée directement dans votre navigateur.",
+        "result_note": "Cette recommandation est établie à partir de vos réponses et ne remplace pas un avis médical. Ne dépassez pas la dose journalière indiquée sur chaque produit. En cas de grossesse, d'allaitement, de traitement en cours ou de doute, demandez conseil à un professionnel de santé.",
+        "faq_url": "",
+        "img_intro": "shopify://shop_images/Collagene_marin_dans_un_decor_mediterraneen.png",
+        "img_q1": "shopify://shop_images/Vitamine_C_liposomale_en_Provence.png",
+        "img_q2": "shopify://shop_images/Complement_Zinc_Bisglycinate_en_Provence.png",
+        "img_q3": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
+        "img_q4": "shopify://shop_images/Flacon_Navelie_dans_un_decor_provencal.png",
+        "img_q5": "shopify://shop_images/Gemini_Generated_Image_zduswjzduswjzdus.jpg",
+        "img_result": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png"
+      }
+    }
+  },
+  "order": ["main"]
+}
