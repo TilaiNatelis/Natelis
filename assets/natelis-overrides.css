@@ -229,9 +229,12 @@
 .nat-promo__track{display:grid;align-items:center;justify-items:center;width:100%;}
 .nat-promo__msg{align-self:center;justify-self:center;max-width:100%;line-height:1.4;text-wrap:balance;}
 .nat-promo strong{font-weight:700;letter-spacing:.06em;}
-.nat-promo__chev{position:absolute;right:0;top:50%;transform:translateY(-50%);
-  font-size:var(--fs-base);line-height:1;transition:transform .2s ease;}
-.nat-promo.is-open .nat-promo__chev{transform:translateY(-50%) rotate(180deg);}
+/* chevron trace en CSS (le caractere « ⌄ » n'est pas centre dans sa ligne,
+   et se decalait vers le haut une fois retourne) */
+.nat-promo__chev{position:absolute;right:2px;top:50%;width:7px;height:7px;font-size:0;line-height:0;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:translateY(-75%) rotate(45deg);transition:transform .2s ease;}
+.nat-promo.is-open .nat-promo__chev{transform:translateY(-25%) rotate(225deg);}
 /* Panneau : les cartes se partagent toute la largeur de la colonne (elles
    restaient calees a gauche, sur 375px chacune) ; titre et texte centres, a
    la meme taille d'une carte a l'autre. */
@@ -1147,7 +1150,8 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-foot__jointitle{margin-top:28px;}
   .nat-foot__joindesc{margin-left:auto;margin-right:auto;font-size:14.5px;}
   .nat-foot__form{flex-direction:row;max-width:420px;margin-left:auto;margin-right:auto;}
-  .nat-foot__input{flex:1 1 auto;min-width:0;height:50px;border-right:none;padding:0 14px;}
+  .nat-foot__input{flex:1 1 auto;min-width:0;height:50px;border-right:none;border-radius:0;padding:0 14px;}
+  .nat-foot__submit{border-radius:0;}
   .nat-foot__submit{flex:none;height:50px;padding:0 18px;}
   .nat-foot__social{justify-content:center;}
   .nat-foot__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;}
