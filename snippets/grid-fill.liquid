@@ -1,0 +1,111 @@
+{%- comment -%}
+  Cases de comblement d'une grille de produits.
+
+  Quand les produits ne remplissent pas la dernière rangée, une tuile
+  d'auto-promo prend la place exacte des cases vides : une, deux ou trois
+  cases d'un seul tenant. La grille compte 4 colonnes, 3 entre 769 et 1100px
+  et 2 en dessous : on calcule les cases vides pour chacun de ces cas et on
+  rend une tuile par cas ; le CSS (.nat-gfill--c4 / --c3 / --c2) n'affiche
+  que celle qui correspond à la largeur de l'écran.
+
+  Paramètres
+    gf_total  cases déjà occupées : les produits, plus les visuels
+              auto-promo (deux cases pour un visuel « deux colonnes »)
+    gf_block  facultatif : bloc « Case de comblement » de la section.
+              Sans bloc, l'offre de bienvenue (code BIENVENUE, que le bouton
+              copie).
+{%- endcomment -%}
+{%- assign gf_n = gf_total | plus: 0 -%}
+{%- if gf_n > 0 -%}
+  {%- liquid
+    assign gf_img = blank
+    assign gf_eyebrow = 'Offre de bienvenue'
+    assign gf_title = '−15 % sur votre première commande'
+    assign gf_text = 'Avec le code'
+    assign gf_code = 'BIENVENUE'
+    assign gf_cta = 'Copier le code'
+    assign gf_link = blank
+    if gf_block != blank
+      assign gf_img = gf_block.settings.image
+      assign gf_eyebrow = gf_block.settings.eyebrow
+      assign gf_title = gf_block.settings.title
+      assign gf_text = gf_block.settings.text
+      assign gf_code = gf_block.settings.code
+      assign gf_cta = gf_block.settings.cta
+      assign gf_link = gf_block.settings.link
+    endif
+    assign gf_tag = 'div'
+    if gf_link != blank
+      assign gf_tag = 'a'
+    endif
+  -%}
+  {%- for gf_c in (2..4) -%}
+    {%- assign gf_r = gf_n | modulo: gf_c -%}
+    {%- if gf_r == 0 -%}{%- continue -%}{%- endif -%}
+    {%- assign gf_span = gf_c | minus: gf_r -%}
+    <{{ gf_tag }} class="nat-gpromo nat-gfill nat-gfill--c{{ gf_c }}{% if gf_span > 1 %} nat-gfill--wide{% endif %}{% if gf_img != blank %} nat-gfill--img{% endif %}" style="--span:{{ gf_span }}"
+      {%- if gf_link != blank %} href="{{ gf_link }}"{% endif -%}
+      {%- if gf_block != blank %} {{ gf_block.shopify_attributes }}{% endif -%}>
+      {%- if gf_img != blank -%}
+        <img class="nat-gpromo__img" src="{{ gf_img | image_url: width: 1200 }}" alt="" loading="lazy">
+        <span class="nat-gpromo__veil" aria-hidden="true"></span>
+      {%- endif -%}
+      <span class="nat-gfill__body">
+        {%- if gf_eyebrow != blank -%}<span class="nat-gfill__eyebrow">{{ gf_eyebrow }}</span>{%- endif -%}
+        {%- if gf_title != blank -%}<span class="nat-gfill__title">{{ gf_title }}</span>{%- endif -%}
+        {%- if gf_text != blank or gf_code != blank -%}
+          <span class="nat-gfill__text">{{ gf_text }}{% if gf_code != blank %} <b class="nat-gfill__code">{{ gf_code }}</b>{% endif %}</span>
+        {%- endif -%}
+        {%- if gf_link != blank -%}
+          {%- if gf_cta != blank -%}<span class="nat-gfill__btn">{{ gf_cta }}</span>{%- endif -%}
+        {%- elsif gf_code != blank -%}
+          <button type="button" class="nat-gfill__btn" data-nat-copy="{{ gf_code | escape }}">{{ gf_cta | default: 'Copier le code' }}</button>
+          <span class="nat-visually-hidden" role="status" data-nat-copy-status></span>
+        {%- endif -%}
+      </span>
+    </{{ gf_tag }}>
+  {%- endfor -%}
+
+  {%- comment -%} copie du code dans le presse-papiers (une seule fois par page) {%- endcomment -%}
+  <script>
+    (function(){
+      if (window.natCopyReady) return;
+      window.natCopyReady = true;
+      document.addEventListener('click', function(e){
+        var btn = e.target.closest && e.target.closest('[data-nat-copy]');
+        if (!btn) return;
+        var code = btn.getAttribute('data-nat-copy');
+        var label = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', label);
+        function done(){
+          btn.textContent = 'Code copié';
+          btn.classList.add('is-done');
+          var st = btn.parentNode && btn.parentNode.querySelector('[data-nat-copy-status]');
+          if (st) st.textContent = 'Code ' + code + ' copié';
+          setTimeout(function(){
+            btn.textContent = label;
+            btn.classList.remove('is-done');
+            if (st) st.textContent = '';
+          }, 2400);
+        }
+        function fallback(){
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          done();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })();
+  </script>
+{%- endif -%}

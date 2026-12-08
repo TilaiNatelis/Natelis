@@ -164,6 +164,8 @@
         {%- else -%}
           <p class="nat-list__empty">Aucun résultat. Essayez un actif (« magnésium »), un objectif (« sommeil ») ou <a href="{{ routes.root_url }}pages/diagnostic">créez votre cure</a>.</p>
         {%- endif -%}
+        {%- comment -%} cases vides de la dernière rangée : tuile d'auto-promo {%- endcomment -%}
+        {%- if n_shown > 0 -%}{%- render 'grid-fill', gf_total: n_shown -%}{%- endif -%}
       </div>
 
       {%- if n_posts_shown > 0 -%}

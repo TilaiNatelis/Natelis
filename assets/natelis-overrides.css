@@ -44,6 +44,7 @@
     23. Recherche predictive
     24. Page d'attente (mot de passe)
     25. FAQ : rubriques
+    26. Telephone et tablette
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -215,27 +216,46 @@
 .nat-valeur__sub{font-size:var(--fs-sm);line-height:20px;color:var(--brown);}
 
 /* --- 6. Panneau des offres ------------------------------------------------ */
-.nat-promo__btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-  background:none;border:none;padding:0;margin:0;cursor:pointer;color:inherit;
-  font:inherit;letter-spacing:inherit;min-height:inherit;}
-.nat-promo__chev{font-size:var(--fs-base);line-height:1;transition:transform .2s ease;}
-.nat-promo.is-open .nat-promo__chev{transform:rotate(180deg);}
+/* Barre : les messages se centrent sur la LARGEUR DE L'ECRAN. Le chevron ne
+   fait plus partie du groupe centre (il le decalait de 9px vers la gauche) :
+   il est pose a part, sur le bord droit de la colonne, et le bouton reserve
+   la meme marge des deux cotes. Les messages occupent la meme case de
+   grille ; chacun y est centre dans les deux sens, si bien qu'un message
+   d'une ligne ne reste plus colle en haut quand l'autre en fait deux. */
+.nat-promo{position:relative;padding:0 var(--nat-edge);font-size:13.5px;letter-spacing:.02em;}
+.nat-promo__btn{position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:40px;box-sizing:border-box;padding:7px 30px;margin:0;
+  background:none;border:none;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;}
+.nat-promo__track{display:grid;align-items:center;justify-items:center;width:100%;}
+.nat-promo__msg{align-self:center;justify-self:center;max-width:100%;line-height:1.4;text-wrap:balance;}
+.nat-promo strong{font-weight:700;letter-spacing:.06em;}
+.nat-promo__chev{position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-size:var(--fs-base);line-height:1;transition:transform .2s ease;}
+.nat-promo.is-open .nat-promo__chev{transform:translateY(-50%) rotate(180deg);}
+/* Panneau : les cartes se partagent toute la largeur de la colonne (elles
+   restaient calees a gauche, sur 375px chacune) ; titre et texte centres, a
+   la meme taille d'une carte a l'autre. */
 .nat-offers{background:var(--soft);border-bottom:1px solid var(--border);}
 .nat-offers__inner{padding-top:22px;padding-bottom:30px;}
 .nat-offers__head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;}
 .nat-offers__title{font-size:var(--fs-base);font-weight:600;color:var(--green-deep);margin:0;}
 .nat-offers__close{background:none;border:none;cursor:pointer;font-size:26px;line-height:1;
   color:var(--green-deep);padding:0 4px;}
-.nat-offers__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
-.nat-offers__card{background:var(--pale);padding:20px 22px;min-width:0;}
+.nat-offers__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px),1fr));gap:16px;}
+.nat-offers__card{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--pale);padding:22px 24px;min-width:0;text-align:center;}
 .nat-offers__cardtitle{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);
-  line-height:1.2;color:var(--green-deep);margin:0;}
-.nat-offers__cardtext{font-size:var(--fs-sm);line-height:21px;color:var(--green-deep);margin:10px 0 0;}
-.nat-offers__code{background:var(--green-deep);color:#fff;padding:1px 7px;font-weight:600;}
+  line-height:1.2;color:var(--green-deep);margin:0;text-wrap:balance;}
+.nat-offers__cardtext{font-size:var(--fs-sm);line-height:22px;color:var(--green-deep);margin:8px 0 0;}
+.nat-offers__code{display:inline-block;background:var(--green-deep);color:#fff;padding:1px 8px;
+  font-weight:700;letter-spacing:.06em;line-height:20px;}
 .nat-offers__link{display:inline-block;margin-top:12px;font-size:var(--fs-sm);font-weight:600;
   color:var(--green-deep);text-decoration:underline;text-underline-offset:3px;}
 
 /* --- 7. Diagnostic -------------------------------------------------------- */
+/* « Ma cure » respire sous la barre de navigation et au-dessus de la bande
+   de reassurance, et s'aligne sur la colonne du site (1180px au plus). */
+.nat-finder{padding:clamp(24px, 3vw, 48px) var(--nat-side) var(--nat-space);}
 .nat-finder__stage--intro{display:grid;grid-template-columns:minmax(0,46%) minmax(0,54%);
   align-items:stretch;min-height:640px;background:#fff;padding:0;overflow:hidden;
   border:1px solid var(--border);}
@@ -372,10 +392,16 @@
   transition:background .2s,color .2s;}
 .nat-band__btn:hover{background:#fff;color:var(--green-deep);}
 
+/* Heros de l'accueil : sa hauteur laisse depasser, en bas de l'ecran, le haut
+   du titre de la section suivante (« Nos essentiels ») — l'espace qui precede
+   ce titre, plus 22px de lettres (17px sur telephone). */
+.nat-hero{--nat-peek:calc(var(--nat-space) + 22px);}
+
 /* « Suivez-nous » : bande de couleur pleine largeur (fond au choix dans
    l'editeur : vert pale, beige ou aucun), six visuels dans la colonne, un peu
-   moins hauts que larges (5/4) pour une rangee plus compacte. */
-.nat-social-band > .nat-wrap{padding-top:clamp(36px, 3.4vw, 62px);padding-bottom:clamp(36px, 3.4vw, 62px);}
+   moins hauts que larges (5/4) pour une rangee plus compacte. Le fond deborde
+   peu autour du titre et des visuels. */
+.nat-social-band > .nat-wrap{padding-top:clamp(20px, 1.9vw, 34px);padding-bottom:clamp(20px, 1.9vw, 34px);}
 .nat-social-band--pale{background:var(--pale);}
 .nat-social-band--beige{background:var(--beige, #F4EEE3);}
 .nat-social-band--none{background:none;}
@@ -684,6 +710,41 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-gpromo:hover .nat-gpromo__btn{background:var(--pale);}
 .nat-gpromo--dark .nat-gpromo__btn{background:var(--green-deep);color:#fff;}
 
+/* Cases de comblement (snippets/grid-fill) : quand les produits ne
+   remplissent pas la derniere rangee, une tuile prend la place exacte des
+   cases vides. Une tuile est rendue pour chaque nombre de colonnes ; seule
+   celle de la largeur d'ecran en cours s'affiche (4 colonnes au-dela de
+   1100px, 3 jusqu'a 769px, 2 en dessous — cf. .nat-grid--products). */
+.nat-gfill{display:none;grid-column:span var(--span, 1);min-height:300px;
+  flex-direction:column;align-items:center;justify-content:center;
+  background:var(--pale);color:var(--green-deep);}
+@media (min-width:1101px){ .nat-gfill--c4{display:flex;} }
+@media (min-width:769px) and (max-width:1100px){ .nat-gfill--c3{display:flex;} }
+@media (max-width:768px){ .nat-gfill--c2{display:flex;} }
+.nat-gfill__body{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;
+  align-items:center;gap:12px;width:100%;max-width:480px;padding:30px 22px;text-align:center;}
+.nat-gfill__eyebrow{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--olive-light);}
+.nat-gfill__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);line-height:1.15;
+  text-wrap:balance;}
+.nat-gfill--wide .nat-gfill__title{font-size:var(--fs-2xl);}
+.nat-gfill__text{font-size:var(--fs-sm);line-height:1.6;color:var(--brown-dark);}
+.nat-gfill__code{display:inline-block;margin:6px 0 0 4px;padding:5px 11px;border:1px dashed var(--olive);
+  background:#fff;color:var(--green-deep);font-weight:700;letter-spacing:.12em;line-height:1.2;}
+.nat-gfill__btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  padding:0 24px;margin-top:6px;border:1px solid var(--green-deep);border-radius:4px;
+  background:var(--green-deep);color:#fff;font-family:var(--sans);font-size:var(--fs-sm);font-weight:600;
+  cursor:pointer;transition:background .15s,border-color .15s;}
+.nat-gfill__btn:hover,.nat-gfill:hover a.nat-gfill__btn,a.nat-gfill:hover .nat-gfill__btn{background:var(--olive);border-color:var(--olive);}
+.nat-gfill__btn.is-done{background:var(--olive);border-color:var(--olive);}
+/* avec un visuel : texte clair sur voile sombre, comme les autres tuiles */
+.nat-gfill--img{background:var(--green-deep);color:#fff;}
+.nat-gfill--img .nat-gfill__eyebrow,.nat-gfill--img .nat-gfill__text{color:#fff;}
+.nat-gfill--img .nat-gpromo__veil{background:rgba(20,26,16,.52);}
+.nat-gfill--img .nat-gfill__code{background:transparent;border-color:#fff;color:#fff;}
+.nat-gfill--img .nat-gfill__btn{background:#fff;border-color:#fff;color:var(--green-deep);}
+.nat-gfill--img .nat-gfill__btn:hover,a.nat-gfill--img:hover .nat-gfill__btn{background:var(--pale);border-color:var(--pale);}
+
 /* --- 18. Carré d'inscription (façon Horace) ----------------------------- */
 /* Panneau sombre et photo à parts égales, sous la grille des pages de liste. */
 .nat-nlsq{padding:24px 0 72px;}
@@ -707,10 +768,8 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-nlsq__legal{font-size:var(--fs-xs);opacity:.72;margin:14px 0 0;}
 .nat-nlsq__media{position:relative;min-height:320px;}
 .nat-nlsq__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-/* Là où le carré est présent, l'inscription du pied de page ferait doublon. */
-body:has(.nat-nlsq) .nat-foot__jointitle,
-body:has(.nat-nlsq) .nat-foot__joindesc,
-body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
+/* Le pied de page est le même sur toutes les pages, inscription comprise :
+   il n'est plus allégé là où le carré est présent. */
 
 /* --- 19. Bloc qualité et bandeau d'avis (façon Horace) ------------------ */
 /* Bandeau d'avis : fond sombre d'un bord à l'autre, citation en italique
@@ -968,9 +1027,6 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
   .nat-suivi__step{padding:28px 0 0;}
   .nat-suivi__step::before{right:auto;width:7px;}
   .nat-qual__grid{gap:26px 12px;margin-top:28px;}
-  .nat-reassure__inner{justify-content:flex-start;gap:16px 14px;}
-  .nat-reassure__item{flex:1 1 calc(50% - 14px);}
-  .nat-press__sources{gap:22px 36px;}
   .nat-press__src::after{width:10px;}
   .nat-press__src.is-active::after{width:34px;}
   .nat-univ__grid{gap:12px;}
@@ -992,4 +1048,115 @@ body:has(.nat-nlsq) .nat-foot__brand form{display:none;}
   .nat-section-head,.nat-univ__head{align-items:flex-start;flex-direction:column;gap:8px;}
   .nat-crail__track > .nat-ccard{flex-basis:76%;}
   .nat-valeur{padding:14px;}
+}
+
+/* --- 26. Telephone et tablette ------------------------------------------ */
+/* Reprise d'ensemble de l'ergonomie sur petit ecran : logo au centre exact
+   de l'en-tete, recherche accessible par une loupe, barre d'offres sur deux
+   lignes equilibrees, arguments de reassurance en deux colonnes nettes,
+   sources presse sur une rangee, pied de page compact et centre, galerie
+   produit qui defile au doigt. */
+.nat-header__left{display:flex;align-items:center;gap:2px;}
+.nat-header__searchbtn{display:none;}
+
+@media (max-width:900px){
+  /* En-tete : grille a trois colonnes egales — menu et loupe a gauche, logo
+     au centre, compte et panier a droite. Les deux colonnes laterales ayant
+     la meme largeur, le logo tombe au milieu de l'ecran quel que soit le
+     nombre d'icones de chaque cote. */
+  .nat-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+    column-gap:8px;padding-top:12px;padding-bottom:12px;}
+  .nat-header__left{grid-column:1;grid-row:1;justify-self:start;margin-left:-9px;}
+  .nat-header .nat-burger{margin:0;}
+  .nat-header__searchbtn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;
+    padding:0;margin:0;background:none;border:0;cursor:pointer;color:var(--green-deep);}
+  .nat-header > .nat-logo-link{grid-column:2;grid-row:1;margin:0;}
+  .nat-header > .nat-header__spacer{display:none;}
+  .nat-header > .nat-header__icons{grid-column:3;grid-row:1;justify-self:end;gap:18px;}
+  .nat-header__logo{height:36px !important;}
+  .nat-header .nat-logo-text{font-size:30px !important;}
+  /* la loupe deroule le champ sous l'en-tete, sur toute la largeur */
+  .nat-header.is-search-open > .nat-search{display:flex;grid-column:1 / -1;grid-row:2;
+    width:auto;height:44px;margin:12px 0 2px;}
+}
+@media (max-width:360px){
+  .nat-header__logo{height:31px !important;}
+  .nat-header > .nat-header__icons{gap:14px;}
+}
+
+@media (max-width:768px){
+  /* Barre d'offres : texte un peu plus petit, deux lignes equilibrees,
+     toujours centrees sur l'ecran. */
+  .nat-hero{--nat-peek:calc(var(--nat-space) + 17px);}
+  .nat-promo{font-size:13px;letter-spacing:.01em;}
+  .nat-promo__btn{padding:6px 26px;min-height:38px;}
+  .nat-offers__cardtitle{font-size:var(--fs-lg);}
+
+  /* Reassurance : deux colonnes egales, l'icone au-dessus du texte, centre. */
+  .nat-reassure__inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;
+    padding-top:28px;padding-bottom:28px;}
+  .nat-reassure__item{flex-direction:column;align-items:center;justify-content:flex-start;
+    gap:7px;min-width:0;text-align:center;}
+  .nat-reassure__icon{font-size:20px;line-height:1;}
+  .nat-reassure__title{font-size:14.5px;line-height:1.3;}
+  .nat-reassure__text{font-size:13px;line-height:1.45;margin-top:3px;}
+
+  /* Bandeau presse : les sources tiennent sur une rangee ; un nom long passe
+     sur deux lignes au lieu de rejeter toute la source a la ligne. */
+  .nat-press{padding-top:36px;padding-bottom:30px;}
+  .nat-press__sources{flex-wrap:nowrap;justify-content:space-between;gap:14px;margin-top:24px;}
+  .nat-press__src{flex:1 1 0;min-width:0;}
+  .nat-press__name{white-space:normal;font-size:13px;letter-spacing:.05em;line-height:1.25;text-align:center;}
+  .nat-press__logo{height:22px;max-width:100%;object-fit:contain;}
+
+  /* Cartes produit : la note tient sur la largeur d'une demi-colonne. */
+  .nat-card__rating{font-size:12.5px;letter-spacing:0;}
+  .nat-card__rating span{font-size:12px;margin-left:4px;}
+
+  /* Tuiles auto-promo : voile plus dense, le texte reste lisible sur le
+     visuel quand la tuile est etroite. */
+  .nat-gpromo__veil{background:linear-gradient(180deg,rgba(20,26,16,.72) 0%,rgba(20,26,16,.48) 55%,rgba(20,26,16,.62) 100%);}
+  .nat-gpromo__body{padding:22px 14px 14px;}
+  .nat-gpromo__text{font-size:12.5px;}
+  .nat-gfill__body{padding:24px 14px;gap:10px;}
+  .nat-gfill__title{font-size:var(--fs-lg);}
+  .nat-gfill--wide .nat-gfill__title{font-size:var(--fs-xl);}
+  .nat-gfill__btn{width:100%;padding:0 12px;}
+
+  /* Fiche produit : les visuels defilent au doigt (le suivant depasse a
+     droite) au lieu de s'empiler sur quatre ecrans avant le titre. */
+  .nat-gal{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-left:calc(-1 * var(--nat-side));margin-right:calc(-1 * var(--nat-side));
+    padding-left:var(--nat-side);padding-right:var(--nat-side);scroll-padding-left:var(--nat-side);}
+  .nat-gal::-webkit-scrollbar{display:none;}
+  .nat-gal__cell{flex:0 0 86%;aspect-ratio:1/1;scroll-snap-align:start;}
+  .nat-gal__cell--wide,.nat-gal__cell:only-child{flex-basis:100%;}
+}
+@media (max-width:560px){
+  .nat-benefits{grid-template-columns:1fr;gap:12px;}
+}
+
+@media (max-width:640px){
+  /* Pied de page : marque, inscription et reseaux centres ; champ e-mail
+     et bouton sur une seule ligne (le champ s'ecrasait en colonne) ; liens
+     sur deux colonnes ; barre legale et moyens de paiement centres. */
+  .nat-foot__top{gap:36px;padding-top:44px;padding-bottom:34px;}
+  .nat-foot__brand{text-align:center;}
+  .nat-foot__logo,.nat-foot__word{margin-left:auto;margin-right:auto;}
+  .nat-foot__jointitle{margin-top:28px;}
+  .nat-foot__joindesc{margin-left:auto;margin-right:auto;font-size:14.5px;}
+  .nat-foot__form{flex-direction:row;max-width:420px;margin-left:auto;margin-right:auto;}
+  .nat-foot__input{flex:1 1 auto;min-width:0;height:50px;border-right:none;padding:0 14px;}
+  .nat-foot__submit{flex:none;height:50px;padding:0 18px;}
+  .nat-foot__social{justify-content:center;}
+  .nat-foot__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;}
+  .nat-foot__col:last-child:nth-child(odd){grid-column:1 / -1;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-content:start;}
+  .nat-foot__col:last-child:nth-child(odd) .nat-foot__coltitle{grid-column:1 / -1;}
+  .nat-foot__link{font-size:14.5px;margin-top:12px;}
+  .nat-foot__legal{flex-direction:column;align-items:center;text-align:center;gap:16px;
+    padding-top:22px;padding-bottom:26px;}
+  .nat-foot__legallinks{justify-content:center;gap:10px 20px;}
+  .nat-foot__pay{justify-content:center;}
 }

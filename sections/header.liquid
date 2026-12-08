@@ -1,7 +1,18 @@
-<div class="nat-header">
-  <button type="button" class="nat-burger" id="NatBurger" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+<div class="nat-header" id="NatHeader">
+  {%- comment -%}
+    Sur téléphone et tablette, l'en-tête devient une grille à trois colonnes :
+    menu et loupe à gauche, logo au centre exact, compte et panier à droite.
+    La loupe déroule le champ de recherche sous l'en-tête (il est masqué sous
+    900px). Sur ordinateur, ce groupe de gauche reste vide et invisible.
+  {%- endcomment -%}
+  <div class="nat-header__left">
+    <button type="button" class="nat-burger" id="NatBurger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <button type="button" class="nat-header__searchbtn" aria-label="Rechercher" aria-expanded="false" aria-controls="NatHeaderSearch">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
   <a href="{{ routes.root_url }}" class="nat-logo-link">
     {%- assign lh = section.settings.logo_height | default: 50 -%}
     {%- comment -%}
@@ -31,13 +42,13 @@
     {%- endif -%}
   </a>
 
-  <form action="{{ routes.search_url }}" method="get" role="search" class="nat-search" data-nat-ps data-index-url="{{ routes.collections_url }}/all?view=nat-index">
+  <form id="NatHeaderSearch" action="{{ routes.search_url }}" method="get" role="search" class="nat-search" data-nat-ps data-index-url="{{ routes.collections_url }}/all?view=nat-index">
     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#9a8b6c" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" name="q" placeholder="Rechercher un complément, un objectif…" aria-label="Rechercher" autocomplete="off" style="border:none;background:transparent;outline:none;font-size:16px;color:var(--green-deep);width:100%;font-family:var(--sans);">
     <input type="hidden" name="options[prefix]" value="last">
   </form>
 
-  <div style="flex:1;"></div>
+  <div class="nat-header__spacer" style="flex:1;"></div>
 
   <div class="nat-header__icons">
     <a href="{{ routes.account_url | default: routes.account_login_url }}" aria-label="Compte" style="display:flex;">
@@ -51,6 +62,25 @@
 </div>
 
 {% render 'main-nav', nav_logo: logo_src %}
+
+<script>
+  (function(){
+    var h = document.getElementById('NatHeader');
+    if(!h) return;
+    var btn = h.querySelector('.nat-header__searchbtn');
+    var form = document.getElementById('NatHeaderSearch');
+    if(!btn || !form) return;
+    btn.addEventListener('click', function(){
+      var open = !h.classList.contains('is-search-open');
+      h.classList.toggle('is-search-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open){
+        var input = form.querySelector('input[type="search"]');
+        if(input) input.focus();
+      }
+    });
+  })();
+</script>
 
 {% schema %}
 {
