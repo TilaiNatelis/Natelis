@@ -12,19 +12,19 @@
     gf_total  cases déjà occupées : les produits, plus les visuels
               auto-promo (deux cases pour un visuel « deux colonnes »)
     gf_block  facultatif : bloc « Case de comblement » de la section.
-              Sans bloc, l'offre de bienvenue (code BIENVENUE, que le bouton
-              copie).
+              Sans bloc, la mise en avant des routines (moins chères que
+              les mêmes compléments achetés séparément).
 {%- endcomment -%}
 {%- assign gf_n = gf_total | plus: 0 -%}
 {%- if gf_n > 0 -%}
   {%- liquid
     assign gf_img = blank
-    assign gf_eyebrow = 'Offre de bienvenue'
-    assign gf_title = '−15 % sur votre première commande'
-    assign gf_text = 'Avec le code'
-    assign gf_code = 'BIENVENUE'
-    assign gf_cta = 'Copier le code'
-    assign gf_link = blank
+    assign gf_eyebrow = 'Nos routines'
+    assign gf_title = 'Moins cher en routine'
+    assign gf_text = "Jusqu'à 14 % d'économie par rapport aux mêmes compléments achetés séparément."
+    assign gf_code = blank
+    assign gf_cta = 'Voir les routines'
+    assign gf_link = routes.collections_url | append: '/routines'
     if gf_block != blank
       assign gf_img = gf_block.settings.image
       assign gf_eyebrow = gf_block.settings.eyebrow

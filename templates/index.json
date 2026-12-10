@@ -176,22 +176,22 @@
         "a1": {
           "type": "avis",
           "settings": {
-            "quote": "[Exemple] Une gélule le matin, une composition courte et lisible : une cure qui s'intègre sans effort au quotidien.",
-            "source": "Nom du média"
+            "quote": "[Exemple] Une gélule le matin, une composition courte et lisible : ma cure de magnésium s'intègre sans effort à mon quotidien.",
+            "source": "Claire · Magnésium"
           }
         },
         "a2": {
           "type": "avis",
           "settings": {
-            "quote": "[Exemple] Des dosages affichés en clair, des actifs choisis pour leur assimilation : on suit sa cure en confiance.",
-            "source": "Magazine"
+            "quote": "[Exemple] Des dosages affichés en clair et une seule prise par jour : je suis ma cure de vitamine D3 en toute confiance.",
+            "source": "Thomas · Vitamine D3"
           }
         },
         "a3": {
           "type": "avis",
           "settings": {
-            "quote": "[Exemple] Formulée en Provence, fabriquée en France : une cure dont on connaît l'origine de chaque ingrédient.",
-            "source": "Marque partenaire"
+            "quote": "[Exemple] Formulée en Provence, fabriquée en France : j'aime savoir d'où vient chaque ingrédient de ma cure.",
+            "source": "Sophie · Oméga 3"
           }
         },
         "q1": {

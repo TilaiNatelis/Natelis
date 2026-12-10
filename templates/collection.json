@@ -15,10 +15,22 @@
             "span": "1",
             "theme": "light"
           }
+        },
+        "comblement_routine": {
+          "type": "comblement",
+          "settings": {
+            "eyebrow": "Nos routines",
+            "title": "Moins cher en routine",
+            "text": "Jusqu'à 14 % d'économie par rapport aux mêmes compléments achetés séparément.",
+            "code": "",
+            "cta": "Voir les routines",
+            "link": "/collections/routines"
+          }
         }
       },
       "block_order": [
-        "promo_diag"
+        "promo_diag",
+        "comblement_routine"
       ],
       "settings": {
         "heading_font_name": "",
