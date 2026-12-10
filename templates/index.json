@@ -15,11 +15,11 @@
         "slide_GVRzrt": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_xauc1xxauc1xxauc.jpg",
-            "eyebrow": "",
-            "title": "La nature, à sa juste mesure",
+            "image": "shopify://shop_images/Gemini_Generated_Image.jpg",
+            "eyebrow": "Compléments alimentaires formulés en Provence",
+            "title": "La nature, à sa juste mesure.",
             "cta_label": "Découvrir nos cures",
-            "cta_url": "",
+            "cta_url": "/collections/all",
             "text_position": "left",
             "text_theme": "light"
           }
@@ -28,10 +28,10 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_5v9hbg5v9hbg5v9h.jpg",
-            "eyebrow": "",
-            "title": "Des compléments que l'on comprend",
+            "eyebrow": "Des formules courtes et lisibles",
+            "title": "Chaque actif, chaque dosage, affiché en clair.",
             "cta_label": "Voir nos formules",
-            "cta_url": "",
+            "cta_url": "/collections/all",
             "text_position": "left",
             "text_theme": "light"
           }
@@ -40,10 +40,10 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Complement_omega_3_face_aux_Calanques.png",
-            "eyebrow": "",
-            "title": "Trouvez la cure qui vous ressemble",
-            "cta_label": "Créer ma cure",
-            "cta_url": "",
+            "eyebrow": "Ma cure",
+            "title": "Votre cure sur mesure en 2 minutes.",
+            "cta_label": "Commencer",
+            "cta_url": "/pages/diagnostic",
             "text_position": "left",
             "text_theme": "light"
           }

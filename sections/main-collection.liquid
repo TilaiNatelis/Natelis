@@ -4,39 +4,58 @@
   --------------------------------------------------------------------------
   Toutes les pages qui montrent des produits — rayons, Nouveautés, Sélection
   d'hiver — passent par cette section, sur le modèle de la référence :
-    1. bannière (visuel de la collection, titre, accroche) ;
+    1. en-tête éditorial (titre, texte, navigation entre collections) ;
     2. barre d'outils : tri à gauche, filtres à droite ;
-    3. grille de quatre colonnes, avec des emplacements « auto-promo » glissés
+    3. grille de trois colonnes, avec des emplacements « auto-promo » glissés
        entre les produits (blocs « Visuel dans la grille ») ;
     4. pagination.
   Le carré d'inscription qui suit est une section à part (newsletter-square),
   ajoutée au gabarit de collection.
 {%- endcomment -%}
-{%- if collection.image != blank -%}
-  {%- assign ban_img = collection.image | image_url: width: 2400 -%}
-{%- elsif section.settings.fallback_image != blank -%}
-  {%- assign ban_img = section.settings.fallback_image | image_url: width: 2400 -%}
-{%- else -%}
-  {%- assign ban_img = blank -%}
-{%- endif -%}
+{%- comment -%}
+  En-tête éditorial : fil d'Ariane, titre en grand, texte de la collection
+  à côté, puis la navigation entre les collections du menu principal (celles
+  qui ont des produits). La grande bannière photo a été retirée : le réglage
+  « Visuel par défaut » n'est plus utilisé.
+{%- endcomment -%}
+{%- capture cnav_raw -%}
+  {%- for l1 in linklists['main-menu'].links -%}
+    {{- l1.url -}}¦{{- l1.title -}}§
+    {%- for l2 in l1.links -%}{{- l2.url -}}¦{{- l2.title -}}§{%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign cnav_rows = cnav_raw | split: '§' -%}
+{%- assign seen = '|all|' -%}
 
-<div class="nat-wrap nat-wrap--season nat-list__top">
+<header class="nat-chead">
   <nav class="nat-list__crumbs" aria-label="Fil d'Ariane">
     <a href="{{ routes.root_url }}">Accueil</a> · <a href="{{ routes.all_products_collection_url }}">Produits</a> · <span>{{ collection.title }}</span>
   </nav>
-  <div class="nat-season-banner{% if ban_img == blank %} nat-season-banner--plain{% endif %}">
-    {%- if ban_img != blank -%}
-      <img class="nat-season-banner__img" src="{{ ban_img }}" alt="" fetchpriority="high">
-      <div class="nat-season-banner__veil"></div>
-    {%- endif -%}
-    <div class="nat-season-banner__body">
-      <h1 class="nat-season-banner__title">{{ collection.title }}</h1>
+  <div class="nat-chead__main">
+    <h1 class="nat-chead__title">{{ collection.title }}</h1>
+    <div class="nat-chead__aside">
       {%- if section.settings.show_intro and collection.description != blank -%}
-        <p class="nat-season-banner__sub">{{ collection.description | strip_html | truncatewords: 22 }}</p>
+        <p class="nat-chead__desc">{{ collection.description | strip_html | truncatewords: 40 }}</p>
       {%- endif -%}
+      <p class="nat-chead__count">{{ collection.products_count }} produit{% if collection.products_count > 1 %}s{% endif %}</p>
     </div>
   </div>
-</div>
+  <nav class="nat-cnav" aria-label="Nos collections">
+    <a class="nat-cnav__item{% if collection.handle == 'all' %} is-active{% endif %}" href="{{ routes.all_products_collection_url }}">Tous nos compléments</a>
+    {%- for row in cnav_rows -%}
+      {%- assign cols = row | strip | split: '¦' -%}
+      {%- assign u = cols[0] | strip -%}
+      {%- unless u contains '/collections/' -%}{%- continue -%}{%- endunless -%}
+      {%- assign h = u | split: '/collections/' | last | split: '?' | first | split: '/' | first -%}
+      {%- assign mark = '|' | append: h | append: '|' -%}
+      {%- if seen contains mark -%}{%- continue -%}{%- endif -%}
+      {%- assign c = collections[h] -%}
+      {%- if c == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- assign seen = seen | append: h | append: '|' -%}
+      <a class="nat-cnav__item{% if collection.handle == h %} is-active{% endif %}" href="{{ c.url }}">{{ cols[1] | strip }}</a>
+    {%- endfor -%}
+  </nav>
+</header>
 
 <div class="nat-cat-grid nat-list">
   {%- comment -%}
@@ -85,7 +104,6 @@
         </select>
         <svg class="nat-pill__icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 2v12M2.5 11.5 5 14l2.5-2.5M11 14V2M8.5 4.5 11 2l2.5 2.5"/></svg>
       </label>
-      <span class="nat-list__count">{{ collection.products_count }} produit{% if collection.products_count > 1 %}s{% endif %}</span>
     </div>
     {%- if chips != blank -%}
       <button type="button" class="nat-pill" data-nat-filter-toggle aria-controls="{{ filters_id }}" aria-expanded="{% if current_tags %}true{% else %}false{% endif %}">
@@ -180,7 +198,7 @@
     ,
     { "type": "header", "content": "Bannière" },
     { "type": "checkbox", "id": "show_intro", "label": "Afficher la description de la collection", "default": true },
-    { "type": "image_picker", "id": "fallback_image", "label": "Visuel par défaut", "info": "Utilisé quand la collection n'a pas d'image (Admin > Collections). Sans visuel, la bannière devient un aplat de couleur." }
+    { "type": "image_picker", "id": "fallback_image", "label": "Visuel par défaut", "info": "N'est plus utilisé : les pages catalogue ont désormais un en-tête sans photo." }
   ],
   "blocks": [
     {

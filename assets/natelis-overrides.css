@@ -45,6 +45,8 @@
     24. Page d'attente (mot de passe)
     25. FAQ : rubriques
     26. Telephone et tablette
+    27. Pages catalogue
+    28. Heros de l'accueil
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -121,18 +123,20 @@
 .nat-card__obj{display:block;height:30px;line-height:30px;margin-top:19px;
   font-size:var(--fs-lg);font-weight:400;letter-spacing:0;text-transform:none;
   color:var(--green-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* Le nom prend sa hauteur naturelle (une ou deux lignes) ; prix et note
+   partagent une ligne, calee en bas de la carte avec le bouton. Un nom court
+   ou un produit sans note ne laisse plus de trou sous le nom. */
 .nat-card__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
-  overflow:hidden;height:60px;line-height:30px;margin-top:0;
+  overflow:hidden;height:auto;line-height:30px;margin-top:0;
   font-size:var(--fs-lg);font-weight:400;color:var(--olive);}
-.nat-card__rating{height:30px;line-height:30px;margin-top:0;
-  font-size:var(--fs-base);color:var(--green-deep);letter-spacing:.05em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* une seule ligne : sur une carte etroite, « avis » passait a la ligne et
-   venait se poser sur le prix */
-.nat-card__rating span{font-size:var(--fs-sm);color:var(--brown);letter-spacing:0;margin-left:5px;}
-.nat-card__row{margin-top:auto;}
-.nat-card__price{display:block;height:30px;line-height:30px;margin:0 0 14px;
+.nat-card__row{margin-top:auto;padding-top:12px;}
+.nat-card__pr{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:4px 12px;margin:0 0 14px;}
+.nat-card__price{display:block;height:auto;line-height:1.3;margin:0;white-space:nowrap;
   font-size:var(--fs-lg);font-weight:700;color:var(--green-deep);}
+.nat-card__rating{height:auto;line-height:1.3;margin:0;font-size:var(--fs-sm);
+  color:var(--green-deep);letter-spacing:0;white-space:nowrap;}
+.nat-card__rating span{font-size:var(--fs-sm);color:var(--brown);letter-spacing:0;margin-left:1px;}
 .nat-card__compare{font-size:var(--fs-base);margin-left:8px;}
 .nat-card__add{height:56px;font-size:var(--fs-base);}
 
@@ -446,7 +450,7 @@
 .nat-cat-count{font-size:var(--fs-sm);color:var(--brown);margin:0 0 20px;}
 
 /* Quatre colonnes ; gouttieres relevees : 32px horizontal, 44px vertical. */
-.nat-grid--products,.nat-grid--season{grid-template-columns:repeat(4,1fr);gap:44px 32px;}
+.nat-grid--products,.nat-grid--season{grid-template-columns:repeat(3,1fr);gap:44px 32px;}
 .nat-grid--products > *,.nat-grid--season > *{min-width:0;}
 
 /* --- 12. Fiche produit : galerie figee ------------------------------------ */
@@ -599,6 +603,11 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-foot__input,.nat-foot__submit{border-radius:0 !important;}
 .nat-foot__pay svg,.nat-foot__pay .nat-pay__icon{height:20px;}
 
+/* panier lateral : libelles centres dans les deux sens, acces a la page panier */
+.nat-drawer__cta{display:flex !important;align-items:center;justify-content:center;width:100%;
+  height:50px;margin-top:12px;padding:0 20px;text-align:center;box-sizing:border-box;}
+.nat-drawer__fullcart{margin-top:10px;}
+button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;font-family:var(--sans);}
 .nat-drawer__line{display:flex;justify-content:space-between;gap:12px;
   font-size:var(--fs-sm);color:var(--olive);font-weight:600;margin-bottom:8px;}
 .nat-drawer__taxes{font-size:11.5px;color:#9a8b6c;margin:6px 0 0;}
@@ -723,13 +732,12 @@ a.nat-promo__inner:hover .nat-promo__img,
 /* Cases de comblement (snippets/grid-fill) : quand les produits ne
    remplissent pas la derniere rangee, une tuile prend la place exacte des
    cases vides. Une tuile est rendue pour chaque nombre de colonnes ; seule
-   celle de la largeur d'ecran en cours s'affiche (4 colonnes au-dela de
-   1100px, 3 jusqu'a 769px, 2 en dessous — cf. .nat-grid--products). */
+   celle de la largeur d'ecran en cours s'affiche (3 colonnes a partir de
+   769px, 2 en dessous — cf. .nat-grid--products). */
 .nat-gfill{display:none;grid-column:span var(--span, 1);min-height:300px;
   flex-direction:column;align-items:center;justify-content:center;
   background:var(--pale);color:var(--green-deep);}
-@media (min-width:1101px){ .nat-gfill--c4{display:flex;} }
-@media (min-width:769px) and (max-width:1100px){ .nat-gfill--c3{display:flex;} }
+@media (min-width:769px){ .nat-gfill--c3{display:flex;} }
 @media (max-width:768px){ .nat-gfill--c2{display:flex;} }
 .nat-gfill__body{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;
   align-items:center;gap:12px;width:100%;max-width:480px;padding:30px 22px;text-align:center;}
@@ -1017,9 +1025,8 @@ a.nat-promo__inner:hover .nat-promo__img,
 @media (max-width:768px){
   :root{--fs-3xl:30px;--fs-2xl:24px;--fs-xl:20px;--fs-lg:16px;--fs-md:15px;}
   .nat-card__obj{height:24px;line-height:24px;margin-top:14px;}
-  .nat-card__name{height:48px;line-height:24px;}
-  .nat-card__rating{height:24px;line-height:24px;}
-  .nat-card__price{height:24px;line-height:24px;margin-bottom:10px;}
+  .nat-card__name{line-height:24px;}
+  .nat-card__pr{margin-bottom:10px;}
   .nat-card__add{height:46px;}
   .nat-season-banner{min-height:150px;padding:24px 20px;}
   .nat-slider > *{flex-basis:calc((100% - 2 * var(--nat-gap-prod)) / 2.15);}
@@ -1119,8 +1126,7 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-press__logo{height:22px;max-width:100%;object-fit:contain;}
 
   /* Cartes produit : la note tient sur la largeur d'une demi-colonne. */
-  .nat-card__rating{font-size:12.5px;letter-spacing:0;}
-  .nat-card__rating span{font-size:12px;margin-left:4px;}
+  .nat-card__rating,.nat-card__rating span{font-size:12px;}
 
   /* Tuiles auto-promo : voile plus dense, le texte reste lisible sur le
      visuel quand la tuile est etroite. */
@@ -1168,4 +1174,89 @@ a.nat-promo__inner:hover .nat-promo__img,
     padding-top:22px;padding-bottom:26px;}
   .nat-foot__legallinks{justify-content:center;gap:10px 20px;}
   .nat-foot__pay{justify-content:center;}
+}
+
+/* --- 27. Pages catalogue (Nouveautes, Selection d'hiver, Produits...) ---- */
+/* Plus de grande banniere : un en-tete editorial — titre en grand, texte de
+   la collection a cote, puis la navigation entre collections — et une
+   grille de trois cartes plus grandes, sur fond lin, pour que chaque produit
+   ait de la presence. Les tuiles auto-promo et le carre d'inscription
+   restent tels quels. */
+.nat-chead{box-sizing:border-box;width:var(--nat-col);margin:0 auto;padding-top:20px;}
+.nat-chead .nat-list__crumbs{margin:0 0 clamp(26px, 3vw, 46px);}
+.nat-chead__main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:end;
+  gap:20px 64px;padding-bottom:clamp(22px, 2.2vw, 34px);border-bottom:1px solid var(--border);}
+.nat-chead__title{font-family:var(--serif);font-weight:400;font-size:clamp(42px, 4.6vw, 72px);
+  line-height:.98;letter-spacing:-.01em;color:var(--green-deep);margin:0;}
+.nat-chead__desc{font-size:var(--fs-base);line-height:1.7;color:var(--brown-dark);margin:0;}
+.nat-chead__count{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--olive-light);margin:12px 0 0;}
+.nat-cnav{display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:16px;}
+.nat-cnav__item{padding:5px 0;border-bottom:1px solid transparent;font-size:var(--fs-sm);
+  color:var(--brown);white-space:nowrap;transition:color .15s,border-color .15s;}
+.nat-cnav__item:hover{color:var(--green-deep);}
+.nat-cnav__item.is-active{color:var(--green-deep);font-weight:600;border-bottom-color:var(--green-deep);}
+
+.nat-cat-grid.nat-list{padding-top:clamp(22px, 2.4vw, 36px);}
+.nat-list .nat-list__bar{margin-bottom:clamp(22px, 2.4vw, 34px);}
+.nat-list .nat-pill{height:34px;padding:0;border:0;border-radius:0 !important;background:none;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep);}
+.nat-list .nat-pill:hover{background:none;color:var(--olive);}
+.nat-list .nat-pill--select select{padding:0 24px 0 0;border-radius:0 !important;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.nat-list .nat-pill--select .nat-pill__icon{right:0;}
+.nat-list .nat-cat-filters{margin:-8px 0 28px;}
+
+.nat-list .nat-grid--products{gap:clamp(40px, 4vw, 64px) clamp(16px, 2vw, 30px);}
+.nat-list .nat-card__media{aspect-ratio:4/5;background:#F3F0EA;}
+/* le blanc des photos produit se fond dans le lin du fond */
+.nat-list .nat-card__img--1{mix-blend-mode:multiply;}
+.nat-list .nat-card__badge{top:14px;left:14px;padding:6px 10px;border-radius:0 !important;background:#fff;
+  color:var(--green-deep);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.nat-list .nat-card__badge--promo{color:var(--terra);}
+.nat-list .nat-card__obj{height:auto;margin-top:18px;line-height:1.4;font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--olive-light);}
+.nat-list .nat-card__name{margin-top:6px;font-family:var(--serif);font-weight:500;
+  font-size:clamp(22px, 1.8vw, 27px);line-height:1.15;color:var(--green-deep);}
+.nat-list .nat-card__price{font-size:var(--fs-md);}
+.nat-list .nat-card__add{height:50px;border:1px solid var(--green-deep);background:transparent;
+  color:var(--green-deep);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.nat-list .nat-card__add:hover{background:var(--green-deep);color:#fff;}
+
+@media (max-width:900px){
+  .nat-chead__main{grid-template-columns:1fr;align-items:start;}
+}
+@media (max-width:768px){
+  .nat-chead__title{font-size:40px;}
+  /* collections : une rangee qui defile au doigt */
+  .nat-cnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:22px;
+    margin-right:calc(-1 * var(--nat-side));padding-right:var(--nat-side);}
+  .nat-cnav::-webkit-scrollbar{display:none;}
+  .nat-list .nat-grid--products{gap:36px 14px;}
+  .nat-list .nat-card__obj{margin-top:12px;font-size:10px;letter-spacing:.1em;}
+  .nat-list .nat-card__name{font-size:19px;}
+  .nat-list .nat-card__price{font-size:var(--fs-base);}
+  .nat-list .nat-card__add{height:44px;font-size:11px;letter-spacing:.08em;}
+  .nat-list .nat-card__badge{top:8px;left:8px;padding:4px 7px;font-size:9.5px;}
+}
+
+/* --- 28. Heros de l'accueil : ecriture plus moderne -------------------- */
+/* Facon maison de soin : un sur-titre discret, un titre en lettres fines (et
+   non plus en capitales serifs), un bouton blanc sobre, et des puces rondes. */
+.nat-hero__text{max-width:620px;}
+.nat-hero__eyebrow{font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:.01em;
+  line-height:1.5;margin:0 0 12px;}
+.nat-hero__title{font-family:var(--sans);font-weight:300;font-size:clamp(32px, 3vw, 48px);
+  line-height:1.16;letter-spacing:-.015em;margin:0 0 28px;}
+.nat-hero__overlay--light .nat-hero__eyebrow,
+.nat-hero__overlay--light .nat-hero__title{text-shadow:0 1px 18px rgba(20,26,16,.28);}
+.nat-hero__btn{height:48px;padding:0 30px;border-radius:4px !important;background:#fff;
+  color:var(--green-deep);font-family:var(--sans);font-size:15px;font-weight:400;letter-spacing:.01em;
+  box-shadow:none;}
+.nat-hero__btn:hover{background:var(--green-deep);color:#fff;}
+.nat-dot{width:10px;height:10px;box-shadow:none;background:rgba(255,255,255,.55);}
+.nat-dot.is-active{width:10px;background:#fff;}
+@media (max-width:768px){
+  .nat-hero__title{font-size:30px;margin-bottom:22px;}
+  .nat-hero__eyebrow{font-size:14px;}
 }

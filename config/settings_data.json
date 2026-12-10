@@ -140,10 +140,10 @@
           "password-launch-3"
         ],
         "settings": {
-          "launch_date": "2027-04-01T00:00:00+02:00",
+          "launch_date": "2027-02-01T00:00:00+01:00",
           "done_text": "C'est le jour J : la boutique ouvre ses portes.",
           "logo": "shopify://shop_images/4_675801cb-1dc4-4b82-9cb6-c12e273e2f38.png",
-          "eyebrow": "Ouverture le 1er avril",
+          "eyebrow": "Ouverture le 1er février",
           "title": "Nos cures arrivent bientôt",
           "text": "Des compléments alimentaires formulés en Provence, aux compositions honnêtes et lisibles. Laissez-nous votre e-mail : vous serez prévenu·e dès l'ouverture, avec nos premiers conseils.",
           "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",

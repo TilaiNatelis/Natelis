@@ -19,9 +19,10 @@
     </div>
     <div class="nat-drawer__subtotal"><span>Sous-total</span><span id="NatDrawerSubtotal"></span></div>
     <p class="nat-drawer__taxes">TVA incluse · livraison calculée au paiement</p>
-    <a href="{{ routes.cart_url }}/checkout" class="nat-btn" style="display:block;text-align:center;width:100%;margin-top:12px;">Commander</a>
-    <button type="button" class="nat-btn nat-btn--outline" id="NatDrawerContinue" style="width:100%;margin-top:10px;">Continuer mes achats</button>
-    <a href="{{ routes.cart_url }}" class="nat-drawer__viewcart">Voir le panier</a>
+    {%- comment -%} boutons en flex : le libellé est centré dans les deux sens {%- endcomment -%}
+    <a href="{{ routes.cart_url }}/checkout" class="nat-btn nat-drawer__cta">Commander</a>
+    <a href="{{ routes.cart_url }}" class="nat-btn nat-btn--outline nat-drawer__cta nat-drawer__fullcart" data-nat-fullcart>Voir mon panier complet</a>
+    <button type="button" class="nat-drawer__viewcart" id="NatDrawerContinue">Continuer mes achats</button>
     {%- if shop.enabled_payment_types.size > 0 -%}
       <div class="nat-pay nat-pay--drawer" aria-label="Moyens de paiement acceptés">
         {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'nat-pay__icon' }}{%- endfor -%}
@@ -118,7 +119,7 @@
 
   // ouvrir le panier au clic sur l'icône panier de l'en-tête
   document.querySelectorAll('a[href$="/cart"], a[href="{{ routes.cart_url }}"]').forEach(function(a){
-    if(a.closest('.nat-drawer')) return;
+    if(a.closest('.nat-drawer') || a.hasAttribute('data-nat-fullcart')) return;
     a.addEventListener('click', function(e){ if(window.innerWidth>600){ e.preventDefault(); getCart().then(function(c){ render(c); open(); }); } });
   });
 

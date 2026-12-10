@@ -10,12 +10,12 @@
     2. nouveauté  → tag "Nouveau"
     3. best-seller → tag "Best-seller"
 
-  Anatomie calée sur la référence : visuel carré, UNE ligne de gamme, le nom sur
-  deux lignes, la note, le prix, le bouton. Chaque emplacement est rendu même
-  vide et garde sa hauteur (voir .nat-card__obj et .nat-card__rating dans
-  natelis-overrides.css) : c'est ce qui donne à toutes les cartes exactement la
-  même hauteur, et aligne les boutons d'une carte à l'autre même quand un
-  produit n'a pas encore de note.
+  Anatomie : visuel, UNE ligne de gamme, le nom (une ou deux lignes, à sa
+  hauteur naturelle), puis — calés en bas de la carte — le prix avec la note
+  sur la même ligne, et le bouton. Plus d'emplacement réservé vide : un nom
+  court ou un produit sans note ne laissait plus un trou entre le nom et le
+  prix. Les boutons restent alignés d'une carte à l'autre (.nat-card__row
+  poussé en bas de la carte).
 
   La liste des tags a été retirée : elle reprenait presque toujours la ligne de
   gamme ou le nom — « ROUTINE · SOMMEIL » au-dessus de « Routine Sommeil » puis
@@ -59,12 +59,14 @@
 
   <a href="{{ product.url }}" class="nat-card__obj">{{ sub }}</a>
   <a href="{{ product.url }}" class="nat-card__name">{{ product.title }}</a>
-  <div class="nat-card__rating">
-    {%- if rating != blank -%}★★★★★ <span>{{ rating }}{% if rating_count != blank %} · {{ rating_count }} avis{% endif %}</span>{%- endif -%}
-  </div>
 
   <div class="nat-card__row">
-    <span class="nat-card__price">{{ cv.price | money }}{%- if on_sale -%}<s class="nat-card__compare">{{ cv.compare_at_price | money }}</s>{%- endif -%}</span>
+    <div class="nat-card__pr">
+      <span class="nat-card__price">{{ cv.price | money }}{%- if on_sale -%}<s class="nat-card__compare">{{ cv.compare_at_price | money }}</s>{%- endif -%}</span>
+      {%- if rating != blank -%}
+        <span class="nat-card__rating" aria-label="Note {{ rating }} sur 5{% if rating_count != blank %}, {{ rating_count }} avis{% endif %}">★ {{ rating | replace: '.', ',' }}{% if rating_count != blank %} <span>({{ rating_count }})</span>{% endif %}</span>
+      {%- endif -%}
+    </div>
     {%- form 'product', product -%}
       <input type="hidden" name="id" value="{{ cv.id }}">
       <button type="submit" class="nat-card__add"{% unless product.available %} disabled{% endunless %}>

@@ -3,10 +3,10 @@
 
   Quand les produits ne remplissent pas la dernière rangée, une tuile
   d'auto-promo prend la place exacte des cases vides : une, deux ou trois
-  cases d'un seul tenant. La grille compte 4 colonnes, 3 entre 769 et 1100px
-  et 2 en dessous : on calcule les cases vides pour chacun de ces cas et on
-  rend une tuile par cas ; le CSS (.nat-gfill--c4 / --c3 / --c2) n'affiche
-  que celle qui correspond à la largeur de l'écran.
+  cases d'un seul tenant. La grille compte 3 colonnes à partir de 769px et
+  2 en dessous : on calcule les cases vides pour chacun de ces cas et on
+  rend une tuile par cas ; le CSS (.nat-gfill--c3 / --c2) n'affiche que
+  celle qui correspond à la largeur de l'écran.
 
   Paramètres
     gf_total  cases déjà occupées : les produits, plus les visuels
@@ -39,7 +39,7 @@
       assign gf_tag = 'a'
     endif
   -%}
-  {%- for gf_c in (2..4) -%}
+  {%- for gf_c in (2..3) -%}
     {%- assign gf_r = gf_n | modulo: gf_c -%}
     {%- if gf_r == 0 -%}{%- continue -%}{%- endif -%}
     {%- assign gf_span = gf_c | minus: gf_r -%}

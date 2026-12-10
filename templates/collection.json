@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -6,7 +15,7 @@
         "promo_diag": {
           "type": "visuel",
           "settings": {
-            "image": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
+            "image": "shopify://shop_images/DSCF2851.jpg",
             "title": "Trouvez votre cure en 2 minutes",
             "text": "Quelques questions sur vos objectifs : nous composons la cure qui vous correspond.",
             "cta": "Créer ma cure",
@@ -19,6 +28,7 @@
         "comblement_routine": {
           "type": "comblement",
           "settings": {
+            "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
             "eyebrow": "Nos routines",
             "title": "Moins cher en routine",
             "text": "Jusqu'à 14 % d'économie par rapport aux mêmes compléments achetés séparément.",
@@ -35,7 +45,8 @@
       "settings": {
         "heading_font_name": "",
         "body_font_name": "",
-        "show_intro": true
+        "show_intro": true,
+        "fallback_image": "shopify://shop_images/Gemini_Generated_Image_ok8ufbok8ufbok8u.jpg"
       }
     },
     "newsletter": {
@@ -50,7 +61,7 @@
         "cta": "S'inscrire",
         "success": "Merci, votre inscription est confirmée.",
         "legal": "Désinscription en un clic, à tout moment.",
-        "image": "shopify://shop_images/Vitamine_C_liposomale_en_Provence.png"
+        "image": "shopify://shop_images/gabrielle-henderson-GaA5PrMn-co-unsplash.jpg"
       }
     }
   },
