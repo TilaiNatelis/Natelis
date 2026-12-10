@@ -25,15 +25,15 @@
         "custom_css": [],
         "settings": {
           "use_svg": false,
-          "logo": "shopify://shop_images/Ajouter_un_sous-titre_1.svg",
+          "logo": "shopify://shop_images/4_675801cb-1dc4-4b82-9cb6-c12e273e2f38.png",
           "logo_height": 40
         }
       },
       "footer": {
         "type": "footer",
         "settings": {
-          "logo": "shopify://shop_images/logo_navelie.svg",
-          "logo_height": 58,
+          "logo": "shopify://shop_images/logo_navelie_6.png",
+          "logo_height": 42,
           "join_title": "Rejoignez-nous",
           "description": "Nos conseils de saison, nos nouveautés et −15% sur votre première cure.",
           "placeholder": "E-mail",
@@ -55,6 +55,103 @@
           "cta": "J'en profite",
           "delay": 1200,
           "frequency": 1
+        }
+      },
+      "reassurance": {
+        "type": "reassurance",
+        "blocks": {
+          "reassurance-0": {
+            "type": "item",
+            "settings": {
+              "icon": "✦",
+              "title": "Livraison offerte",
+              "text": "Dès 49€ d'achat"
+            }
+          },
+          "reassurance-1": {
+            "type": "item",
+            "settings": {
+              "icon": "✦",
+              "title": "Fabriqué en France",
+              "text": "Formulé en Provence"
+            }
+          },
+          "reassurance-2": {
+            "type": "item",
+            "settings": {
+              "icon": "✦",
+              "title": "Produit traçable",
+              "text": "Origine détaillée sur nos fiches"
+            }
+          },
+          "reassurance-3": {
+            "type": "item",
+            "settings": {
+              "icon": "✦",
+              "title": "Formule honnête",
+              "text": "Composition et dosages en clair"
+            }
+          }
+        },
+        "block_order": [
+          "reassurance-0",
+          "reassurance-1",
+          "reassurance-2",
+          "reassurance-3"
+        ],
+        "settings": {}
+      },
+      "password-launch": {
+        "type": "password-launch",
+        "blocks": {
+          "password-launch-0": {
+            "type": "categorie",
+            "settings": {
+              "image": "shopify://shop_images/gabrielle-henderson-GaA5PrMn-co-unsplash.jpg",
+              "label": "Énergie & Vitalité"
+            }
+          },
+          "password-launch-1": {
+            "type": "categorie",
+            "settings": {
+              "image": "shopify://shop_images/vitaly-gariev-k1gJ1x8e81o-unsplash_1.jpg",
+              "label": "Sommeil & Stress"
+            }
+          },
+          "password-launch-2": {
+            "type": "categorie",
+            "settings": {
+              "image": "shopify://shop_images/cheyenne-doig-dPs0DEGrM9A-unsplash.jpg",
+              "label": "Beauté & Éclat"
+            }
+          },
+          "password-launch-3": {
+            "type": "categorie",
+            "settings": {
+              "image": "shopify://shop_images/venti-views-delyHN7g3HY-unsplash.jpg",
+              "label": "Sport & Mobilité"
+            }
+          }
+        },
+        "block_order": [
+          "password-launch-0",
+          "password-launch-1",
+          "password-launch-2",
+          "password-launch-3"
+        ],
+        "settings": {
+          "launch_date": "2027-04-01T00:00:00+02:00",
+          "done_text": "C'est le jour J : la boutique ouvre ses portes.",
+          "logo": "shopify://shop_images/4_675801cb-1dc4-4b82-9cb6-c12e273e2f38.png",
+          "eyebrow": "Ouverture le 1er avril",
+          "title": "Nos cures arrivent bientôt",
+          "text": "Des compléments alimentaires formulés en Provence, aux compositions honnêtes et lisibles. Laissez-nous votre e-mail : vous serez prévenu·e dès l'ouverture, avec nos premiers conseils.",
+          "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
+          "button": "Me prévenir",
+          "success_text": "Merci ! Vous serez prévenu·e dès l'ouverture de la boutique.",
+          "legal": "Un e-mail à l'ouverture, puis nos conseils de saison. Désinscription en un clic, à tout moment.",
+          "show_categories": true,
+          "cats_title": "Ce qui vous attend"
         }
       }
     },
