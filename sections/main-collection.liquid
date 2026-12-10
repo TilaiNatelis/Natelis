@@ -52,6 +52,8 @@
       {%- if seen contains mark -%}{%- continue -%}{%- endif -%}
       {%- assign c = collections[h] -%}
       {%- if c == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- comment -%} une collection qui contient tout le catalogue doublerait « Tous nos compléments » {%- endcomment -%}
+      {%- if c.products_count >= collections.all.products_count -%}{%- continue -%}{%- endif -%}
       {%- assign seen = seen | append: h | append: '|' -%}
       <a class="nat-cnav__item{% if collection.handle == h %} is-active{% endif %}" href="{{ c.url }}">{{ cols[1] | strip }}</a>
     {%- endfor -%}
