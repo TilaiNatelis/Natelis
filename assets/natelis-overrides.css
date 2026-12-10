@@ -359,14 +359,19 @@
 /* --- 10. Bandes et rangees de l'accueil ----------------------------------- */
 /* Duo d'offres (« Trouvez votre cure » et « La selection d'hiver ») : la SEULE
    bande de contenu qui va d'un bord a l'autre, pour rompre le rythme de la
-   colonne. Les photos sont jointives ; les cartes blanches, elles, restent
-   alignees sur les bords de la colonne. */
+   colonne. Les photos sont jointives ; chaque carte est centree sur SA photo,
+   en verre depoli : un blanc translucide laisse voir le visuel derriere, et
+   un leger flou garde le texte lisible quel que soit le fond. */
 .nat-offres{box-sizing:border-box;width:100%;margin:var(--nat-space) 0 0;
   grid-template-columns:1fr 1fr;gap:0;}
-.nat-offre{min-height:0;aspect-ratio:4/3;}
-.nat-offre:first-child{padding-left:var(--nat-edge-vw);justify-content:flex-start;}
-.nat-offre:last-child{padding-right:var(--nat-edge-vw);justify-content:flex-end;}
-.nat-offre__card{max-width:600px;}
+.nat-offre,.nat-offre:first-child,.nat-offre:last-child{min-height:0;aspect-ratio:4/3;
+  align-items:center;justify-content:center;padding:clamp(24px, 3vw, 48px);}
+.nat-offre__card{width:100%;max-width:470px;text-align:center;
+  background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);
+  box-shadow:0 12px 34px rgba(12,17,14,.14);}
+.nat-offre__text{color:var(--green-deep);}
+.nat-offre__btn{background:rgba(255,255,255,.35);}
 
 /* Bande editoriale : photo pleine largeur, texte centre par-dessus. */
 .nat-band{position:relative;display:flex;align-items:center;justify-content:center;
@@ -400,15 +405,20 @@
    ce titre, plus 22px de lettres (17px sur telephone). */
 .nat-hero{--nat-peek:calc(var(--nat-space) + 22px);}
 
-/* « Suivez-nous » : bande de couleur pleine largeur (fond au choix dans
-   l'editeur : vert pale, beige ou aucun), six visuels dans la colonne, un peu
-   moins hauts que larges (5/4) pour une rangee plus compacte. Le fond deborde
-   peu autour du titre et des visuels. */
-.nat-social-band > .nat-wrap{padding-top:clamp(20px, 1.9vw, 34px);padding-bottom:clamp(20px, 1.9vw, 34px);}
+/* « Suivez-nous » : le fond de couleur (vert pale, beige ou aucun, au choix
+   dans l'editeur) n'est plus une bande d'un bord a l'autre : il epouse le
+   contenu et ne deborde que d'une fine marge autour du titre, du lien
+   « Voir sur Instagram » et des six visuels — qui gardent leur taille, celle
+   de la colonne. Sur telephone, ou la colonne occupe presque tout l'ecran,
+   le fond reprend toute la largeur avec la meme marge en hauteur. */
+.nat-social-band{--soc-pad:clamp(18px, 1.7vw, 28px);box-sizing:border-box;
+  width:calc(var(--nat-col) + 2 * var(--soc-pad));margin-left:auto;margin-right:auto;
+  padding:var(--soc-pad);}
+.nat-social-band > .nat-wrap{width:100%;padding:0;}
+#MainContent > .shopify-section:last-child > .nat-social-band{margin-bottom:var(--nat-space);}
 .nat-social-band--pale{background:var(--pale);}
 .nat-social-band--beige{background:var(--beige, #F4EEE3);}
-.nat-social-band--none{background:none;}
-.nat-social-band--none > .nat-wrap{padding-top:0;}
+.nat-social-band--none{background:none;width:var(--nat-col);padding:0;}
 .nat-social{grid-template-columns:repeat(6,1fr);gap:var(--nat-gap-prod);margin-left:0;margin-right:0;}
 .nat-social__item{aspect-ratio:5/4;}
 
@@ -590,6 +600,9 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-pay--drawer{margin-top:14px;}
 /* barre legale du pied de page : fond sombre, les icones s'y posent a droite */
 .nat-foot__pay{margin-top:0;justify-content:flex-end;gap:6px;}
+/* champ e-mail et bouton accoles : angles droits (natelis.css arrondit tous
+   les champs, en !important) */
+.nat-foot__input,.nat-foot__submit{border-radius:0 !important;}
 .nat-foot__pay svg,.nat-foot__pay .nat-pay__icon{height:20px;}
 
 .nat-drawer__line{display:flex;justify-content:space-between;gap:12px;
@@ -989,9 +1002,8 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-univ__head,.nat-section-head{flex-direction:row;align-items:flex-end;gap:14px;}
   .nat-univ__grid,.nat-valeurs,.nat-qual__grid{grid-template-columns:repeat(2,1fr);}
   .nat-offres{grid-template-columns:1fr;}
-  .nat-offre,.nat-offre:first-child,.nat-offre:last-child{padding-left:var(--nat-side);
-    padding-right:var(--nat-side);justify-content:center;}
-  .nat-offre__card{max-width:none;}
+  .nat-offre,.nat-offre:first-child,.nat-offre:last-child{padding:28px var(--nat-side);}
+  .nat-offre__card{max-width:460px;}
   .nat-crail__track > .nat-ccard{flex-basis:calc((100% - var(--nat-gap-card)) / 2.15);}
   .nat-crail__arrow{top:calc((var(--nat-colw) - var(--nat-gap-card)) / 2.15 * .625);}
   .nat-offers__inner{padding:18px 0 24px;}
@@ -1018,8 +1030,10 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-slider > *{flex-basis:calc((100% - 2 * var(--nat-gap-prod)) / 2.15);}
   .nat-grid--products,.nat-grid--season{grid-template-columns:repeat(2,1fr);gap:30px 18px;}
   .nat-social{grid-template-columns:repeat(3,1fr);}
-  .nat-offre{aspect-ratio:4/3;}
+  .nat-offre,.nat-offre:first-child,.nat-offre:last-child{aspect-ratio:1/1;}
   .nat-band{aspect-ratio:4/3;}
+  .nat-social-band{width:100%;padding:22px 0;}
+  .nat-social-band > .nat-wrap{width:var(--nat-col);}
   .nat-crail__arrow{top:36vw;}
   .nat-var{flex-basis:100%;}
   .nat-cline{gap:14px;}
@@ -1150,8 +1164,7 @@ a.nat-promo__inner:hover .nat-promo__img,
   .nat-foot__jointitle{margin-top:28px;}
   .nat-foot__joindesc{margin-left:auto;margin-right:auto;font-size:14.5px;}
   .nat-foot__form{flex-direction:row;max-width:420px;margin-left:auto;margin-right:auto;}
-  .nat-foot__input{flex:1 1 auto;min-width:0;height:50px;border-right:none;border-radius:0;padding:0 14px;}
-  .nat-foot__submit{border-radius:0;}
+  .nat-foot__input{flex:1 1 auto;min-width:0;height:50px;border-right:none;padding:0 14px;}
   .nat-foot__submit{flex:none;height:50px;padding:0 18px;}
   .nat-foot__social{justify-content:center;}
   .nat-foot__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;}

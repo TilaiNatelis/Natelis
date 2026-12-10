@@ -15,7 +15,7 @@
         "slide_GVRzrt": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_ok8ufbok8ufbok8u.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_xauc1xxauc1xxauc.jpg",
             "eyebrow": "",
             "title": "La nature, à sa juste mesure",
             "cta_label": "Découvrir nos cures",
@@ -27,7 +27,7 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_l75sdml75sdml75s_1.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_5v9hbg5v9hbg5v9h.jpg",
             "eyebrow": "",
             "title": "Des compléments que l'on comprend",
             "cta_label": "Voir nos formules",
@@ -39,7 +39,7 @@
         "s2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_6_aout_2026_15_45_36.png",
+            "image": "shopify://shop_images/Complement_omega_3_face_aux_Calanques.png",
             "eyebrow": "",
             "title": "Trouvez la cure qui vous ressemble",
             "cta_label": "Créer ma cure",
@@ -92,7 +92,7 @@
         "o2": {
           "type": "offre",
           "settings": {
-            "image": "shopify://shop_images/Image_ChatGPT_7_dec._2026_18_56_17.png",
+            "image": "shopify://shop_images/Gemini_Generated_Image_5v9hbg5v9hbg5v9h.jpg",
             "title": "La sélection d'hiver",
             "text": "Quand les jours raccourcissent : nos compléments de la saison froide, de la vitamine D3 au magnésium.",
             "code": "",
@@ -176,21 +176,21 @@
         "a1": {
           "type": "avis",
           "settings": {
-            "quote": "[Exemple] Une marque provençale qui mise sur des formules courtes et des dosages lisibles.",
+            "quote": "[Exemple] Une gélule le matin, une composition courte et lisible : une cure qui s'intègre sans effort au quotidien.",
             "source": "Nom du média"
           }
         },
         "a2": {
           "type": "avis",
           "settings": {
-            "quote": "[Exemple] Remplacez ce texte par la citation exacte d'un journaliste, avec son accord.",
+            "quote": "[Exemple] Des dosages affichés en clair, des actifs choisis pour leur assimilation : on suit sa cure en confiance.",
             "source": "Magazine"
           }
         },
         "a3": {
           "type": "avis",
           "settings": {
-            "quote": "[Exemple] Remplacez ce texte par l'avis d'une marque partenaire, cité mot pour mot.",
+            "quote": "[Exemple] Formulée en Provence, fabriquée en France : une cure dont on connaît l'origine de chaque ingrédient.",
             "source": "Marque partenaire"
           }
         },
@@ -205,7 +205,7 @@
         "q2": {
           "type": "point",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_ok8ufbok8ufbok8u.jpg",
+            "image": "shopify://shop_images/DSCF2824.jpg",
             "caption": "Des formules courtes et lisibles",
             "link": ""
           }
@@ -221,7 +221,7 @@
         "q4": {
           "type": "point",
           "settings": {
-            "image": "shopify://shop_images/ochir-erdene-oyunmedeg-nHVrk02meXs-unsplash.jpg",
+            "image": "shopify://shop_images/Gemini_Generated_Image_5gx1yk5gx1yk5gx1.jpg",
             "caption": "Un emballage 100 % naturel",
             "link": ""
           }
@@ -252,7 +252,7 @@
         "p1": {
           "type": "post",
           "settings": {
-            "image": "shopify://shop_images/jorge-alberto-vega-barrera-wbNL7hPVh_o-unsplash.jpg",
+            "image": "shopify://shop_images/DSCF2854_4749ce2a-7b47-4735-bf43-4109f30888aa.jpg",
             "alt": "",
             "link": ""
           }
@@ -268,7 +268,7 @@
         "p3": {
           "type": "post",
           "settings": {
-            "image": "shopify://shop_images/Collagene_marin_dans_un_decor_mediterraneen.png",
+            "image": "shopify://shop_images/DSCF2792_cd9e8819-d425-422d-a059-ded7bacedc14.jpg",
             "alt": "",
             "link": ""
           }
@@ -276,6 +276,7 @@
         "p4": {
           "type": "post",
           "settings": {
+            "image": "shopify://shop_images/DSCF2577.jpg",
             "alt": "",
             "link": ""
           }
@@ -283,7 +284,7 @@
         "p5": {
           "type": "post",
           "settings": {
-            "image": "shopify://shop_images/Complement_Omega_3_au_jardin_mediterraneen.png",
+            "image": "shopify://shop_images/DSCF2851.jpg",
             "alt": "Oméga 3 Navélie dans un jardin méditerranéen",
             "link": ""
           }
@@ -291,7 +292,7 @@
         "p6": {
           "type": "post",
           "settings": {
-            "image": "shopify://shop_images/logo_navelie_4.png",
+            "image": "shopify://shop_images/logo_navelie_8.png",
             "alt": "Magnésium Navélie",
             "link": ""
           }
@@ -310,6 +311,7 @@
         "body_font_name": "",
         "eyebrow": "",
         "title": "Suivez-nous",
+        "bg": "pale",
         "handle": "Voir sur Instagram",
         "link": ""
       }
