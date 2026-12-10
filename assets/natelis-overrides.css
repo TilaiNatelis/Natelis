@@ -49,6 +49,7 @@
     28. Heros de l'accueil
     29. Une seule police
     30. Blocs remis dans le style
+    31. Texte mis en avant, fiche, panier, resultat de cure
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -1469,4 +1470,129 @@ button,input,select,textarea{font-family:inherit;}
   .nat-nlsq__form{flex-direction:row;}
   .nat-nlsq__input{flex:1 1 auto;width:auto;border-right:0 !important;}
   .nat-nlsq__btn{margin-top:0;}
+}
+
+/* --- 31. Retouches : texte mis en avant, fiche, panier, resultat de cure --- */
+/* Logo de l'en-tete un peu plus grand. Agrandi par une mise a l'echelle :
+   sa place dans la mise en page ne change pas, rien d'autre ne bouge. */
+.nat-header__logo,.nat-header .nat-logo-text{transform:scale(1.2);transform-origin:left center;}
+@media (max-width:900px){
+  .nat-header__logo,.nat-header .nat-logo-text{transform:scale(1.15);transform-origin:center center;}
+}
+
+/* « Ce qui fait la difference » : titre de nouveau centre ; les textes
+   passent au premier plan (plus grands, centres sous chaque visuel), les
+   visuels gardent leur taille. */
+.nat-qual__inner{text-align:center;}
+.nat-qual__caption{max-width:300px;margin:20px auto 0;font-size:clamp(17px, 1.35vw, 20px);font-weight:400;
+  line-height:1.4;letter-spacing:-.005em;color:var(--green-deep);}
+.nat-qual__caption::before{margin-bottom:8px;}
+
+/* Tuiles auto-promo : message centre sur un voile plus uniforme, titre plus
+   grand, et un vrai bouton a contour blanc — l'offre se lit au premier coup
+   d'oeil. Sans visuel (fond lin), contour vert. */
+.nat-gpromo__veil,.nat-gfill--img .nat-gpromo__veil{
+  background:radial-gradient(70% 60% at 50% 55%,rgba(16,21,13,.58),rgba(16,21,13,.30) 70%),rgba(16,21,13,.18);}
+.nat-gpromo__body,.nat-gfill__body{justify-content:center;align-items:center;text-align:center;
+  padding:clamp(24px, 2.6vw, 40px);}
+.nat-gpromo__top{align-items:center;max-width:380px;}
+.nat-gpromo__title,.nat-gfill__title,.nat-gfill--wide .nat-gfill__title{font-size:clamp(26px, 2.2vw, 34px);
+  line-height:1.12;text-shadow:0 1px 14px rgba(12,17,14,.25);}
+.nat-gfill:not(.nat-gfill--img) .nat-gfill__title{text-shadow:none;}
+.nat-gpromo__text,.nat-gfill__text{max-width:380px;font-size:var(--fs-base);line-height:1.55;}
+.nat-gpromo__text,.nat-gfill--img .nat-gfill__text{color:#fff;}
+.nat-gfill__eyebrow{font-size:11.5px;letter-spacing:.18em;}
+.nat-gpromo__btn,.nat-gfill__btn,.nat-gfill--img .nat-gfill__btn,
+.nat-gpromo:hover .nat-gpromo__btn,.nat-gfill__btn:hover,.nat-gfill--img .nat-gfill__btn:hover,.nat-gfill__btn.is-done{
+  margin-top:24px;padding:14px 24px;border:1px solid currentColor;transition:background-color .3s ease,color .3s ease;}
+.nat-gpromo__btn::after,.nat-gfill__btn::after{display:none;}
+.nat-gpromo:hover .nat-gpromo__btn,.nat-gfill--img:hover .nat-gfill__btn{background:#fff;color:var(--green-deep);}
+.nat-gfill:not(.nat-gfill--img):hover .nat-gfill__btn{background:var(--green-deep);color:#fff;}
+
+/* Fiche produit : meme forme, finitions plus sobres. */
+.nat-pdp__title{font-size:clamp(32px, 2.8vw, 44px);}
+@media (min-width:769px){
+  /* trois visuels : le dernier prend la largeur, plus de case vide */
+  .nat-gal__cell:nth-of-type(odd):last-of-type{grid-column:1 / -1;aspect-ratio:2/1;}
+}
+.nat-gal__cell:first-of-type{background:#F3F0EA;}
+.nat-gal__cell:first-of-type img{mix-blend-mode:multiply;}
+.nat-gal__badge{top:16px;left:16px;padding:6px 10px;background:#fff;border-radius:0 !important;color:var(--green-deep);
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;}
+.nat-gal__badge--promo{background:#fff;color:var(--terra);}
+.nat-gal__badge--new{background:#fff;color:var(--olive);}
+.nat-var{border-radius:0 !important;}
+.nat-var__duree{background:none;border:1px solid rgba(46,58,34,.22);font-weight:600;}
+.nat-pdp__cta{border-radius:0 !important;}
+.nat-benefit{font-size:14px;color:var(--brown-dark);}
+.nat-steps{background:#F3F0EA;border:0;}
+.nat-steps__when{background:none;color:var(--green-deep);border:1px solid rgba(46,58,34,.4);}
+.nat-recall__box{background:#F3F0EA;border:0;box-shadow:none;}
+.nat-recall__box .nat-btn{border-radius:0 !important;}
+/* bloc d'avis : masque tant qu'aucun avis n'est publie (il n'affichait
+   qu'une grande photo a cote d'une colonne vide) */
+.nat-reviews:has(.jdgm-widget:empty){display:none;}
+/* questions-reponses : la photo garde sa hauteur quand on ouvre une
+   question (elle s'etirait avec la colonne et se recadrait) */
+.nat-pfaq{align-items:start;}
+.nat-pfaq__media{position:sticky;top:20px;height:clamp(440px, 38vw, 600px);min-height:0;}
+.nat-pfaq__body{min-height:clamp(440px, 38vw, 600px);box-sizing:border-box;}
+@media (max-width:900px){
+  .nat-pfaq__media{position:static;height:240px;}
+  .nat-pfaq__body{min-height:0;}
+}
+
+/* Page panier : recapitulatif sur fond lin, lignes epurees, angles droits. */
+.nat-cart__layout{gap:clamp(36px, 4vw, 72px);}
+.nat-cart__sum{background:#F3F0EA;border:0;border-radius:0;padding:clamp(26px, 2.6vw, 38px);}
+.nat-cart__sumtitle{margin-bottom:22px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive-light);}
+.nat-cart__ship{background:#fff;border-radius:0;}
+.nat-cart__sep{background:rgba(46,58,34,.12);}
+.nat-cart__row--total{font-size:var(--fs-lg);}
+.nat-cart__checkout{height:56px;border-radius:0 !important;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.nat-cart__promo input,.nat-cart__promo .nat-btn,.nat-cart__note textarea,.nat-cart__notesave{border-radius:0 !important;}
+.nat-cline{gap:24px;padding:26px 0;}
+.nat-cline__media{width:112px;height:140px;border-radius:0;background:#F3F0EA;}
+.nat-cline__media img{mix-blend-mode:multiply;}
+.nat-cline__name{font-size:var(--fs-md);font-weight:400;}
+.nat-cline__duree{background:none;border:1px solid rgba(46,58,34,.22);font-weight:600;}
+.nat-cline__qty{border-radius:0 !important;}
+.nat-cline__remove,.nat-cart__back{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.nat-cart__back{color:var(--green-deep);}
+.nat-cart__notesave{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:10.5px;}
+
+/* Resultat de « Ma cure » : la photo d'en-tete s'affiche enfin sur toute la
+   largeur (dans la colonne flexible, elle etait reduite a 0px de large),
+   puis une presentation plus editoriale : filets fins, fond lin, angles
+   droits. */
+.nat-finder__stage--result::before{align-self:stretch;width:100%;height:clamp(220px, 24vw, 360px);
+  margin-bottom:clamp(30px, 3vw, 48px);}
+.nat-finder__stage--result .nat-finder__title{font-size:var(--fs-3xl);}
+.nat-finder__prio,.nat-finder__prio--alt{padding:7px 12px;background:none;border:1px solid rgba(46,58,34,.45);
+  border-radius:0 !important;color:var(--green-deep);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.nat-finder__recap{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:20px 0;font-size:var(--fs-md);line-height:1.6;color:var(--brown-dark);}
+.nat-cure-list{gap:0;border-top:1px solid var(--border);}
+.nat-cure-item{gap:28px;padding:26px 0;background:none;border:0;border-bottom:1px solid var(--border);}
+.nat-cure-item__media{width:140px;aspect-ratio:4/5;background:#F3F0EA;}
+.nat-cure-item__media img{mix-blend-mode:multiply;}
+.nat-cure-item__spec{padding:5px 10px;background:none;border:1px solid rgba(46,58,34,.2);color:var(--green-deep);
+  font-size:11px;letter-spacing:.06em;}
+.nat-cure-item__buy .nat-card__add,.nat-cure-item__buy button{border-radius:0 !important;}
+.nat-ritual__col{background:#F3F0EA;border:0;padding:30px;}
+.nat-ritual__title{font-size:var(--fs-xl);}
+.nat-finder__total{border-radius:0 !important;padding:26px 32px;}
+.nat-finder__total .nat-finder__cta{border-radius:0 !important;}
+.nat-finder__ghost,.nat-finder__ghost:hover{height:auto;padding:0 0 6px;background:none;border:0;
+  border-bottom:1px solid currentColor;border-radius:0 !important;color:var(--green-deep);
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.nat-finder__ghost:hover{color:var(--olive);}
+@media (max-width:768px){
+  .nat-cure-item__media{width:100%;aspect-ratio:16/10;}
+  .nat-gpromo__body,.nat-gfill__body{padding:18px 12px;}
+  .nat-gpromo__title,.nat-gfill__title,.nat-gfill--wide .nat-gfill__title{font-size:20px;}
+  .nat-gpromo__text,.nat-gfill__text{font-size:12.5px;}
+  .nat-gpromo__btn,.nat-gfill__btn,.nat-gfill--img .nat-gfill__btn{margin-top:14px;padding:11px 12px;font-size:10px;letter-spacing:.08em;}
+  .nat-qual__caption{font-size:16px;margin-top:14px;}
+  .nat-cline__media{width:88px;height:110px;}
 }
