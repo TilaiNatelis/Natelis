@@ -1294,6 +1294,8 @@ button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;f
 :root{--fs-3xl:38px;--fs-2xl:28px;--fs-xl:21px;}
 @media (max-width:768px){ :root{--fs-3xl:28px;--fs-2xl:23px;--fs-xl:19px;} }
 .nat-nav__list,.nat-mega__cardlabel{font-family:var(--sans);}
+/* les boutons et champs n'heritent pas de la police par defaut (Arial) */
+button,input,select,textarea{font-family:inherit;}
 .nat-band__title,.nat-cart__sumtitle,.nat-cart__title,.nat-chead__title,.nat-cure-item__name,
 .nat-faq__group,.nat-feat__name,.nat-finder__blocktitle,.nat-finder__q,
 .nat-finder__stage--intro .nat-finder__title,.nat-finder__title,.nat-foot__word,
