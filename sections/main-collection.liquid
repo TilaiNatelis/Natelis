@@ -20,7 +20,8 @@
 {%- endcomment -%}
 {%- capture cnav_raw -%}
   {%- for l1 in linklists['main-menu'].links -%}
-    {{- l1.url -}}¦{{- l1.title -}}§
+    {%- comment -%} un titre de menu déroulant (« Produits ») doublerait « Tous nos compléments » {%- endcomment -%}
+    {%- if l1.links.size == 0 -%}{{- l1.url -}}¦{{- l1.title -}}§{%- endif -%}
     {%- for l2 in l1.links -%}{{- l2.url -}}¦{{- l2.title -}}§{%- endfor -%}
   {%- endfor -%}
 {%- endcapture -%}
