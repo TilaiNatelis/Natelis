@@ -132,12 +132,19 @@
 
         <div class="nat-cart__sep"></div>
 
-        <label class="nat-cart__promolabel" for="nat-promo-input">{{ section.settings.promo_label | default: 'Code promo' }}</label>
-        <div class="nat-cart__promo">
-          <input id="nat-promo-input" type="text" placeholder="Ex. AUTOMNE" autocomplete="off">
-          <button type="button" id="nat-promo-btn" class="nat-btn nat-btn--sm">Appliquer</button>
-        </div>
-        <p class="nat-cart__promohint">{{ section.settings.promo_hint | default: 'Le code est validé immédiatement : la remise apparaît ci-dessus.' }}</p>
+        {%- comment -%}
+          Code promo replié : un simple lien « J'ai un code promo » ; le champ
+          n'apparaît qu'au clic. Aucun code n'est suggéré dans le champ.
+        {%- endcomment -%}
+        <details class="nat-cart__code">
+          <summary class="nat-cart__codetoggle">{{ section.settings.promo_label | default: "J'ai un code promo" }}</summary>
+          <div class="nat-cart__promo">
+            <label class="nat-visually-hidden" for="nat-promo-input">Code promo</label>
+            <input id="nat-promo-input" type="text" placeholder="Votre code" autocomplete="off">
+            <button type="button" id="nat-promo-btn" class="nat-btn nat-btn--sm">Appliquer</button>
+          </div>
+          <p class="nat-cart__promohint">{{ section.settings.promo_hint | default: 'Le code est validé immédiatement : la remise apparaît ci-dessus.' }}</p>
+        </details>
 
         <div class="nat-cart__sep"></div>
 
@@ -214,7 +221,7 @@
     { "type": "number", "id": "free_ship", "label": "Seuil livraison offerte (€)", "info": "Laissé ici pour mémoire : c'est le réglage global du thème qui fait foi, pour que le panier et le tiroir affichent le même seuil.", "default": 49 },
     { "type": "text", "id": "free_ship_ok", "label": "Message livraison offerte", "default": "✦ Votre livraison est offerte." },
     { "type": "text", "id": "free_ship_pending", "label": "Message seuil non atteint", "info": "Utilisez {montant} pour insérer le reste à atteindre.", "default": "Plus que {montant} pour bénéficier de la livraison offerte." },
-    { "type": "text", "id": "promo_label", "label": "Libellé code promo", "default": "Code promo" },
+    { "type": "text", "id": "promo_label", "label": "Lien code promo", "default": "J'ai un code promo" },
     { "type": "text", "id": "promo_hint", "label": "Aide code promo", "default": "Le code est validé immédiatement : la remise apparaît ci-dessus." },
     { "type": "text", "id": "taxes_note", "label": "Mention sous le total", "default": "TVA incluse. Les frais de livraison sont calculés à l’étape suivante." },
     { "type": "text", "id": "checkout_label", "label": "Bouton commande", "default": "Passer la commande" },

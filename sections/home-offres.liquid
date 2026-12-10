@@ -1,7 +1,9 @@
 {% render 'section-fonts', section: section %}
 {%- comment -%}
-  Bande d'offres : des panneaux visuels jointifs, chacun avec sa carte blanche
-  posée en bas. Un bloc = une offre. Deux ou trois par ligne, comme la référence.
+  Bande d'offres : des panneaux visuels jointifs ; le texte se pose
+  directement sur la photo, en bas à gauche, et toute la tuile est un lien.
+  Un bloc = une offre. Le code promo éventuel n'est plus affiché : il se
+  saisit dans le panier (« J'ai un code promo »).
 {%- endcomment -%}
 {%- if section.blocks.size > 0 -%}
   {%- assign offres_mod = '' -%}
@@ -15,19 +17,18 @@
         {%- assign def = offre_defaults[forloop.index0] | default: offre_defaults.first -%}
         {%- assign off_img = def | asset_url -%}
       {%- endif -%}
-      <div class="nat-offre" style="background-image:url('{{ off_img }}');" {{ block.shopify_attributes }}>
+      {%- assign off_link = block.settings.link | default: routes.all_products_collection_url -%}
+      <a class="nat-offre" href="{{ off_link }}" style="background-image:url('{{ off_img }}');" {{ block.shopify_attributes }}>
         <div class="nat-offre__card">
           <h3 class="nat-offre__title">{{ block.settings.title }}</h3>
           {%- if block.settings.text != blank -%}
-            <p class="nat-offre__text">{{ block.settings.text }}
-              {%- if block.settings.code != blank -%}<br>Code : <span class="nat-offre__code">{{ block.settings.code }}</span>{%- endif -%}
-            </p>
+            <p class="nat-offre__text">{{ block.settings.text }}</p>
           {%- endif -%}
           {%- if block.settings.cta != blank -%}
-            <a class="nat-offre__btn" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.cta }}</a>
+            <span class="nat-offre__btn">{{ block.settings.cta }}<span class="nat-offre__arrow" aria-hidden="true">→</span></span>
           {%- endif -%}
         </div>
-      </div>
+      </a>
     {%- endfor -%}
   </div>
 {%- endif -%}

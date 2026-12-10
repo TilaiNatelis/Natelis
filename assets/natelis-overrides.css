@@ -47,6 +47,7 @@
     26. Telephone et tablette
     27. Pages catalogue
     28. Heros de l'accueil
+    29. Une seule police
    ========================================================================== */
 
 /* --- 0. Grille de page ---------------------------------------------------- */
@@ -188,11 +189,15 @@
   right:clamp(14px, 1.3vw, 22px);font-family:var(--sans);font-weight:700;
   font-size:clamp(13px, 0.95vw, 16px);line-height:1.3;letter-spacing:.08em;text-transform:uppercase;
   color:#fff;text-shadow:0 1px 10px rgba(12,17,14,.35);}
-.nat-ucat__go{position:absolute;left:clamp(14px, 1.3vw, 22px);bottom:clamp(14px, 1.3vw, 22px);
-  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
-  background:rgba(255,255,255,.92);color:var(--green-deep);font-size:var(--fs-sm);font-weight:600;
-  opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease;}
-.nat-ucat:hover .nat-ucat__go,.nat-ucat:focus-visible .nat-ucat__go{opacity:1;transform:none;}
+/* Survol sobre (plus de pastille « Decouvrir ») : la photo s'assombrit a
+   peine et un trait fin se trace sous le nom de la categorie. */
+.nat-ucat::after{content:"";position:absolute;inset:0;background:rgba(12,17,14,0);
+  transition:background-color .5s ease;pointer-events:none;}
+.nat-ucat:hover::after,.nat-ucat:focus-visible::after{background:rgba(12,17,14,.16);}
+.nat-ucat__label{z-index:1;}
+.nat-ucat__label::after{content:"";display:block;width:28px;height:1px;margin-top:10px;background:#fff;
+  transform-origin:left;transform:scaleX(0);transition:transform .45s ease;}
+.nat-ucat:hover .nat-ucat__label::after,.nat-ucat:focus-visible .nat-ucat__label::after{transform:scaleX(1);}
 .nat-ucat:focus-visible{outline:2px solid var(--olive);outline-offset:3px;}
 
 /* Rail editorial (« Mieux nous connaitre ») : quatre cartes et le quart de la
@@ -363,19 +368,32 @@
 /* --- 10. Bandes et rangees de l'accueil ----------------------------------- */
 /* Duo d'offres (« Trouvez votre cure » et « La selection d'hiver ») : la SEULE
    bande de contenu qui va d'un bord a l'autre, pour rompre le rythme de la
-   colonne. Les photos sont jointives ; chaque carte est centree sur SA photo,
-   en verre depoli : un blanc translucide laisse voir le visuel derriere, et
-   un leger flou garde le texte lisible quel que soit le fond. */
+   colonne. Les photos sont jointives et le texte se pose directement dessus,
+   en bas a gauche, sur un degrade sombre discret : plus de carte. Toute la
+   tuile est un lien ; au survol, la photo s'assombrit a peine, le trait sous
+   l'appel s'allonge et la fleche avance. */
 .nat-offres{box-sizing:border-box;width:100%;margin:var(--nat-space) 0 0;
   grid-template-columns:1fr 1fr;gap:0;}
-.nat-offre,.nat-offre:first-child,.nat-offre:last-child{min-height:0;aspect-ratio:4/3;
-  align-items:center;justify-content:center;padding:clamp(24px, 3vw, 48px);}
-.nat-offre__card{width:100%;max-width:470px;text-align:center;
-  background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);
-  box-shadow:0 12px 34px rgba(12,17,14,.14);}
-.nat-offre__text{color:var(--green-deep);}
-.nat-offre__btn{background:rgba(255,255,255,.35);}
+.nat-offre,.nat-offre:first-child,.nat-offre:last-child{position:relative;overflow:hidden;min-height:0;
+  aspect-ratio:6/5;align-items:flex-end;justify-content:flex-start;
+  padding:clamp(28px, 3.6vw, 60px);color:#fff;text-decoration:none;}
+.nat-offre::before{content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(0deg,rgba(16,21,13,.66) 0%,rgba(16,21,13,.26) 42%,rgba(16,21,13,0) 68%);
+  transition:background-color .5s ease;}
+.nat-offre:hover::before{background-color:rgba(16,21,13,.12);}
+.nat-offre__card{position:relative;z-index:1;width:100%;max-width:440px;padding:0;
+  background:none;border:0;border-radius:0 !important;box-shadow:none;text-align:left;}
+.nat-offre__title{margin:0;color:#fff;font-size:clamp(26px, 2.3vw, 36px);line-height:1.12;}
+.nat-offre__text{margin:12px 0 0;color:rgba(255,255,255,.86);font-size:var(--fs-base);line-height:1.6;}
+.nat-offre__btn,.nat-offre__btn:hover{display:inline-flex;align-items:center;gap:10px;height:auto;
+  margin-top:22px;padding:0 0 7px;border:0;border-radius:0 !important;background:none;color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;position:relative;}
+.nat-offre__btn::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:currentColor;transform-origin:left;transform:scaleX(.55);transition:transform .45s ease;}
+.nat-offre:hover .nat-offre__btn::after{transform:scaleX(1);}
+.nat-offre__arrow{display:inline-block;transition:transform .45s ease;}
+.nat-offre:hover .nat-offre__arrow{transform:translateX(5px);}
+.nat-offre:focus-visible{outline:2px solid #fff;outline-offset:-6px;}
 
 /* Bande editoriale : photo pleine largeur, texte centre par-dessus. */
 .nat-band{position:relative;display:flex;align-items:center;justify-content:center;
@@ -576,6 +594,10 @@ a.nat-promo__inner:hover .nat-promo__img,
 .nat-cart__promo input:focus{outline:none;border-color:var(--olive);}
 .nat-cart__promo .nat-btn{white-space:nowrap;}
 .nat-cart__promohint{font-size:11.5px;color:#9a8b6c;margin:6px 0 0;}
+.nat-cart__codetoggle{display:inline-block;cursor:pointer;list-style:none;font-size:var(--fs-sm);
+  color:var(--green-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}
+.nat-cart__codetoggle::-webkit-details-marker{display:none;}
+.nat-cart__code[open] .nat-cart__codetoggle{margin-bottom:6px;}
 .nat-cart__taxes{font-size:11.5px;color:#9a8b6c;margin:8px 0 0;}
 .nat-cart__checkout{display:block;width:100%;margin-top:18px;}
 .nat-cart__eta{font-size:var(--fs-xs);color:var(--green-deep);text-align:center;margin:12px 0 0;}
@@ -1006,7 +1028,6 @@ button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;f
   .nat-univ__grid,.nat-valeurs,.nat-qual__grid{grid-template-columns:repeat(2,1fr);}
   .nat-offres{grid-template-columns:1fr;}
   .nat-offre,.nat-offre:first-child,.nat-offre:last-child{padding:28px var(--nat-side);}
-  .nat-offre__card{max-width:460px;}
   .nat-crail__track > .nat-ccard{flex-basis:calc((100% - var(--nat-gap-card)) / 2.15);}
   .nat-crail__arrow{top:calc((var(--nat-colw) - var(--nat-gap-card)) / 2.15 * .625);}
   .nat-offers__inner{padding:18px 0 24px;}
@@ -1032,7 +1053,10 @@ button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;f
   .nat-slider > *{flex-basis:calc((100% - 2 * var(--nat-gap-prod)) / 2.15);}
   .nat-grid--products,.nat-grid--season{grid-template-columns:repeat(2,1fr);gap:30px 18px;}
   .nat-social{grid-template-columns:repeat(3,1fr);}
-  .nat-offre,.nat-offre:first-child,.nat-offre:last-child{aspect-ratio:1/1;}
+  .nat-offre,.nat-offre:first-child,.nat-offre:last-child{aspect-ratio:4/5;}
+  .nat-offre__card{padding:0;}
+  .nat-offre__title{font-size:26px;}
+  .nat-offre__text{font-size:14.5px;line-height:1.55;}
   .nat-band{aspect-ratio:4/3;}
   .nat-crail__arrow{top:36vw;}
   .nat-var{flex-basis:100%;}
@@ -1259,4 +1283,41 @@ button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;f
 @media (max-width:768px){
   .nat-hero__title{font-size:30px;margin-bottom:22px;}
   .nat-hero__eyebrow{font-size:14px;}
+}
+
+/* --- 29. Une seule police sur tout le site ------------------------------ */
+/* Titres, textes, menus : tout est desormais compose dans la police du texte
+   (Mulish), en lettres fines pour les titres — l'ecriture moderne et sobre
+   du heros. Les titres en Cormorant et les menus en Montserrat
+   disparaissent. La police se regle dans Parametres du theme > Police du
+   texte ; elle s'applique alors aussi aux titres. */
+:root{--fs-3xl:38px;--fs-2xl:28px;--fs-xl:21px;}
+@media (max-width:768px){ :root{--fs-3xl:28px;--fs-2xl:23px;--fs-xl:19px;} }
+.nat-nav__list,.nat-mega__cardlabel{font-family:var(--sans);}
+.nat-band__title,.nat-cart__sumtitle,.nat-cart__title,.nat-chead__title,.nat-cure-item__name,
+.nat-faq__group,.nat-feat__name,.nat-finder__blocktitle,.nat-finder__q,
+.nat-finder__stage--intro .nat-finder__title,.nat-finder__title,.nat-foot__word,
+.nat-formula__title,.nat-gfill__title,.nat-gpromo__title,.nat-h2,.nat-list .nat-card__name,
+.nat-nlsq__title,.nat-offers__cardtitle,.nat-offre__title,.nat-pcard__title,.nat-pdp__title,
+.nat-pfaq__title,.nat-post__title,.nat-press__name,.nat-press__quote p,.nat-promo__title,
+.nat-qual__title,.nat-rail__title,.nat-ritual__title,.nat-rte blockquote,.nat-rte h2,
+.nat-rte h3,.nat-rte h4,.nat-sci__fig,.nat-search__sub,.nat-season-banner__title,.nat-serif,
+.nat-soon__done,.nat-soon__title,.nat-soon__unit span,.nat-split__title,.nat-suivi__contact h2,
+.nat-suivi__h2,.nat-suivi__title,.nat-suivi__way h2,.nat-univ__title,.nat-univers__title,
+.nat-valeur__fig{
+  font-weight:300;letter-spacing:-.01em;}
+/* noms de produits et d'articles : un cran plus appuyes, pour la lecture */
+.nat-list .nat-card__name,.nat-cure-item__name,.nat-feat__name,.nat-pcard__title,.nat-post__title,
+.nat-rte h3,.nat-rte h4,.nat-offers__cardtitle{font-weight:400;letter-spacing:0;}
+.nat-list .nat-card__name{font-size:clamp(18px, 1.4vw, 21px);line-height:1.3;}
+.nat-chead__title{font-size:clamp(36px, 3.8vw, 58px);letter-spacing:-.02em;}
+.nat-pdp__title{text-transform:none;font-size:var(--fs-3xl);line-height:1.15;letter-spacing:-.01em;}
+/* mots en capitales (sources d'avis, mot-symbole) : petites capitales espacees */
+.nat-press__name{font-size:clamp(12px, .95vw, 14px);font-weight:600;letter-spacing:.16em;}
+.nat-foot__word{font-weight:400;letter-spacing:.14em;}
+.nat-press__quote p{font-style:normal;font-size:clamp(19px, 1.55vw, 26px);line-height:1.45;}
+@media (max-width:768px){
+  .nat-list .nat-card__name{font-size:17px;}
+  .nat-chead__title{font-size:34px;}
+  .nat-press__name{font-size:11px;letter-spacing:.1em;}
 }

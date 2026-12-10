@@ -52,11 +52,8 @@
   {%- assign bfont = settings.body_font_name | default: 'Mulish' -%}
   {%- assign hfam = hfont | replace: ' ', '+' -%}
   {%- assign bfam = bfont | replace: ' ', '+' -%}
-  {%- if hfont == bfont -%}
-    <link href="https://fonts.googleapis.com/css2?family={{ hfam }}:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  {%- else -%}
-    <link href="https://fonts.googleapis.com/css2?family={{ hfam }}:wght@400;500;600;700&family={{ bfam }}:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  {%- endif -%}
+  {%- comment -%} une seule police pour tout le site : celle du texte, en graisses 300 a 700 {%- endcomment -%}
+  <link href="https://fonts.googleapis.com/css2?family={{ bfam }}:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
   {{ content_for_header }}
   {{ 'natelis.css' | asset_url | stylesheet_tag }}
@@ -79,7 +76,7 @@
       --winter-deep: {{ settings.color_winter_text | default: '#29475A' }};
       --winter-hover: {{ settings.color_winter | default: '#DDE7EE' | color_darken: 6 }};
       --border: {{ settings.color_border | default: '#ECE4D6' }};
-      --serif: "{{ hfont }}", Georgia, serif;
+      --serif: "{{ bfont }}", -apple-system, BlinkMacSystemFont, sans-serif;
       --sans: "{{ bfont }}", -apple-system, BlinkMacSystemFont, sans-serif;
     }
     .nat-logo-text{ color: {{ settings.color_logo | default: '#4F7A1F' }}; }

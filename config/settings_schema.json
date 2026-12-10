@@ -38,8 +38,8 @@
   {
     "name": "Typographie",
     "settings": [
-      { "type": "paragraph", "content": "Choisissez la police des titres et du texte. Le changement s'applique immédiatement sur tout le site." },
-      { "type": "select", "id": "heading_font_name", "label": "Police des titres", "default": "Cormorant Garamond",
+      { "type": "paragraph", "content": "Le site utilise une seule police, celle du texte, pour les titres comme pour le texte. Le réglage « Police des titres » n'est plus utilisé." },
+      { "type": "select", "id": "heading_font_name", "label": "Police des titres (non utilisée)", "default": "Cormorant Garamond",
         "options": [
           { "value": "Cormorant Garamond", "label": "Cormorant Garamond (par défaut)" },
           { "value": "Playfair Display", "label": "Playfair Display" },
