@@ -34,22 +34,20 @@
 </div>
 
 <!-- composer sa routine + ma cure -->
-<div class="nat-wrap" style="padding-top:56px;padding-bottom:56px;">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;box-shadow:0 1px 16px rgba(12,17,14,.07);">
+<div class="nat-wrap nat-croutine">
+  <div class="nat-croutine__box">
     {%- if section.settings.image != blank -%}{%- assign cons_img = section.settings.image | image_url: width: 1000 -%}{%- else -%}{%- assign cons_img = 'prov-lavande.jpg' | asset_url -%}{%- endif -%}
-    <div style="background-image:url('{{ cons_img }}');background-size:cover;background-position:center;min-height:440px;"></div>
-    <div style="background:#fff;padding:54px 52px;display:flex;flex-direction:column;justify-content:center;">
-      <div class="nat-eyebrow" style="letter-spacing:.22em;">La routine idéale</div>
-      <h2 class="nat-serif" style="font-size:36px;line-height:1.08;margin:14px 0 22px;">Composer une cure qui vous ressemble</h2>
-      <div style="display:flex;flex-direction:column;gap:15px;">
+    <div class="nat-croutine__media" style="background-image:url('{{ cons_img }}');"></div>
+    <div class="nat-croutine__body">
+      <p class="nat-eyebrow">La routine idéale</p>
+      <h2 class="nat-croutine__title">Composer une cure qui vous ressemble</h2>
+      <ol class="nat-croutine__list">
         {%- assign checks = "Une cure ciblée sur 1 à 3 mois, plutôt qu'une prise ponctuelle|Le matin pour l'énergie, le soir pour la détente et le sommeil|Trois à quatre compléments complémentaires au maximum|Une pause d'une à deux semaines entre deux cures intensives" | split: '|' -%}
-        {%- for c in checks -%}
-          <div style="display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--olive);">✦</span><span style="font-size:14.5px;color:var(--green-text);line-height:1.5;">{{ c }}</span></div>
-        {%- endfor -%}
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;">
+        {%- for c in checks -%}<li>{{ c }}</li>{%- endfor -%}
+      </ol>
+      <div class="nat-croutine__actions">
         <a class="nat-btn" href="{{ section.settings.diag_url | default: '/pages/diagnostic' }}">Créer ma cure</a>
-        <a class="nat-btn nat-btn--outline" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Consulter la FAQ</a>
+        <a class="nat-croutine__link" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Consulter la FAQ <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>

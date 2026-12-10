@@ -12,8 +12,9 @@
 <section class="nat-nlsq">
   <div class="nat-nlsq__box{% if section.settings.image == blank %} nat-nlsq__box--solo{% endif %}">
     <div class="nat-nlsq__panel">
-      {%- if section.settings.title != blank -%}<h2 class="nat-nlsq__title">{{ section.settings.title }}</h2>{%- endif -%}
+      {%- comment -%} l'accroche passe au-dessus du titre, en petites capitales {%- endcomment -%}
       {%- if section.settings.lead != blank -%}<p class="nat-nlsq__lead">{{ section.settings.lead }}</p>{%- endif -%}
+      {%- if section.settings.title != blank -%}<h2 class="nat-nlsq__title">{{ section.settings.title }}</h2>{%- endif -%}
       {%- if section.settings.text != blank -%}<p class="nat-nlsq__text">{{ section.settings.text }}</p>{%- endif -%}
 
       {%- form 'customer', id: nl_id -%}
@@ -26,7 +27,7 @@
             <label class="nat-visually-hidden" for="{{ nl_id }}-email">Adresse e-mail</label>
             <input class="nat-nlsq__input" id="{{ nl_id }}-email" type="email" name="contact[email]"
                    placeholder="{{ section.settings.placeholder | default: 'Votre adresse e-mail' }}" autocomplete="email" required>
-            <button type="submit" class="nat-nlsq__btn">{{ section.settings.cta | default: "S'inscrire" }}</button>
+            <button type="submit" class="nat-nlsq__btn">{{ section.settings.cta | default: "S'inscrire" }}<span aria-hidden="true">→</span></button>
           </div>
         {%- endif -%}
       {%- endform -%}
