@@ -49,23 +49,24 @@
 {%- endfor -%}
 {%- assign group_list = groups | split: '|' -%}
 
-<div class="nat-wrap nat-wrap--season nat-list__top">
+{%- comment -%} En-tête éditorial, comme le catalogue : titre à gauche, champ de recherche à droite. {%- endcomment -%}
+<header class="nat-chead nat-search-head">
   <nav class="nat-list__crumbs" aria-label="Fil d'Ariane">
     <a href="{{ routes.root_url }}">Accueil</a> · <span>Recherche</span>
   </nav>
-  <div class="nat-season-banner nat-season-banner--plain">
-    <div class="nat-season-banner__body">
-      <h1 class="nat-season-banner__title">Recherche</h1>
+  <div class="nat-chead__main">
+    <h1 class="nat-chead__title">Recherche</h1>
+    <div class="nat-chead__aside">
       <form class="nat-psearch" action="{{ routes.search_url }}" method="get" role="search" data-nat-ps data-index-url="{{ routes.collections_url }}/all?view=nat-index">
         <label class="nat-visually-hidden" for="NatSearchPage">Rechercher</label>
         <input class="nat-psearch__input" id="NatSearchPage" type="search" name="q" value="{{ search.terms | escape }}"
-               placeholder="Rechercher un complément, un objectif…" autocomplete="off">
+               placeholder="Un complément, un objectif…" autocomplete="off">
         <input type="hidden" name="options[prefix]" value="last">
         <button class="nat-psearch__btn" type="submit">Rechercher</button>
       </form>
     </div>
   </div>
-</div>
+</header>
 
 <div class="nat-cat-grid nat-list">
   {%- if search.performed -%}

@@ -1,13 +1,17 @@
-<div class="nat-wrap" style="padding:60px 32px;">
-  <h1 class="nat-serif" style="font-size:38px;margin:0 0 8px;">Commande {{ order.name }}</h1>
-  <p style="color:var(--brown);margin-bottom:24px;">Passée le {{ order.created_at | date: '%d %B %Y' }}</p>
-  <table style="width:100%;border-collapse:collapse;font-size:14px;">
+<div class="nat-acct nat-acct--wide">
+  <a class="nat-acct__back" href="{{ routes.account_url }}">← Mon compte</a>
+  <h1 class="nat-acct__title">Commande {{ order.name }}</h1>
+  <p class="nat-acct__lead">Passée le {{ order.created_at | date: '%d/%m/%Y' }}{% if order.fulfillment_status_label != blank %} · {{ order.fulfillment_status_label }}{% endif %}</p>
+  <div class="nat-acct__lines">
     {%- for line in order.line_items -%}
-      <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:12px 0;">{{ line.title }} × {{ line.quantity }}</td>
-        <td style="padding:12px 0;text-align:right;">{{ line.final_line_price | money }}</td>
-      </tr>
+      <div class="nat-acct__line">
+        <span>{{ line.title }} <span class="nat-acct__qty">× {{ line.quantity }}</span></span>
+        <span class="nat-acct__amount">{{ line.final_line_price | money }}</span>
+      </div>
     {%- endfor -%}
-  </table>
-  <p style="text-align:right;margin-top:16px;font-weight:700;">Total : {{ order.total_net_amount | money }}</p>
+    <div class="nat-acct__line nat-acct__line--total">
+      <span>Total</span>
+      <span class="nat-acct__amount">{{ order.total_net_amount | money }}</span>
+    </div>
+  </div>
 </div>

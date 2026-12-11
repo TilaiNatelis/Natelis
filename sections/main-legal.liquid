@@ -1,0 +1,66 @@
+{%- comment -%}
+  Pages légales (modèle de page « legal »).
+  Les textes juridiques se rédigent une seule fois, dans Paramètres >
+  Politiques ; cette section les affiche selon l'identifiant de la page :
+    cgv                        → Conditions générales de vente
+    mentions-legales           → Mentions légales
+    politique-confidentialite  → Politique de confidentialité
+    livraison-retours          → Expédition, puis Remboursement et retours
+  Pour une autre page, indiquez les politiques voulues dans le réglage de la
+  section (ex. « shipping-policy, refund-policy »).
+  Si la page a son propre contenu, il s'affiche en tête.
+{%- endcomment -%}
+{%- assign h = page.handle -%}
+{%- case h -%}
+  {%- when 'cgv' -%}{%- assign wanted = 'terms-of-sale' -%}
+  {%- when 'mentions-legales' -%}{%- assign wanted = 'legal-notice' -%}
+  {%- when 'politique-confidentialite' -%}{%- assign wanted = 'privacy-policy' -%}
+  {%- when 'livraison-retours' -%}{%- assign wanted = 'shipping-policy,refund-policy' -%}
+  {%- else -%}{%- assign wanted = section.settings.policies | default: '' -%}
+{%- endcase -%}
+{%- assign keys = wanted | split: ',' -%}
+
+<article class="nat-doc nat-doc--legal">
+  <header class="nat-doc__head">
+    <p class="nat-doc__eyebrow">Informations légales</p>
+    <h1 class="nat-doc__title">{{ page.title }}</h1>
+  </header>
+
+  {%- if page.content != blank -%}
+    <div class="nat-rte nat-doc__body">{{ page.content }}</div>
+  {%- endif -%}
+
+  {%- for key in keys -%}
+    {%- assign k = key | strip -%}
+    {%- if k == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign found = false -%}
+    {%- for pol in shop.policies -%}
+      {%- assign pol_handle = pol.url | split: '/' | last -%}
+      {%- if pol_handle == k -%}
+        {%- if keys.size > 1 -%}<h2 class="nat-doc__h2">{{ pol.title }}</h2>{%- endif -%}
+        <div class="nat-rte nat-doc__body">{{ pol.body }}</div>
+        {%- assign found = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- unless found -%}
+      <p class="nat-doc__body"><a class="nat-doc__more" href="{{ routes.root_url }}policies/{{ k }}">Consulter le document →</a></p>
+    {%- endunless -%}
+  {%- endfor -%}
+
+  <nav class="nat-doc__legalnav" aria-label="Autres informations légales">
+    {%- unless h == 'cgv' -%}<a href="{{ routes.root_url }}pages/cgv">CGV</a>{%- endunless -%}
+    {%- unless h == 'mentions-legales' -%}<a href="{{ routes.root_url }}pages/mentions-legales">Mentions légales</a>{%- endunless -%}
+    {%- unless h == 'politique-confidentialite' -%}<a href="{{ routes.root_url }}pages/politique-confidentialite">Confidentialité</a>{%- endunless -%}
+    {%- unless h == 'livraison-retours' -%}<a href="{{ routes.root_url }}pages/livraison-retours">Livraison &amp; retours</a>{%- endunless -%}
+  </nav>
+</article>
+
+{% schema %}
+{
+  "name": "Page légale",
+  "settings": [
+    { "type": "text", "id": "policies", "label": "Politiques à afficher", "info": "Uniquement pour une page autre que CGV, Mentions légales, Confidentialité et Livraison & retours. Identifiants séparés par des virgules : terms-of-sale, legal-notice, privacy-policy, shipping-policy, refund-policy, terms-of-service." }
+  ]
+}
+{% endschema %}

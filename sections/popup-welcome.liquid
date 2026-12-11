@@ -19,7 +19,7 @@
           <button type="submit" class="nat-btn">{{ section.settings.cta }}</button>
         </div>
         {%- if form.posted_successfully? -%}
-          <p style="font-size:13px;color:var(--olive);margin-top:10px;">Merci ! Votre code est à vous. ✦</p>
+          <p style="font-size:14px;font-weight:600;color:var(--green-deep);margin-top:10px;">Merci ! Votre code de bienvenue : <strong>{{ section.settings.code | default: 'BIENVENUE' }}</strong></p>
         {%- endif -%}
       {%- endform -%}
       <button type="button" class="nat-pop__decline" id="NatPopDecline" style="background:none;border:none;color:#9a8b6c;font-size:12.5px;margin-top:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:var(--sans);">Non merci, peut-être plus tard</button>
@@ -56,7 +56,7 @@
     { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Offre de bienvenue" },
     { "type": "text", "id": "title", "label": "Titre", "default": "—15% sur votre première cure" },
     { "type": "textarea", "id": "text", "label": "Texte", "default": "Inscrivez-vous à la lettre Navélie et profitez de —15% sur votre première commande, plus nos rituels de saison." },
-    { "type": "text", "id": "code", "label": "Code promo affiché", "default": "AUTOMNE" },
+    { "type": "text", "id": "code", "label": "Code promo affiché", "default": "BIENVENUE", "info": "Doit correspondre à un code de réduction actif (Réductions)." },
     { "type": "text", "id": "cta", "label": "Bouton", "default": "J'en profite" },
     { "type": "range", "id": "delay", "label": "Délai d'apparition (ms)", "min": 0, "max": 6000, "step": 200, "unit": "ms", "default": 1200 },
     { "type": "range", "id": "frequency", "label": "Ne pas réafficher avant (jours)", "min": 0, "max": 30, "step": 1, "unit": "j", "default": 7 }

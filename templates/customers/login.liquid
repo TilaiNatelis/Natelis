@@ -1,10 +1,37 @@
-<div class="nat-wrap" style="max-width:480px;padding:60px 32px;">
-  <h1 class="nat-serif" style="font-size:42px;margin:0 0 24px;">Connexion</h1>
-  {%- form 'customer_login' -%}
-    {{ form.errors | default_errors }}
-    <input type="email" name="customer[email]" placeholder="E-mail" required style="width:100%;padding:13px 16px;margin-bottom:12px;border:1px solid var(--border);border-radius:6px;font-family:var(--sans);">
-    <input type="password" name="customer[password]" placeholder="Mot de passe" style="width:100%;padding:13px 16px;margin-bottom:16px;border:1px solid var(--border);border-radius:6px;font-family:var(--sans);">
-    <button type="submit" class="nat-btn" style="width:100%;">Se connecter</button>
+{%- comment -%} Connexion : colonne étroite, champs soulignés, mot de passe oublié dépliable. {%- endcomment -%}
+<div class="nat-acct">
+  <p class="nat-acct__eyebrow">Mon compte</p>
+  <h1 class="nat-acct__title">Connexion</h1>
+
+  {%- form 'customer_login', class: 'nat-acct__form' -%}
+    {%- if form.errors -%}<div class="nat-acct__err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <label class="nat-field"><span class="nat-field__label">Adresse e-mail</span>
+      <input class="nat-field__input" type="email" name="customer[email]" autocomplete="email" required></label>
+    <label class="nat-field"><span class="nat-field__label">Mot de passe</span>
+      <input class="nat-field__input" type="password" name="customer[password]" autocomplete="current-password"></label>
+    <button type="submit" class="nat-btn nat-acct__submit">Se connecter</button>
   {%- endform -%}
-  <p style="margin-top:18px;font-size:13.5px;"><a href="{{ routes.account_register_url }}">Créer un compte</a></p>
+
+  <details class="nat-acct__recover" id="recover">
+    <summary>Mot de passe oublié ?</summary>
+    {%- form 'recover_customer_password', class: 'nat-acct__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="nat-acct__ok" role="status">Un e-mail vient de vous être envoyé pour choisir un nouveau mot de passe.</p>
+      {%- else -%}
+        {%- if form.errors -%}<div class="nat-acct__err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <label class="nat-field"><span class="nat-field__label">Adresse e-mail du compte</span>
+          <input class="nat-field__input" type="email" name="email" autocomplete="email" required></label>
+        <button type="submit" class="nat-btn nat-btn--outline nat-acct__submit">Recevoir le lien</button>
+      {%- endif -%}
+    {%- endform -%}
+  </details>
+
+  <script>
+    (function(){
+      var d = document.getElementById('recover');
+      if (d && (location.hash === '#recover' || d.querySelector('.nat-acct__ok, .nat-acct__err'))) d.open = true;
+    })();
+  </script>
+
+  <p class="nat-acct__alt">Pas encore de compte ? <a href="{{ routes.account_register_url }}">Créer un compte</a></p>
 </div>

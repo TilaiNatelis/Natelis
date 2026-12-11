@@ -1,51 +1,50 @@
-<div class="nat-wrap" style="max-width:760px;padding:60px 32px 80px;">
-  <div class="nat-eyebrow">Nous contacter</div>
-  <h1 class="nat-serif" style="font-size:48px;margin:12px 0 0;">{{ page.title }}</h1>
-  {%- if page.content != blank -%}
-    <div class="nat-rte" style="font-size:16px;line-height:1.7;color:var(--brown-dark);margin-top:16px;">{{ page.content }}</div>
-  {%- else -%}
-    <p style="font-size:16px;line-height:1.7;color:var(--brown);margin-top:16px;">Une question sur une cure, une commande ou un conseil ? Écrivez-nous, nous répondons sous 24–48 h ouvrées.</p>
-  {%- endif -%}
-
-  {%- form 'contact' -%}
-    {%- if form.posted_successfully? -%}
-      <p style="background:var(--pale);color:var(--green-text);padding:16px 18px;border-radius:8px;margin:24px 0;">Merci, votre message a bien été envoyé. ✦</p>
+{%- comment -%}
+  Contact : présentation et coordonnées à gauche, formulaire sur fond lin à
+  droite. Le texte d'introduction vient du contenu de la page s'il existe.
+{%- endcomment -%}
+<div class="nat-contact">
+  <div class="nat-contact__intro">
+    <p class="nat-doc__eyebrow">Nous contacter</p>
+    <h1 class="nat-doc__title">{{ page.title }}</h1>
+    {%- if page.content != blank -%}
+      <div class="nat-rte nat-contact__text">{{ page.content }}</div>
+    {%- else -%}
+      <p class="nat-contact__text">Une question sur une cure, une commande ou un conseil ? Écrivez-nous, nous répondons sous 24 à 48 h ouvrées.</p>
     {%- endif -%}
-    {{ form.errors | default_errors }}
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;">
-      <input type="text" name="contact[name]" placeholder="Votre nom" value="{{ form.name }}" required
-        style="padding:14px 16px;border:1px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:14px;">
-      <input type="email" name="contact[email]" placeholder="Votre e-mail" value="{{ form.email }}" required
-        style="padding:14px 16px;border:1px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:14px;">
-    </div>
-    <input type="text" name="contact[Sujet]" placeholder="Sujet"
-      style="width:100%;margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:14px;">
-    <textarea name="contact[body]" placeholder="Votre message" rows="6" required
-      style="width:100%;margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:14px;resize:vertical;">{{ form.body }}</textarea>
-    <button type="submit" class="nat-btn" style="margin-top:18px;">Envoyer le message</button>
-  {%- endform -%}
 
-  <div style="margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-    <div style="background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:22px;">
-      <div class="nat-eyebrow">Coordonnées</div>
-      <p style="font-size:14px;color:var(--brown-dark);line-height:1.8;margin:10px 0 0;">
-        <strong style="color:var(--green-deep);">Navélie en Provence</strong><br>
-        Aix-en-Provence &amp; alentours · Provence<br>
-        E-mail : <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
-      </p>
+    <div class="nat-contact__infos">
+      <div class="nat-contact__info">
+        <p class="nat-contact__label">Coordonnées</p>
+        <p><strong>Navélie en Provence</strong><br>Aix-en-Provence &amp; alentours<br>
+          <a href="mailto:{{ shop.email }}">{{ shop.email }}</a></p>
+      </div>
+      <div class="nat-contact__info">
+        <p class="nat-contact__label">Service client</p>
+        <p>Lundi – vendredi : 9 h – 18 h<br>Samedi : 9 h – 12 h<br>Réponse sous 24 à 48 h ouvrées</p>
+      </div>
     </div>
-    <div style="background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:22px;">
-      <div class="nat-eyebrow">Horaires du service client</div>
-      <p style="font-size:14px;color:var(--brown-dark);line-height:1.8;margin:10px 0 0;">
-        Lundi – Vendredi : 9 h – 18 h<br>
-        Samedi : 9 h – 12 h<br>
-        Réponse sous 24–48 h ouvrées
-      </p>
-    </div>
+    <p class="nat-contact__note">Livraison offerte dès 49 € · Retours sous 14 jours · Paiement sécurisé</p>
   </div>
-  <p style="font-size:13px;color:var(--brown);margin-top:20px;line-height:1.7;">
-    Marque de <strong>compléments alimentaires naturels</strong> basée en <strong>Provence</strong>, nous accompagnons les habitants d'<strong>Aix-en-Provence</strong> et de toute la région. Livraison offerte dès 49€ · Satisfait ou remboursé 30 jours.
-  </p>
+
+  <div class="nat-contact__panel">
+    {%- form 'contact', class: 'nat-contact__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="nat-contact__ok" role="status">Merci, votre message a bien été envoyé. Nous vous répondons au plus vite.</p>
+      {%- endif -%}
+      {%- if form.errors -%}<div class="nat-acct__err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="nat-acct__row">
+        <label class="nat-field"><span class="nat-field__label">Votre nom</span>
+          <input class="nat-field__input" type="text" name="contact[name]" value="{{ form.name }}" autocomplete="name" required></label>
+        <label class="nat-field"><span class="nat-field__label">Votre e-mail</span>
+          <input class="nat-field__input" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" required></label>
+      </div>
+      <label class="nat-field"><span class="nat-field__label">Sujet</span>
+        <input class="nat-field__input" type="text" name="contact[Sujet]"></label>
+      <label class="nat-field"><span class="nat-field__label">Votre message</span>
+        <textarea class="nat-field__input nat-field__input--area" name="contact[body]" rows="6" required>{{ form.body }}</textarea></label>
+      <button type="submit" class="nat-btn nat-acct__submit">Envoyer le message</button>
+    {%- endform -%}
+  </div>
 
   <script type="application/ld+json">
   {

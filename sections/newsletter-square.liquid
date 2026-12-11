@@ -20,7 +20,8 @@
       {%- form 'customer', id: nl_id -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         {%- if form.posted_successfully? -%}
-          <p class="nat-nlsq__ok" role="status">{{ section.settings.success | default: 'Merci, votre inscription est confirmée.' }}</p>
+          <p class="nat-nlsq__ok" role="status">{{ section.settings.success | default: 'Merci, votre inscription est confirmée.' }}
+            {%- if section.settings.code != blank %}<br>Votre code de bienvenue : <strong>{{ section.settings.code }}</strong>{%- endif -%}</p>
         {%- else -%}
           {%- if form.errors -%}<div class="nat-nlsq__err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
           <div class="nat-nlsq__form">
@@ -56,6 +57,7 @@
     { "type": "text", "id": "placeholder", "label": "Champ e-mail", "default": "Votre adresse e-mail" },
     { "type": "text", "id": "cta", "label": "Bouton", "default": "S'inscrire" },
     { "type": "text", "id": "success", "label": "Message de confirmation", "default": "Merci, votre inscription est confirmée." },
+    { "type": "text", "id": "code", "label": "Code affiché après l'inscription", "default": "BIENVENUE", "info": "Doit correspondre à un code de réduction actif (Réductions). Laisser vide pour ne rien afficher." },
     { "type": "textarea", "id": "legal", "label": "Mention sous le formulaire", "default": "Désinscription en un clic, à tout moment." },
     { "type": "image_picker", "id": "image", "label": "Photo (à droite)" }
   ],

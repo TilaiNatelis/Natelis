@@ -167,7 +167,7 @@
           </div>
         {%- endif -%}
 
-        <p class="nat-cart__reassure">{{ section.settings.reassurance | default: 'Paiement sécurisé · Satisfait ou remboursé 30 j' }}</p>
+        <p class="nat-cart__reassure">{{ section.settings.reassurance | default: 'Paiement sécurisé · Retours sous 14 jours' }}</p>
       </aside>
     {%- endform -%}
   {%- endif -%}
@@ -226,7 +226,7 @@
     { "type": "text", "id": "taxes_note", "label": "Mention sous le total", "default": "TVA incluse. Les frais de livraison sont calculés à l’étape suivante." },
     { "type": "text", "id": "checkout_label", "label": "Bouton commande", "default": "Passer la commande" },
     { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
-    { "type": "text", "id": "reassurance", "label": "Réassurance", "default": "Paiement sécurisé · Satisfait ou remboursé 30 j" },
+    { "type": "text", "id": "reassurance", "label": "Réassurance", "default": "Paiement sécurisé · Retours sous 14 jours" },
     { "type": "header", "content": "Mot joint à la commande" },
     { "type": "text", "id": "note_label", "label": "Libellé", "default": "Un mot pour notre équipe (facultatif)" },
     { "type": "text", "id": "note_hint", "label": "Exemple affiché", "default": "Instructions de livraison, demande particulière…" }

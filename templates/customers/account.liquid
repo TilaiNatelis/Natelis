@@ -1,11 +1,11 @@
-<div class="nat-wrap" style="padding:60px 32px;">
-  <h1 class="nat-serif" style="font-size:42px;margin:0 0 8px;">Bonjour {{ customer.first_name | default: 'cher client' }}</h1>
-  <p style="font-size:13.5px;margin-bottom:36px;"><a href="{{ routes.account_logout_url }}">Se déconnecter</a></p>
+<div class="nat-acct nat-acct--wide">
+  <p class="nat-acct__eyebrow">Mon compte</p>
+  <h1 class="nat-acct__title">Bonjour {{ customer.first_name | default: 'et bienvenue' }}</h1>
+  <p class="nat-acct__links"><a href="{{ routes.account_addresses_url }}">Mes adresses</a><a href="{{ routes.account_logout_url }}">Se déconnecter</a></p>
 
   {%- comment -%} ===================== SUIVI DE CURE ===================== {%- endcomment -%}
-  <div class="nat-eyebrow">Votre rituel</div>
-  <h2 class="nat-serif" style="font-size:30px;margin:8px 0 6px;">Suivi de vos cures</h2>
-  <p style="font-size:13.5px;color:var(--brown);margin:0 0 22px;">Estimation basée sur la posologie conseillée et vos dernières commandes.</p>
+  <h2 class="nat-acct__h2">Suivi de vos cures</h2>
+  <p class="nat-acct__lead">Estimation basée sur la posologie conseillée et vos dernières commandes.</p>
 
   {%- assign now_s = 'now' | date: '%s' -%}
   {%- assign seen = '' -%}
@@ -62,24 +62,23 @@
   {%- endfor -%}
 
   {%- if cure_count == 0 -%}
-    <div style="background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:28px;text-align:center;">
-      <p style="font-size:15px;color:var(--brown);margin:0 0 16px;">Vous n'avez pas encore de cure en cours.</p>
+    <div class="nat-acct__empty">
+      <p>Vous n'avez pas encore de cure en cours.</p>
       <a class="nat-btn" href="{{ routes.root_url }}pages/diagnostic">Créer ma cure</a>
     </div>
   {%- endif -%}
 
   {%- comment -%} ===================== COMMANDES ===================== {%- endcomment -%}
-  <h2 class="nat-serif" style="font-size:30px;margin:48px 0 16px;">Vos commandes</h2>
+  <h2 class="nat-acct__h2">Vos commandes</h2>
   {%- paginate customer.orders by 12 -%}
     {%- for order in customer.orders -%}
-      <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+      <div class="nat-acct__line">
         <a href="{{ order.customer_url }}">Commande {{ order.name }}</a>
-        <span>{{ order.created_at | date: '%d/%m/%Y' }} · {{ order.total_net_amount | money }}</span>
+        <span class="nat-acct__amount">{{ order.created_at | date: '%d/%m/%Y' }} · {{ order.total_net_amount | money }}</span>
       </div>
     {%- else -%}
-      <p>Aucune commande pour le moment.</p>
+      <p class="nat-acct__lead">Aucune commande pour le moment.</p>
     {%- endfor -%}
     {{ paginate | default_pagination }}
   {%- endpaginate -%}
-  <p style="margin-top:24px;"><a href="{{ routes.account_addresses_url }}">Gérer mes adresses</a></p>
 </div>

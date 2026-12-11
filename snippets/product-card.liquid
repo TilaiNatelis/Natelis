@@ -3,8 +3,9 @@
   Paramètre : product (objet produit Shopify).
   Métachamps optionnels :
     - custom.subtitle (single_line_text)  → ligne de gamme
-    - custom.rating (number)              → note (ex. 4.8)
-    - custom.rating_count (number)        → nb d'avis
+  Les notes (custom.rating / rating_count) ne sont plus affichées : saisies à
+  la main, elles ne reposaient sur aucun avis réel. Les vraies notes
+  viendront de l'application d'avis une fois la boutique ouverte.
   Pastille (en haut à gauche), par ordre de priorité :
     1. promotion  → prix barré présent SUR LA VARIANTE AFFICHEE
     2. nouveauté  → tag "Nouveau"
@@ -27,8 +28,6 @@
   n'existe pas : seule la cure est remisée, de 15%.
 {%- endcomment -%}
 {%- assign sub = product.metafields.custom.subtitle | default: product.type -%}
-{%- assign rating = product.metafields.custom.rating -%}
-{%- assign rating_count = product.metafields.custom.rating_count -%}
 {%- assign cv = product.selected_or_first_available_variant -%}
 {%- assign on_sale = false -%}
 {%- if cv.compare_at_price != blank and cv.compare_at_price > cv.price -%}
@@ -63,9 +62,6 @@
   <div class="nat-card__row">
     <div class="nat-card__pr">
       <span class="nat-card__price">{{ cv.price | money }}{%- if on_sale -%}<s class="nat-card__compare">{{ cv.compare_at_price | money }}</s>{%- endif -%}</span>
-      {%- if rating != blank -%}
-        <span class="nat-card__rating" aria-label="Note {{ rating }} sur 5{% if rating_count != blank %}, {{ rating_count }} avis{% endif %}">★ {{ rating | replace: '.', ',' }}{% if rating_count != blank %} <span>({{ rating_count }})</span>{% endif %}</span>
-      {%- endif -%}
     </div>
     {%- form 'product', product -%}
       <input type="hidden" name="id" value="{{ cv.id }}">

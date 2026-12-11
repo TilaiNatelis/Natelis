@@ -1,9 +1,14 @@
-<div class="nat-wrap" style="padding:60px 32px;">
-  <h1 class="nat-serif" style="font-size:42px;margin:0 0 24px;">Mes adresses</h1>
-  <p style="margin-bottom:24px;"><a href="{{ routes.account_url }}">← Mon compte</a></p>
-  {%- for address in customer.addresses -%}
-    <div style="padding:16px 0;border-bottom:1px solid var(--border);">{{ address | format_address }}</div>
-  {%- else -%}
-    <p>Aucune adresse enregistrée.</p>
-  {%- endfor -%}
+<div class="nat-acct nat-acct--wide">
+  <a class="nat-acct__back" href="{{ routes.account_url }}">← Mon compte</a>
+  <h1 class="nat-acct__title">Mes adresses</h1>
+  <div class="nat-acct__list">
+    {%- for address in customer.addresses -%}
+      <div class="nat-acct__card">
+        {%- if address == customer.default_address -%}<p class="nat-acct__tag">Adresse par défaut</p>{%- endif -%}
+        <div class="nat-acct__addr">{{ address | format_address }}</div>
+      </div>
+    {%- else -%}
+      <p class="nat-acct__lead">Aucune adresse enregistrée pour le moment : elle sera ajoutée lors de votre première commande.</p>
+    {%- endfor -%}
+  </div>
 </div>

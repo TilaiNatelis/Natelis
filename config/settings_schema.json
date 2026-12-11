@@ -17,7 +17,7 @@
       { "type": "header", "content": "Texte & marque" },
       { "type": "color", "id": "color_text", "label": "Texte principal (vert foncé)", "default": "#2e3a22" },
       { "type": "color", "id": "color_accent", "label": "Accent (olive)", "default": "#526F12" },
-      { "type": "color", "id": "color_accent_light", "label": "Accent clair", "default": "#758C41" },
+      { "type": "color", "id": "color_accent_light", "label": "Accent clair", "default": "#5F7530" },
       { "type": "color", "id": "color_brown", "label": "Texte secondaire (brun)", "default": "#7B6C50" },
       { "type": "color", "id": "color_logo", "label": "Logo texte", "default": "#4F7A1F" },
       { "type": "header", "content": "Saison & alertes" },

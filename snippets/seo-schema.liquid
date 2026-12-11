@@ -75,15 +75,10 @@
     "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
     "areaServed": "Provence"
   }
-  {%- assign r = product.metafields.custom.rating.value -%}
-  {%- assign rc = product.metafields.custom.rating_count.value -%}
-  {%- if r != blank and rc != blank -%},
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "{{ r }}",
-    "reviewCount": "{{ rc }}"
-  }
-  {%- endif -%}
+  {%- comment -%}
+    Pas de note agrégée : Google l'exige adossée à de vrais avis clients.
+    À réactiver avec les données de l'application d'avis.
+  {%- endcomment -%}
 }
 </script>
 {%- endif -%}

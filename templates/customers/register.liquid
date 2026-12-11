@@ -1,11 +1,20 @@
-<div class="nat-wrap" style="max-width:480px;padding:60px 32px;">
-  <h1 class="nat-serif" style="font-size:42px;margin:0 0 24px;">Créer un compte</h1>
-  {%- form 'create_customer' -%}
-    {{ form.errors | default_errors }}
-    <input type="text" name="customer[first_name]" placeholder="Prénom" style="width:100%;padding:13px 16px;margin-bottom:12px;border:1px solid var(--border);border-radius:6px;font-family:var(--sans);">
-    <input type="text" name="customer[last_name]" placeholder="Nom" style="width:100%;padding:13px 16px;margin-bottom:12px;border:1px solid var(--border);border-radius:6px;font-family:var(--sans);">
-    <input type="email" name="customer[email]" placeholder="E-mail" required style="width:100%;padding:13px 16px;margin-bottom:12px;border:1px solid var(--border);border-radius:6px;font-family:var(--sans);">
-    <input type="password" name="customer[password]" placeholder="Mot de passe" style="width:100%;padding:13px 16px;margin-bottom:16px;border:1px solid var(--border);border-radius:6px;font-family:var(--sans);">
-    <button type="submit" class="nat-btn" style="width:100%;">Créer mon compte</button>
+<div class="nat-acct">
+  <p class="nat-acct__eyebrow">Mon compte</p>
+  <h1 class="nat-acct__title">Créer un compte</h1>
+  <p class="nat-acct__lead">Suivez vos cures, retrouvez vos commandes et vos adresses en un seul endroit.</p>
+  {%- form 'create_customer', class: 'nat-acct__form' -%}
+    {%- if form.errors -%}<div class="nat-acct__err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="nat-acct__row">
+      <label class="nat-field"><span class="nat-field__label">Prénom</span>
+        <input class="nat-field__input" type="text" name="customer[first_name]" autocomplete="given-name"></label>
+      <label class="nat-field"><span class="nat-field__label">Nom</span>
+        <input class="nat-field__input" type="text" name="customer[last_name]" autocomplete="family-name"></label>
+    </div>
+    <label class="nat-field"><span class="nat-field__label">Adresse e-mail</span>
+      <input class="nat-field__input" type="email" name="customer[email]" autocomplete="email" required></label>
+    <label class="nat-field"><span class="nat-field__label">Mot de passe</span>
+      <input class="nat-field__input" type="password" name="customer[password]" autocomplete="new-password" required></label>
+    <button type="submit" class="nat-btn nat-acct__submit">Créer mon compte</button>
   {%- endform -%}
+  <p class="nat-acct__alt">Déjà client ? <a href="{{ routes.account_login_url }}">Se connecter</a></p>
 </div>

@@ -1,37 +1,38 @@
 {% render 'section-fonts', section: section %}
-<div style="background:var(--pale);">
-  <div style="max-width:820px;margin:0 auto;padding:64px 32px 50px;text-align:center;">
-    <div class="nat-eyebrow">{{ section.settings.eyebrow | default: 'Aide & FAQ' }}</div>
-    <h1 class="nat-serif" style="font-size:52px;line-height:1.05;margin:14px 0 0;">{{ section.settings.title | default: 'Questions fréquentes' }}</h1>
-    {%- if section.settings.intro != blank -%}<p style="font-size:16px;color:var(--green-text);margin:14px auto 0;max-width:560px;">{{ section.settings.intro }}</p>{%- endif -%}
+{%- comment -%}
+  Page FAQ : même écriture que les questions de la fiche produit — titre à
+  gauche (il reste visible au défilement), questions à droite, groupées par
+  rubriques.
+{%- endcomment -%}
+<div class="nat-faqpage">
+  <div class="nat-faqpage__head">
+    <p class="nat-doc__eyebrow">{{ section.settings.eyebrow | default: 'Aide & FAQ' }}</p>
+    <h1 class="nat-doc__title">{{ section.settings.title | default: 'Questions fréquentes' }}</h1>
+    {%- if section.settings.intro != blank -%}<p class="nat-faqpage__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    <a class="nat-faqpage__contact" href="{{ routes.root_url }}pages/contact">Une autre question ? Contactez-nous →</a>
   </div>
-</div>
 
-<div class="nat-wrap" style="max-width:820px;padding-top:40px;padding-bottom:30px;">
-  {%- comment -%} le texte de la page (Admin > Pages > FAQ) sert d'introduction, au-dessus des questions {%- endcomment -%}
-  {%- if page.content != blank -%}
-    <div class="nat-rte nat-faq__intro">{{ page.content }}</div>
-  {%- endif -%}
-  {%- comment -%}
-    Les blocs « Rubrique » posent un titre de groupe entre les questions.
-  {%- endcomment -%}
-  <div class="nat-acc nat-faq">
-    {%- for block in section.blocks -%}
-      {%- if block.type == 'rubrique' -%}
-        <h2 class="nat-faq__group" {{ block.shopify_attributes }}>{{ block.settings.title }}</h2>
-      {%- else -%}
-        <details class="nat-acc__item" {{ block.shopify_attributes }}>
-          <summary>{{ block.settings.q }}</summary>
-          <div class="nat-acc__body">{{ block.settings.a }}</div>
-        </details>
-      {%- endif -%}
-    {%- endfor -%}
+  <div class="nat-faqpage__body">
+    {%- comment -%} le texte de la page (Admin > Pages > FAQ) sert d'introduction, au-dessus des questions {%- endcomment -%}
+    {%- if page.content != blank -%}
+      <div class="nat-rte nat-faq__intro">{{ page.content }}</div>
+    {%- endif -%}
+    {%- comment -%}
+      Les blocs « Rubrique » posent un titre de groupe entre les questions.
+    {%- endcomment -%}
+    <div class="nat-acc nat-faq">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'rubrique' -%}
+          <h2 class="nat-faq__group" {{ block.shopify_attributes }}>{{ block.settings.title }}</h2>
+        {%- else -%}
+          <details class="nat-acc__item" {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.q }}</summary>
+            <div class="nat-acc__body">{{ block.settings.a }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
   </div>
-</div>
-
-
-<div style="text-align:center;padding-bottom:74px;">
-  <a class="nat-btn nat-btn--outline" href="{{ routes.root_url }}pages/contact">Une autre question ? Contactez-nous</a>
 </div>
 
 {%- comment -%} Données structurées : la page est lue comme une FAQ par les moteurs de recherche. {%- endcomment -%}
