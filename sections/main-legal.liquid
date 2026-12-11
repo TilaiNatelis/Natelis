@@ -37,7 +37,8 @@
     {%- for pol in shop.policies -%}
       {%- assign pol_handle = pol.url | split: '/' | last -%}
       {%- if pol_handle == k -%}
-        {%- if keys.size > 1 -%}<h2 class="nat-doc__h2">{{ pol.title }}</h2>{%- endif -%}
+        {%- comment -%} chaque politique porte déjà son propre titre : un simple filet les sépare {%- endcomment -%}
+        {%- unless forloop.parentloop.first -%}<hr class="nat-doc__sep">{%- endunless -%}
         <div class="nat-rte nat-doc__body">{{ pol.body }}</div>
         {%- assign found = true -%}
         {%- break -%}
