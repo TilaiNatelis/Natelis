@@ -2096,6 +2096,7 @@ html,body{overflow-x:clip;}
 .nat-rv__empty p{margin:12px 0 0;max-width:52ch;font-size:15px;line-height:1.65;color:var(--brown-dark);}
 .nat-rv__empty p.nat-rv__empty-title{margin:0;font-size:clamp(22px, 2vw, 28px);font-weight:400;line-height:1.2;color:var(--green-deep);}
 .nat-rv__widget{margin-top:40px;}
+.nat-rv__list:has(.nat-rv__empty){align-content:stretch;}
 @media (max-width:900px){
   .nat-rv__grid,.nat-rv__list{grid-template-columns:1fr;}
 }
