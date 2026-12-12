@@ -1,5 +1,5 @@
 {%- comment -%}
-  « Ce que contient chaque prise » — bande sombre, visuel à gauche, tableau des
+  « Ce que contient chaque prise » — bande sombre pleine largeur, visuel à gauche, tableau des
   actifs à droite, puis une ligne d'arguments courts.
 
   Le contenu vient du métachamp produit « formule » (custom.formule), une ligne
@@ -17,16 +17,16 @@
 {%- if f_raw != blank -%}
   {%- assign f_lines = f_raw | strip | newline_to_br | split: '<br />' -%}
   {%- if f_image != blank -%}
-    {%- assign f_src = f_image | image_url: width: 1200 -%}
+    {%- assign f_src = f_image | image_url: width: 1600 -%}
   {%- elsif f_product.images.size > 1 -%}
-    {%- assign f_src = f_product.images[1] | image_url: width: 1200 -%}
+    {%- assign f_src = f_product.images[1] | image_url: width: 1600 -%}
   {%- elsif f_product.featured_image != blank -%}
-    {%- assign f_src = f_product.featured_image | image_url: width: 1200 -%}
+    {%- assign f_src = f_product.featured_image | image_url: width: 1600 -%}
   {%- endif -%}
 
-  <section class="nat-formula">
+  <section class="nat-formula nat-bleed">
     <div class="nat-formula__media"{% if f_src %} style="background-image:url('{{ f_src }}');"{% endif %}></div>
-    <div class="nat-formula__body">
+    <div class="nat-formula__body"><div class="nat-formula__in">
       <h2 class="nat-formula__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
       {%- if f_sub != blank -%}<p class="nat-formula__sub">{{ f_sub }}</p>{%- endif -%}
 
@@ -58,6 +58,6 @@
           {%- endfor -%}
         </ul>
       {%- endif -%}
-    </div>
+    </div></div>
   </section>
 {%- endif -%}

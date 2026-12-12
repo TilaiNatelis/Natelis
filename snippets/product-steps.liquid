@@ -1,6 +1,7 @@
 {%- comment -%}
-  « Le rythme de la cure » — une étape par ligne, au format :
-      titre | délai | phrase explicative
+  « Le rythme de votre cure » — bande pleine largeur, une frise horizontale
+  (verticale sur téléphone) qui se trace quand elle arrive à l'écran.
+  Une étape par ligne, au format :   titre | délai | phrase explicative
   Le produit peut définir ses propres étapes via le métachamp custom.rythme ;
   sinon on retombe sur le rythme de cure générique de la marque (paramètre
   steps_fallback), qui ne comporte aucune allégation propre au produit.
@@ -9,23 +10,34 @@
 {%- assign st_raw = steps_product.metafields.custom.rythme | default: steps_fallback -%}
 {%- if st_raw != blank -%}
   {%- assign st_lines = st_raw | newline_to_br | split: '<br />' -%}
-  <section class="nat-steps">
-    <h2 class="nat-h2">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
-    <div class="nat-steps__grid">
-      {%- for line in st_lines -%}
-        {%- assign l = line | strip -%}
-        {%- if l != blank -%}
-          {%- assign parts = l | split: '|' -%}
-          <div class="nat-steps__item">
-            <svg class="nat-steps__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div class="nat-steps__name">{{ parts[0] | strip }}</div>
-            {%- if parts[1] != blank -%}<span class="nat-steps__when">{{ parts[1] | strip }}</span>{%- endif -%}
-            <p class="nat-steps__text">{{ parts[2] | strip }}</p>
-            <div class="nat-steps__line"></div>
-          </div>
-        {%- endif -%}
-      {%- endfor -%}
+  {%- assign st_n = 0 -%}
+  {%- for line in st_lines -%}{%- assign l = line | strip -%}{%- if l != blank -%}{%- assign st_n = st_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  <section class="nat-rt nat-bleed" style="--n:{{ st_n }};">
+    <div class="nat-rt__in">
+      <div class="nat-rt__head">
+        <div>
+          <p class="nat-rt__eyebrow">Votre cure, étape par étape</p>
+          <h2 class="nat-rt__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
+        </div>
+        {%- if steps_note != blank -%}<p class="nat-rt__note">{{ steps_note }}</p>{%- endif -%}
+      </div>
+      <ol class="nat-rt__track">
+        <li class="nat-rt__rail" aria-hidden="true"><span class="nat-rt__fill"></span></li>
+        {%- assign st_i = 0 -%}
+        {%- for line in st_lines -%}
+          {%- assign l = line | strip -%}
+          {%- if l != blank -%}
+            {%- assign parts = l | split: '|' -%}
+            <li class="nat-rt__step" style="--i:{{ st_i }};">
+              <span class="nat-rt__dot">{% if st_i < 9 %}0{% endif %}{{ st_i | plus: 1 }}</span>
+              {%- if parts[1] != blank -%}<p class="nat-rt__when">{{ parts[1] | strip }}</p>{%- endif -%}
+              <h3 class="nat-rt__name">{{ parts[0] | strip }}</h3>
+              {%- if parts[2] != blank -%}<p class="nat-rt__text">{{ parts[2] | strip }}</p>{%- endif -%}
+            </li>
+            {%- assign st_i = st_i | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
     </div>
-    {%- if steps_note != blank -%}<p class="nat-note">{{ steps_note }}</p>{%- endif -%}
   </section>
 {%- endif -%}
