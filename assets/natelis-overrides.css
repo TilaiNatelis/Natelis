@@ -1597,168 +1597,6 @@ button,input,select,textarea{font-family:inherit;}
   .nat-cline__media{width:88px;height:110px;}
 }
 
-/* --- 32. Fiche produit : galerie qui suit, rythme anime, composition ---- */
-/* Les bandes « pleine largeur » de la fiche sortent de la colonne avec
-   100vw ; on coupe le debordement horizontal que la barre de defilement
-   ajouterait sous Windows. overflow-x:clip ne cree pas de zone de
-   defilement : les elements collants continuent de fonctionner. */
-html,body{overflow-x:clip;}
-
-/* Galerie : sur ordinateur, elle accompagne le defilement tant que la
-   colonne d'achat (plus haute) se poursuit — plus de trou sous les visuels. */
-@media (min-width:769px){
-  .nat-gal{position:sticky;top:24px;}
-}
-
-/* « Le rythme de votre cure » : bande vert profond d'un bord a l'autre,
-   frise horizontale. Les etapes defilent seules (une toutes les 5 s), la
-   jauge se remplit, le halo lumineux glisse avec l'etape en cours. */
-.nat-rythm{--rhythm-accent:#C9DB8F;position:relative;box-sizing:border-box;width:100vw;
-  margin:clamp(64px, 7vw, 112px) calc(50% - 50vw) 0;overflow:hidden;
-  background:#26321C;color:#F3F0EA;isolation:isolate;}
-.nat-rythm::before{content:"";position:absolute;z-index:-1;top:-30%;width:70vw;height:160%;
-  left:calc(-25vw + var(--p, 0) * 60vw);border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side, rgba(151,169,113,.34), rgba(151,169,113,0));
-  transition:left 1.4s cubic-bezier(.6,0,.2,1);}
-.nat-rythm__inner{box-sizing:border-box;width:var(--nat-colw);margin:0 auto;padding:clamp(56px, 6vw, 100px) 0;}
-.nat-rythm__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 64px;flex-wrap:wrap;}
-.nat-rythm__eyebrow{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rhythm-accent);}
-.nat-rythm__title{margin:12px 0 0;font-size:clamp(32px, 3.4vw, 54px);font-weight:400;line-height:1.04;
-  letter-spacing:-.01em;color:#fff;}
-.nat-rythm__note{max-width:420px;margin:0;font-size:13.5px;font-weight:400;line-height:1.6;color:rgba(243,240,234,.66);}
-.nat-rythm__track{position:relative;display:grid;grid-template-columns:repeat(var(--n, 3), minmax(0,1fr));
-  margin-top:clamp(44px, 4.6vw, 72px);}
-.nat-rythm__bar{position:absolute;top:11px;left:calc(100% / (var(--n, 3) * 2));right:calc(100% / (var(--n, 3) * 2));
-  height:2px;background:rgba(243,240,234,.16);}
-.nat-rythm__fill{position:absolute;inset:0;background:var(--rhythm-accent);transform-origin:left center;
-  transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.2,1);}
-.nat-rythm__node{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;
-  padding:0 6px;background:none;border:0;color:rgba(243,240,234,.62);cursor:pointer;font:inherit;
-  transition:color .4s ease;}
-.nat-rythm__node:hover,.nat-rythm__node.is-active,.nat-rythm__node.is-done{color:#fff;}
-.nat-rythm__node:focus-visible{outline:2px solid var(--rhythm-accent);outline-offset:6px;}
-.nat-rythm__dot{position:relative;width:24px;height:24px;border-radius:50%;box-sizing:border-box;
-  background:#26321C;border:2px solid rgba(243,240,234,.4);
-  transition:background-color .4s ease,border-color .4s ease,transform .5s cubic-bezier(.2,.8,.2,1.2);}
-.nat-rythm__node.is-done .nat-rythm__dot{background:var(--rhythm-accent);border-color:var(--rhythm-accent);}
-.nat-rythm__node.is-active .nat-rythm__dot{background:var(--rhythm-accent);border-color:var(--rhythm-accent);transform:scale(1.25);}
-.nat-rythm__node.is-active .nat-rythm__dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;
-  border:2px solid var(--rhythm-accent);animation:natRythmPulse 2s ease-out infinite;}
-.nat-rythm__when{display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  line-height:1.35;text-align:center;}
-/* jauge de 5 s sous l'etape en cours */
-.nat-rythm__when::after{content:"";display:block;width:44px;height:2px;margin:10px auto 0;background:currentColor;
-  opacity:0;transform:scaleX(0);transform-origin:left center;}
-.nat-rythm.is-ticking .nat-rythm__node.is-active .nat-rythm__when::after{opacity:.9;animation:natRythmTick 5s linear forwards;}
-.nat-rythm__panels{max-width:920px;margin:clamp(40px, 4vw, 64px) auto 0;}
-.nat-rythm__panel{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(24px, 3.4vw, 56px);
-  padding:clamp(28px, 3vw, 44px) clamp(24px, 3.4vw, 52px);background:rgba(243,240,234,.06);
-  border:1px solid rgba(243,240,234,.12);}
-.nat-rythm__panel[hidden]{display:none;}
-.nat-rythm__panel.is-active{animation:natRythmIn .7s cubic-bezier(.2,.7,.2,1) both;}
-.nat-rythm__num{font-size:clamp(64px, 7.4vw, 120px);font-weight:300;line-height:.82;letter-spacing:-.02em;
-  color:var(--rhythm-accent);font-variant-numeric:tabular-nums;}
-.nat-rythm__name{margin:0;font-size:clamp(22px, 2vw, 30px);font-weight:500;line-height:1.15;letter-spacing:-.015em;color:#fff;}
-.nat-rythm__text{margin:12px 0 0;max-width:560px;font-size:clamp(15px, 1.1vw, 17px);font-weight:400;line-height:1.65;
-  color:rgba(243,240,234,.84);}
-/* apparition : les etapes arrivent l'une apres l'autre quand la frise entre a l'ecran */
-.nat-rythm.is-armed .nat-rythm__node{opacity:0;transform:translateY(14px);
-  transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),color .4s ease;transition-delay:calc(var(--i, 0) * .14s);}
-.nat-rythm.is-armed.is-seen .nat-rythm__node{opacity:1;transform:none;}
-@keyframes natRythmPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
-@keyframes natRythmTick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes natRythmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .nat-rythm::before,.nat-rythm__fill,.nat-rythm__dot{transition:none;}
-  .nat-rythm__node.is-active .nat-rythm__dot::after,.nat-rythm__panel.is-active{animation:none;}
-  .nat-rythm.is-armed .nat-rythm__node{opacity:1;transform:none;}
-}
-@media (max-width:768px){
-  .nat-rythm__inner{width:auto;padding:52px var(--nat-side);}
-  .nat-rythm__title{font-size:31px;}
-  .nat-rythm__when{font-size:10.5px;letter-spacing:.08em;}
-  .nat-rythm__panel{grid-template-columns:1fr;gap:14px;padding:26px 22px;}
-  .nat-rythm__num{font-size:56px;}
-  .nat-rythm__name{font-size:21px;}
-}
-
-/* « Ce que contient chaque prise » : pleine largeur, juste sous le rythme.
-   Visuel a gauche jusqu'au bord de l'ecran, tableau sur fond lin a droite,
-   aligne sur la colonne du site. */
-.nat-formula{box-sizing:border-box;width:100vw;margin:clamp(64px, 7vw, 112px) calc(50% - 50vw) 0;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#F3F0EA;color:var(--green-deep);}
-.nat-rythm ~ .nat-formula{margin-top:0;}
-.nat-formula__media{min-height:clamp(420px, 44vw, 720px);background-color:#E6E1D6;}
-.nat-formula__body{padding:clamp(52px, 5.6vw, 96px) var(--nat-edge-vw) clamp(52px, 5.6vw, 96px) clamp(36px, 5vw, 96px);}
-.nat-formula__title{color:var(--green-deep);font-size:clamp(30px, 3vw, 48px);font-weight:400;line-height:1.06;letter-spacing:-.01em;}
-.nat-formula__sub{margin-top:14px;color:var(--brown-dark);font-size:clamp(15px, 1.1vw, 17px);font-weight:400;}
-.nat-formula__head{margin-top:clamp(28px, 2.6vw, 40px);padding-bottom:12px;border-bottom:2px solid var(--green-deep);
-  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-deep);}
-.nat-formula__all{color:var(--green-deep);border-bottom-color:currentColor;letter-spacing:.08em;}
-.nat-formula__list{gap:0;margin-top:0;}
-.nat-formula__row{padding:18px 0;background:none;border:0;border-bottom:1px solid rgba(46,58,34,.14);border-radius:0 !important;}
-.nat-formula__name{font-size:clamp(15px, 1.1vw, 17px);font-weight:500;color:var(--green-deep);}
-.nat-formula__ar{font-size:12.5px;font-weight:700;color:var(--olive);}
-.nat-formula__dose{font-size:clamp(16px, 1.2vw, 19px);font-weight:700;color:var(--green-deep);font-variant-numeric:tabular-nums;}
-.nat-formula__points{gap:10px;margin-top:28px;}
-.nat-formula__points li{padding:9px 14px;background:#fff;font-size:12.5px;font-weight:600;color:var(--green-deep);}
-.nat-formula__points li::before{color:var(--olive);}
-@media (max-width:900px){
-  .nat-formula{grid-template-columns:1fr;}
-  .nat-formula__media{min-height:280px;}
-  .nat-formula__body{padding:40px var(--nat-side) 48px;}
-}
-
-/* Rappel d'achat : une ligne nette — visuel, nom, prix, bouton. */
-.nat-recall{display:block;margin-top:clamp(40px, 4vw, 64px);}
-.nat-recall__box{display:flex;align-items:center;gap:clamp(16px, 2vw, 32px);box-sizing:border-box;width:100%;
-  padding:16px clamp(16px, 2vw, 28px) 16px 16px;background:#fff;border:1px solid rgba(46,58,34,.16);box-shadow:none;text-align:left;}
-.nat-recall__img{flex:none;width:76px;height:76px;object-fit:contain;background:#F3F0EA;mix-blend-mode:multiply;}
-.nat-recall__txt{flex:1;min-width:0;}
-.nat-recall__name{margin:0;font-size:clamp(16px, 1.2vw, 19px);font-weight:500;line-height:1.25;color:var(--green-deep);}
-.nat-recall__note{margin:6px 0 0;font-size:13px;font-weight:400;color:var(--brown-dark);}
-.nat-recall__price{flex:none;font-size:clamp(19px, 1.5vw, 23px);font-weight:700;color:var(--green-deep);}
-.nat-recall__btn,.nat-recall__box .nat-recall__btn{flex:none;display:inline-flex;align-items:center;justify-content:center;
-  height:54px;padding:0 34px;border-radius:0 !important;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
-@media (max-width:640px){
-  .nat-recall__box{flex-wrap:wrap;gap:12px 14px;padding:14px;}
-  .nat-recall__img{width:60px;height:60px;}
-  .nat-recall__price{margin-left:auto;}
-  .nat-recall__btn,.nat-recall__box .nat-recall__btn{width:100%;}
-}
-
-/* Questions-reponses : titre a gauche, qui reste visible, questions
-   numerotees a droite ; fond clair, plus de photo. */
-.nat-pfaq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(36px, 6vw, 120px);align-items:start;
-  margin-top:clamp(64px, 7vw, 112px);padding-top:clamp(40px, 4vw, 64px);border-top:1px solid rgba(46,58,34,.16);
-  background:none;color:var(--green-deep);}
-.nat-pfaq__head{position:sticky;top:32px;}
-.nat-pfaq__eyebrow{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);}
-.nat-pfaq__title{margin:12px 0 0;color:var(--green-deep);font-size:clamp(30px, 3vw, 48px);font-weight:400;line-height:1.06;letter-spacing:-.01em;}
-.nat-pfaq__all{display:inline-flex;margin-top:28px;padding-bottom:6px;border-bottom:1px solid currentColor;
-  color:var(--green-deep);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
-.nat-pfaq__all:hover{color:var(--olive);}
-.nat-pfaq__body{display:block;min-height:0;padding:0;}
-.nat-pfaq__acc{counter-reset:pfaq;border-top:2px solid var(--green-deep);}
-.nat-pfaq__item{counter-increment:pfaq;border-bottom:1px solid rgba(46,58,34,.16);}
-.nat-pfaq__item summary{display:grid;grid-template-columns:44px minmax(0,1fr) 36px;align-items:center;gap:12px;
-  padding:24px 0;font-size:clamp(16px, 1.25vw, 19px);font-weight:500;line-height:1.35;color:var(--green-deep);}
-.nat-pfaq__item summary::before{content:counter(pfaq, decimal-leading-zero);font-size:12px;font-weight:700;
-  letter-spacing:.12em;color:var(--olive);}
-.nat-pfaq__item summary::after,.nat-pfaq__item[open] summary::after{content:"+";display:flex;align-items:center;justify-content:center;
-  width:34px;height:34px;box-sizing:border-box;border:1.5px solid rgba(46,58,34,.3);border-radius:50%;
-  font-size:20px;font-weight:500;line-height:1;color:var(--green-deep);transition:transform .35s ease,background-color .35s ease,color .35s ease;}
-.nat-pfaq__item[open] summary::after{transform:rotate(45deg);background:var(--green-deep);border-color:var(--green-deep);color:#fff;}
-.nat-pfaq__item summary:hover::after{border-color:var(--green-deep);}
-.nat-pfaq__answer{padding:0 48px 26px 56px;font-size:clamp(15px, 1.05vw, 16.5px);font-weight:400;line-height:1.7;color:var(--brown-dark);}
-.nat-pfaq__rte{font-size:16px;font-weight:400;line-height:1.7;color:var(--brown-dark);}
-@media (max-width:900px){
-  .nat-pfaq{grid-template-columns:1fr;gap:28px;}
-  .nat-pfaq__head{position:static;}
-  .nat-pfaq__item summary{grid-template-columns:34px minmax(0,1fr) 32px;padding:20px 0;}
-  .nat-pfaq__answer{padding:0 0 22px 46px;}
-}
-
 /* --- 33. Accueil : offres centrees, « Ce qui fait la difference »,
    « Suivez-nous » ---------------------------------------------------------- */
 /* Duo d'offres : message centre sur un voile plus uniforme, appel en bouton
@@ -1882,18 +1720,12 @@ html,body{overflow-x:clip;}
   .nat-ft__submit{padding:0 16px;}
 }
 
-/* --- 35. Menu sans pastilles -------------------------------------------- */
+/* --- 35. Menu ----------------------------------------------------------- */
 /* Ecriture d'origine (14px, casse normale), un cran plus appuyee ;
-   « Selection d'hiver » se distingue par sa couleur et une pastille de
-   saison, « Ma cure » par un trait vert permanent. */
+   « Selection d'hiver » garde sa pastille bleu givre (section 20),
+   « Ma cure » se distingue par un trait vert permanent. */
 .nat-nav__item{font-weight:600;}
-.nat-nav__item--saison,.nat-nav__item--diag{background:none;border:0;padding:0 21px;font-weight:600;letter-spacing:.01em;}
-/* « Selection d'hiver » : encadre d'une petite case bleu givre, aux couleurs de l'hiver */
-.nat-nav__item--saison{color:var(--winter-deep, #29475A);isolation:isolate;}
-.nat-nav__item--saison::before{content:"";position:absolute;inset:5px 8px;z-index:-1;background:var(--winter, #DDE7EE);
-  border:1px solid rgba(41,71,90,.18);transition:background-color .2s ease;}
-.nat-nav__item--saison:hover,.nat-nav__item--saison.is-active{background:none;color:var(--winter-deep, #29475A);box-shadow:none;}
-.nat-nav__item--saison:hover::before,.nat-nav__item--saison.is-active::before{background:var(--winter-hover, #CCDBE5);}
+.nat-nav__item--diag{background:none;border:0;padding:0 21px;font-weight:600;letter-spacing:.01em;}
 .nat-nav__item--diag{color:var(--olive);box-shadow:inset 0 -2px 0 currentColor;}
 .nat-nav__item--diag:hover,.nat-nav__item--diag.is-active{background:none;color:var(--green-deep);box-shadow:inset 0 -2px 0 currentColor;}
 
@@ -2076,17 +1908,9 @@ html,body{overflow-x:clip;}
 }
 
 /* --- 38. Retouches apres verification ---------------------------------- */
-/* frise : sur-titre et titre groupes a gauche, mention a droite */
-.nat-rythm__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);column-gap:64px;align-items:end;}
-.nat-rythm__eyebrow,.nat-rythm__title{grid-column:1;}
-.nat-rythm__note{grid-column:2;grid-row:1 / span 2;align-self:end;}
-@media (max-width:768px){
-  .nat-rythm__head{grid-template-columns:1fr;}
-  .nat-rythm__note{grid-column:1;grid-row:auto;margin-top:14px;}
-}
 /* titres : retour a la ligne equilibre (plus de mot seul sur sa ligne) */
-.nat-offre__title,.nat-formula__title,.nat-pfaq__title,.nat-doc__title,.nat-story-hero__title,
-.nat-rythm__title,.nat-qual__caption,.nat-h2,.nat-chead__title{text-wrap:balance;}
+.nat-offre__title,.nat-doc__title,.nat-story-hero__title,
+.nat-qual__caption,.nat-h2,.nat-chead__title{text-wrap:balance;}
 /* FAQ : questions en casse normale */
 .nat-faqpage .nat-acc__item summary{text-transform:none;letter-spacing:-.005em;}
 /* pages legales : filet entre deux politiques */

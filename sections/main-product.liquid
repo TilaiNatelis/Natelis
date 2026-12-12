@@ -225,30 +225,25 @@
         sci_title: section.settings.sci_title,
         sci_note: section.settings.sci_note -%}
 
-  {%- comment -%} ---------- rythme de la cure (interactif), mis en avant avant la composition ---------- {%- endcomment -%}
-  {%- render 'product-steps', steps_product: p,
-        steps_title: section.settings.steps_title,
-        steps_fallback: section.settings.steps_default,
-        steps_note: section.settings.steps_note -%}
-
-  {%- comment -%} ---------- ce que contient chaque prise (pleine largeur) ---------- {%- endcomment -%}
+  {%- comment -%} ---------- ce que contient chaque prise ---------- {%- endcomment -%}
   {%- render 'product-formula', f_product: p,
         f_title: section.settings.formula_title,
         f_sub: section.settings.formula_sub,
         f_image: section.settings.formula_image,
         f_link: section.settings.formula_link -%}
 
-  {%- comment -%} ---------- rappel d'achat : une ligne, visuel, nom, prix, bouton ---------- {%- endcomment -%}
+  {%- comment -%} ---------- rythme de la cure ---------- {%- endcomment -%}
+  {%- render 'product-steps', steps_product: p,
+        steps_title: section.settings.steps_title,
+        steps_fallback: section.settings.steps_default,
+        steps_note: section.settings.steps_note -%}
+
+  {%- comment -%} ---------- rappel d'achat ---------- {%- endcomment -%}
   {%- if p.available -%}
     <div class="nat-recall">
       <div class="nat-recall__box">
-        {%- if p.featured_image != blank -%}<img class="nat-recall__img" src="{{ p.featured_image | image_url: width: 160 }}" alt="" loading="lazy">{%- endif -%}
-        <div class="nat-recall__txt">
-          <p class="nat-recall__name">{{ p.title }}</p>
-          <p class="nat-recall__note">Livraison offerte dès 49 € · Cure de 1 à 3 mois</p>
-        </div>
-        <span class="nat-recall__price">{{ p.selected_or_first_available_variant.price | money }}</span>
-        <a class="nat-btn nat-recall__btn" href="#NatBuy-{{ section.id }}">Ajouter au panier</a>
+        <a class="nat-btn" href="#NatBuy-{{ section.id }}">Ajouter au panier · {{ p.price | money }}</a>
+        <p class="nat-recall__note">Livraison offerte dès 49€ · Cure de 1 à 3 mois</p>
       </div>
     </div>
   {%- endif -%}
@@ -282,18 +277,22 @@
 
   {%- comment -%}
     ---------- vos questions ----------
-    Titre et lien à gauche (ils restent visibles au défilement), questions
-    numérotées à droite. Le contenu vient du métachamp « faq » du produit ; à
-    défaut, les questions générales communes à toutes nos cures.
+    Bande sombre en bas de fiche : visuel à gauche, accordéon à droite. Le
+    contenu vient du métachamp « faq » du produit ; à défaut, les questions
+    générales communes à toutes nos cures.
   {%- endcomment -%}
   {%- assign pfaq = p.metafields.custom.faq -%}
+  {%- if section.settings.faq_image != blank -%}
+    {%- assign faq_src = section.settings.faq_image | image_url: width: 1200 -%}
+  {%- elsif p.images.size > 3 -%}
+    {%- assign faq_src = p.images[3] | image_url: width: 1200 -%}
+  {%- elsif p.featured_image != blank -%}
+    {%- assign faq_src = p.featured_image | image_url: width: 1200 -%}
+  {%- endif -%}
   <section class="nat-pfaq">
-    <div class="nat-pfaq__head">
-      <p class="nat-pfaq__eyebrow">Questions fréquentes</p>
-      <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
-      <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Voir toutes les questions →</a>
-    </div>
+    <div class="nat-pfaq__media"{% if faq_src %} style="background-image:url('{{ faq_src }}');"{% endif %}></div>
     <div class="nat-pfaq__body">
+      <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
       <div class="nat-pfaq__acc">
         {%- if pfaq != blank -%}
           <div class="nat-pfaq__rte">{{ pfaq }}</div>
@@ -310,6 +309,7 @@
             <p>À toute personne adulte souhaitant soutenir son bien-être. Déconseillé aux femmes enceintes ou allaitantes sans avis médical ; en cas de traitement, demandez conseil à un professionnel de santé.</p></div></details>
         {%- endif -%}
       </div>
+      <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Voir toutes les questions →</a>
     </div>
   </section>
 
@@ -426,7 +426,7 @@
       { "type": "image_picker", "id": "reviews_image", "label": "Visuel à côté des avis", "info": "À défaut, le troisième visuel du produit est utilisé." },
       { "type": "header", "content": "Vos questions" },
       { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions, nos réponses" },
-      { "type": "image_picker", "id": "faq_image", "label": "Visuel (plus affiché)", "info": "La nouvelle mise en page des questions n'affiche plus de visuel." },
+      { "type": "image_picker", "id": "faq_image", "label": "Visuel", "info": "À défaut, le quatrième visuel du produit est utilisé." },
       { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" }
   ] }
 {% endschema %}
