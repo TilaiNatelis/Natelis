@@ -2318,3 +2318,113 @@ html,body{overflow-x:clip;}
 /* produits complementaires : un peu moins d'air entre les cartes que le catalogue */
 .npp-rel.nat-list .nat-card__name{font-size:clamp(16px, 1.2vw, 18px);}
 .npp-rel__link{flex:none;white-space:nowrap;}
+
+/* --- 40. Fiche produit : volets sous l'achat, origine, formule, avis ---- */
+/* Volets d'information juste sous le bouton d'achat */
+.npp-acc{margin-top:28px;border-top:1px solid rgba(46,58,34,.16);}
+.npp-acc__item{border-bottom:1px solid rgba(46,58,34,.16);}
+.npp-acc__item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 2px;cursor:pointer;list-style:none;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-deep);}
+.npp-acc__item summary::-webkit-details-marker{display:none;}
+.npp-acc__item summary::after{content:"";flex:none;width:8px;height:8px;margin-top:-4px;border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .3s ease,margin-top .3s ease;}
+.npp-acc__item[open] summary::after{transform:rotate(-135deg);margin-top:4px;}
+.npp-acc__item summary:hover{color:var(--olive);}
+.npp-acc__body{padding:0 2px 22px;font-size:14.5px;line-height:1.7;color:var(--green-deep);}
+.npp-acc__h{margin:18px 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);}
+.npp-acc__claims{display:grid;gap:9px;margin:0;padding:0;list-style:none;}
+.npp-acc__claims li{position:relative;padding-left:24px;}
+.npp-acc__claims li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:6px;border-left:1.6px solid var(--olive);
+  border-bottom:1.6px solid var(--olive);transform:rotate(-45deg);}
+.npp-acc__dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:16px 0 0;}
+.npp-acc__dl dt{padding-top:3px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);}
+.npp-acc__dl dd{margin:0;}
+
+/* « Associez-le à » : deux suggestions compactes, ajout direct */
+.npp-assoc{margin-top:26px;}
+.npp-assoc__title{margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);}
+.npp-assoc__list{display:grid;gap:8px;}
+.npp-assoc__item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;padding:8px 12px 8px 8px;background:#F3F0EA;}
+.npp-assoc__img img{display:block;width:56px;height:56px;object-fit:cover;mix-blend-mode:multiply;}
+.npp-assoc__name{display:block;font-size:14px;font-weight:500;line-height:1.3;color:var(--green-deep);}
+.npp-assoc__name:hover{color:var(--olive);}
+.npp-assoc__price{display:block;margin-top:2px;font-size:13px;color:var(--brown);}
+.npp-assoc__form{margin:0;}
+.npp-assoc__add{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;background:#fff;
+  border:1px solid rgba(46,58,34,.4);border-radius:50% !important;color:var(--green-deep);cursor:pointer;transition:background-color .2s ease,color .2s ease;}
+.npp-assoc__add:hover{background:var(--green-deep);border-color:var(--green-deep);color:#fff;}
+
+/* Ce que disent les etudes (si renseigne) */
+.npp .nat-sci{margin-top:clamp(64px, 7vw, 112px);padding-top:0;border-top:0;}
+.npp .nat-sci .nat-h2{margin-bottom:clamp(20px, 2vw, 30px);}
+.npp .nat-sci__fig{font-family:var(--sans);font-weight:300;color:var(--olive);}
+
+/* Ce que contient chaque prise : visuel un peu moins haut, le tableau seul suffit */
+.nat-formula__media{min-height:clamp(380px, 38vw, 620px);}
+
+/* Des actifs choisis a la source : texte a gauche, paysage a droite avec repere */
+.npp-src{box-sizing:border-box;width:100vw;margin:clamp(64px, 7vw, 112px) calc(50% - 50vw) 0;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:clamp(420px, 40vw, 640px);background:#fff;}
+.npp-src__body{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px, 5vw, 88px) clamp(36px, 5vw, 96px) clamp(48px, 5vw, 88px) var(--nat-edge-vw);}
+.npp-src__eyebrow,.npp-dis__eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);}
+.npp-src__title,.npp-dis__title{margin:12px 0 0;font-size:clamp(28px, 2.6vw, 42px);font-weight:400;line-height:1.1;letter-spacing:-.01em;color:var(--green-deep);text-wrap:balance;}
+.npp-src__text{max-width:520px;margin:18px 0 0;font-size:16px;line-height:1.75;color:var(--green-deep);}
+.npp-src__facts{display:grid;gap:14px;margin:26px 0 0;padding-top:20px;border-top:1px solid rgba(46,58,34,.16);max-width:520px;}
+.npp-src__facts div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;}
+.npp-src__facts dt{padding-top:3px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);}
+.npp-src__facts dd{margin:0;font-size:15px;line-height:1.6;color:var(--green-deep);}
+.npp-src__media{position:relative;min-height:360px;background-color:#E6E1D6;background-size:cover;background-position:center;}
+.npp-src__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(16,21,13,.32), rgba(16,21,13,.05) 55%, rgba(16,21,13,.18));}
+.npp-src__pin{position:absolute;z-index:1;left:50%;top:22%;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;
+  transform:translateX(-50%);color:#fff;text-align:center;text-shadow:0 1px 14px rgba(12,17,14,.35);}
+.npp-src__pin::after{content:"";width:9px;height:clamp(70px, 9vw, 130px);margin-top:14px;
+  background:linear-gradient(#fff, #fff) center top/1px calc(100% - 9px) no-repeat, radial-gradient(circle at 50% 50%, #fff 3.5px, transparent 4px) center bottom/9px 9px no-repeat;}
+.npp-src__place{font-size:clamp(22px, 2.2vw, 32px);font-weight:400;letter-spacing:.16em;text-transform:uppercase;}
+.npp-src__note{font-size:12.5px;letter-spacing:.04em;opacity:.92;}
+
+/* Ce qui distingue cette formule : visuel a gauche, description et points forts */
+.npp-dis{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(36px, 5.4vw, 104px);align-items:center;margin-top:clamp(64px, 7vw, 112px);}
+.npp-dis__media{aspect-ratio:4/5;overflow:hidden;background:#E6E1D6;}
+.npp-dis__media img{display:block;width:100%;height:100%;object-fit:cover;}
+.npp-dis__media--pack{background:#F3F0EA;}
+.npp-dis__media--pack img{box-sizing:border-box;padding:12%;object-fit:contain;mix-blend-mode:multiply;}
+.npp-dis__text{margin-top:18px;font-size:15.5px;line-height:1.75;color:var(--green-deep);}
+.npp-dis__text p{margin:0 0 12px;}
+.npp-dis__points{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:0 28px;margin:24px 0 0;padding:0;list-style:none;}
+.npp-dis__points li{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid rgba(46,58,34,.16);font-size:14.5px;
+  line-height:1.35;color:var(--green-deep);}
+.npp-dis__ico{flex:none;display:flex;color:var(--olive);}
+
+/* Avis : liste a gauche, visuel a droite */
+.npp-rv{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(36px, 5.4vw, 104px);}
+.npp-rv__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:2px solid var(--green-deep);}
+.npp-rv__score{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:0;text-align:right;}
+.npp-rv__avg{font-size:clamp(36px, 3vw, 48px);}
+.npp-rv__avg small{margin-left:2px;font-size:15px;font-weight:400;color:var(--brown);}
+.npp-rv__n{margin:0;}
+.npp-rv__list{border-top:0;}
+.npp-rv__cardtop{align-items:center;}
+.npp-rv__card .npp-rv__date{display:block;margin-top:10px;}
+.npp-rv__empty{margin-top:24px;}
+.npp-rv__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.npp-rv__actions .npp-rv__write,.npp-rv__actions .npp-rv__all{margin-top:0;}
+.npp-rv__media{position:sticky;top:32px;aspect-ratio:4/5;overflow:hidden;background:#E6E1D6;}
+.npp-rv__media img{display:block;width:100%;height:100%;object-fit:cover;}
+
+@media (max-width:1024px){
+  .npp-rv{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);}
+}
+@media (max-width:900px){
+  .npp-src{grid-template-columns:1fr;}
+  .npp-src__media{order:-1;min-height:300px;}
+  .npp-src__body{padding:40px var(--nat-side) 8px;}
+  .npp-dis,.npp-rv{grid-template-columns:1fr;}
+  .npp-dis__media{aspect-ratio:4/3;}
+  .npp-rv__media{position:static;aspect-ratio:4/3;}
+}
+@media (max-width:560px){
+  .npp-dis__points{grid-template-columns:1fr;}
+  .npp-src__facts div{grid-template-columns:1fr;gap:4px;}
+  .npp-rv__head{flex-direction:column;align-items:flex-start;}
+  .npp-rv__score{align-items:flex-start;text-align:left;}
+}

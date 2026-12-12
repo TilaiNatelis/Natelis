@@ -1,20 +1,17 @@
 {%- comment -%}
   « Ce que contient chaque prise » — pleine largeur : visuel à gauche, à
-  droite le tableau des actifs pour une prise, le conditionnement (combien de
-  gélules, pour combien de temps), puis les points forts du produit et ses
-  bienfaits reconnus.
+  droite le tableau des actifs pour une prise et le conditionnement (combien
+  de gélules, pour combien de temps). Les points forts et les bienfaits ont
+  leurs propres emplacements sur la fiche.
 
   Données :
     - custom.formule ........ une ligne par actif : nom | dose | apport de référence
                               (ex. « Acérola bio | 500 mg | 625 % VNR »)
     - custom.formule_dose ... « Pour 1 gélule »
-    - custom.formule_points . arguments courts, séparés par des barres verticales
-    - custom.benefits ....... allégations autorisées, une par entrée
-  Les pastilles du produit (f_labels) ouvrent la liste des points forts.
   La bande ne s'affiche pas si le tableau est vide : on ne fabrique jamais de
   composition par défaut.
 
-  Paramètres : f_product, f_title, f_sub, f_image, f_dose, f_link, f_pack, f_labels
+  Paramètres : f_product, f_title, f_sub, f_image, f_dose, f_link, f_pack
 {%- endcomment -%}
 {%- assign f_raw = f_product.metafields.custom.formule -%}
 {%- if f_raw != blank -%}
@@ -26,22 +23,6 @@
   {%- elsif f_product.featured_image != blank -%}
     {%- assign f_src = f_product.featured_image | image_url: width: 1400 -%}
   {%- endif -%}
-
-  {%- comment -%} points forts : pastilles puis arguments courts, sans doublon {%- endcomment -%}
-  {%- assign f_pts_all = '' -%}{%- assign f_seen = '|' -%}
-  {%- for l in f_labels -%}
-    {%- assign t = l | strip -%}{%- assign key = t | downcase | prepend: '|' | append: '|' -%}
-    {%- if t == blank or f_seen contains key -%}{%- continue -%}{%- endif -%}
-    {%- assign f_seen = f_seen | append: key -%}{%- assign f_pts_all = f_pts_all | append: t | append: '§' -%}
-  {%- endfor -%}
-  {%- assign f_points_raw = f_product.metafields.custom.formule_points.value | split: '|' -%}
-  {%- for l in f_points_raw -%}
-    {%- assign t = l | strip -%}{%- assign key = t | downcase | prepend: '|' | append: '|' -%}
-    {%- if t == blank or f_seen contains key -%}{%- continue -%}{%- endif -%}
-    {%- assign f_seen = f_seen | append: key -%}{%- assign f_pts_all = f_pts_all | append: t | append: '§' -%}
-  {%- endfor -%}
-  {%- assign f_pts = f_pts_all | split: '§' -%}
-  {%- assign f_claims = f_product.metafields.custom.benefits.value -%}
 
   <section class="nat-formula">
     <div class="nat-formula__media"{% if f_src %} style="background-image:url('{{ f_src }}');"{% endif %}></div>
@@ -68,22 +49,6 @@
       </ul>
       {%- if f_link != blank -%}<a class="nat-formula__all" href="{{ f_link }}">Voir tous les ingrédients →</a>{%- endif -%}
 
-      {%- if f_pts.size > 0 -%}
-        <p class="nat-formula__label">Les points forts</p>
-        <ul class="nat-formula__tiles">
-          {%- for pt in f_pts -%}
-            {%- assign pk = pt | downcase -%}
-            <li class="nat-formula__tile"><span class="nat-formula__ico">{%- render 'nat-label-icon', k: pk, s: 20 -%}</span><span>{{ pt }}</span></li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-
-      {%- if f_claims.size > 0 -%}
-        <p class="nat-formula__label">Ses bienfaits</p>
-        <ul class="nat-formula__claims">
-          {%- for c in f_claims limit: 5 -%}<li>{{ c }}</li>{%- endfor -%}
-        </ul>
-      {%- endif -%}
     </div>
   </section>
 {%- endif -%}

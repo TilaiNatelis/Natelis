@@ -1,30 +1,33 @@
 {% render 'section-fonts', section: section %}
 {%- comment -%}
   ===================================================================
-  FICHE PRODUIT — style épuré, un seul fil de lecture :
-    1. visuels (grand visuel + vignettes à gauche) | colonne d'achat :
-       note clients, nom, mot d'accroche, pastilles (France, bio, vegan,
-       brevets…), formats et prix, ajout au panier, date de livraison ;
-    2. trois onglets simples : Composition · Provenance · Conseils d'utilisation ;
-    3. le rythme de la cure, sur toute la largeur (snippet product-steps) ;
-    4. ce que contient chaque prise, et les points forts (product-formula) ;
-    5. les avis clients : note, 5 derniers avis, accès à tous les avis ;
-    6. les questions fréquentes, sur toute la largeur, avec un visuel ;
-    7. une bande de produits complémentaires.
-  Une barre d'achat discrète apparaît en bas de l'écran quand le bouton
-  principal n'est plus visible.
+  FICHE PRODUIT — une lecture fluide, de l'achat à la preuve :
+    1. visuels (grand visuel + vignettes) | colonne d'achat : note, nom,
+       accroche, pastilles, formats et prix, ajout au panier, livraison,
+       « Associez-le à », puis les volets Bienfaits clés · Composition ·
+       Provenance · Conseils d'utilisation · Précautions d'emploi ;
+    2. ce que disent les études (si le métachamp « Études » est rempli) ;
+    3. le rythme de la cure, sur toute la largeur ;
+    4. ce que contient chaque prise ;
+    5. des actifs choisis à la source (bande visuelle) ;
+    6. ce qui distingue cette formule (description + points forts) ;
+    7. les avis clients, à côté d'un visuel ;
+    8. les questions fréquentes, sur toute la largeur ;
+    9. les produits complémentaires.
+  Une barre d'achat discrète apparaît quand le bouton principal sort de
+  l'écran.
 
   Données (Admin > Produits > Métachamps) :
-    - accroche ................ le petit mot sous le nom
-    - engagements ............. les pastilles, une par ligne (ex. « Fabriqué
-                                en France », « Actif breveté », « Vegan »,
-                                « TRAACS® », « Friend of the Sea », « EPAX® »).
-                                Vide : déduites des étiquettes (Vegan, Bio…)
+    - accroche ........ le petit mot sous le nom
+    - engagements ..... les pastilles, une par ligne (« Fabriqué en France »,
+                        « Actif breveté », « TRAACS® », « Friend of the Sea »…).
+                        Vide : déduites des étiquettes (Vegan, Bio…)
+    - benefits ........ bienfaits clés (allégations autorisées)
     - composition, ingredients, allergens, usage, precautions, provenance_*
-    - formule, formule_dose, formule_points, benefits, rythme, faq
-  Les avis viennent de Judge.me (note et 5 derniers avis enregistrés sur le
-  produit) : rien n'est affiché tant qu'aucun avis n'existe. Dans l'éditeur
-  de thème seulement, des avis d'exemple montrent la mise en page.
+    - etudes, rythme, formule, formule_dose, formule_points, faq
+  Les avis viennent de Judge.me : rien n'est affiché tant qu'aucun avis
+  n'existe ; dans l'éditeur de thème seulement, des avis d'exemple
+  montrent la mise en page.
   ===================================================================
 {%- endcomment -%}
 {%- assign p = product -%}
@@ -62,6 +65,52 @@
   {%- assign lbls = lbls | append: t | append: '§' -%}
 {%- endfor -%}
 {%- assign lbl_list = lbls | split: '§' -%}
+{%- comment -%} points forts (bande « ce qui distingue ») : pastilles + arguments courts {%- endcomment -%}
+{%- assign pts = lbls -%}
+{%- assign pt_raw = p.metafields.custom.formule_points.value | split: '|' -%}
+{%- for it in pt_raw -%}
+  {%- assign t = it | strip -%}
+  {%- if t == blank -%}{%- continue -%}{%- endif -%}
+  {%- assign key = t | downcase | prepend: '|' | append: '|' -%}
+  {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+  {%- assign seen = seen | append: key -%}
+  {%- assign pts = pts | append: t | append: '§' -%}
+{%- endfor -%}
+{%- assign pt_list = pts | split: '§' -%}
+
+{%- comment -%} ---- univers du produit (suggestions) ---- {%- endcomment -%}
+{%- assign rel_col = nil -%}
+{%- for c in p.collections -%}
+  {%- if c.handle == 'all' or c.handle == 'frontpage' or c.handle contains 'selection' or c.handle == 'nouveautes' or c.handle == 'routines' -%}{%- continue -%}{%- endif -%}
+  {%- if c.products_count > 1 -%}{%- assign rel_col = c -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- assign used_ids = '|' | append: p.id | append: '|' -%}
+{%- capture assoc_items -%}
+  {%- if rel_col != blank -%}
+    {%- assign a_n = 0 -%}
+    {%- for ap in rel_col.products limit: 12 -%}
+      {%- if a_n >= 2 -%}{%- break -%}{%- endif -%}
+      {%- assign ak = '|' | append: ap.id | append: '|' -%}
+      {%- if used_ids contains ak or ap.available == false or ap.tags contains 'Routine' -%}{%- continue -%}{%- endif -%}
+      {%- assign used_ids = used_ids | append: ap.id | append: '|' -%}
+      <div class="npp-assoc__item">
+        <a class="npp-assoc__img" href="{{ ap.url }}" tabindex="-1" aria-hidden="true">{%- if ap.featured_image != blank -%}<img src="{{ ap.featured_image | image_url: width: 160 }}" alt="" loading="lazy" width="64" height="64">{%- endif -%}</a>
+        <div class="npp-assoc__txt">
+          <a class="npp-assoc__name" href="{{ ap.url }}">{{ ap.title }}</a>
+          <span class="npp-assoc__price">{{ ap.price | money }}</span>
+        </div>
+        {%- form 'product', ap, class: 'npp-assoc__form' -%}
+          <input type="hidden" name="id" value="{{ ap.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="npp-assoc__add" aria-label="Ajouter {{ ap.title | escape }} au panier">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        {%- endform -%}
+      </div>
+      {%- assign a_n = a_n | plus: 1 -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
 
 <div class="npp" data-section="{{ section.id }}">
   <nav class="npp__crumbs" aria-label="Fil d'Ariane">
@@ -152,12 +201,6 @@
       {%- assign lead = p.metafields.custom.accroche -%}
       {%- if lead == blank -%}{%- assign lead = p.description | strip_html | truncatewords: 32 -%}{%- endif -%}
       {%- if lead != blank -%}<p class="npp__lead">{{ lead }}</p>{%- endif -%}
-      {%- if p.description != blank -%}
-        <details class="npp__more">
-          <summary><span class="npp__more-open">En savoir plus</span><span class="npp__more-close">Réduire</span></summary>
-          <div class="npp__desc nat-rte">{{ p.description }}</div>
-        </details>
-      {%- endif -%}
 
       {%- if lbl_list.size > 0 -%}
         <ul class="npp__labels" aria-label="Points forts">
@@ -207,73 +250,78 @@
         <li>Retours sous 14 jours</li>
         <li>Paiement sécurisé</li>
       </ul>
+
+      {%- if assoc_items != blank -%}
+        <div class="npp-assoc">
+          <p class="npp-assoc__title">{{ section.settings.assoc_title | default: 'Associez-le à' }}</p>
+          <div class="npp-assoc__list">{{ assoc_items }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} ---- volets d'information, juste sous l'achat ---- {%- endcomment -%}
+      {%- assign claims = p.metafields.custom.benefits.value -%}
+      {%- assign composition = p.metafields.custom.composition -%}
+      {%- assign ingredients = p.metafields.custom.ingredients -%}
+      {%- assign allergens = p.metafields.custom.allergens -%}
+      {%- assign usage = p.metafields.custom.usage -%}
+      {%- assign precautions = p.metafields.custom.precautions -%}
+      {%- assign pv_circuit = p.metafields.custom.provenance_circuit -%}
+      {%- assign pv_origin = p.metafields.custom.provenance_origine -%}
+      {%- assign pv_made = p.metafields.custom.provenance_fabrication -%}
+      {%- assign pv_certif = p.metafields.custom.provenance_certifications -%}
+      {%- assign pv_text = p.metafields.custom.provenance_texte | default: section.settings.provenance_default -%}
+      <div class="npp-acc">
+        {%- if claims.size > 0 -%}
+          <details class="npp-acc__item" open>
+            <summary>Bienfaits clés</summary>
+            <div class="npp-acc__body">
+              <ul class="npp-acc__claims">{%- for c in claims limit: 6 -%}<li>{{ c }}</li>{%- endfor -%}</ul>
+            </div>
+          </details>
+        {%- endif -%}
+        {%- if composition != blank or ingredients != blank -%}
+          <details class="npp-acc__item">
+            <summary>Composition</summary>
+            <div class="npp-acc__body">
+              {%- if composition != blank -%}<div class="npp-acc__txt">{{ composition | newline_to_br }}</div>{%- endif -%}
+              {%- if ingredients != blank -%}<p class="npp-acc__h">Ingrédients</p><div class="npp-acc__txt">{{ ingredients | newline_to_br }}</div>{%- endif -%}
+              {%- if allergens != blank -%}<p class="npp-acc__h">Allergènes</p><div class="npp-acc__txt">{{ allergens | newline_to_br }}</div>{%- endif -%}
+            </div>
+          </details>
+        {%- endif -%}
+        <details class="npp-acc__item">
+          <summary>Provenance</summary>
+          <div class="npp-acc__body">
+            <div class="npp-acc__txt">{{ pv_text | newline_to_br }}</div>
+            {%- if pv_circuit != blank or pv_origin != blank or pv_made != blank or pv_certif != blank -%}
+              <dl class="npp-acc__dl">
+                {%- if pv_origin != blank -%}<dt>Matières premières</dt><dd>{{ pv_origin | newline_to_br }}</dd>{%- endif -%}
+                {%- if pv_made != blank -%}<dt>Fabrication</dt><dd>{{ pv_made }}</dd>{%- endif -%}
+                {%- if pv_circuit != blank -%}<dt>Circuit</dt><dd>{{ pv_circuit }}</dd>{%- endif -%}
+                {%- if pv_certif != blank -%}<dt>Certifications</dt><dd>{{ pv_certif }}</dd>{%- endif -%}
+              </dl>
+            {%- endif -%}
+          </div>
+        </details>
+        <details class="npp-acc__item">
+          <summary>Conseils d'utilisation</summary>
+          <div class="npp-acc__body">
+            <div class="npp-acc__txt">{%- if usage != blank -%}{{ usage | newline_to_br }}{%- else -%}Reportez-vous à l'étiquette du produit.{%- endif -%}</div>
+            {%- if duree != blank -%}<p class="npp-acc__h">Durée de cure recommandée</p><div class="npp-acc__txt">{{ duree }}{% if fmt != blank %} ({{ fmt }}){% endif %}, renouvelable après avis de votre professionnel de santé si besoin.</div>{%- endif -%}
+          </div>
+        </details>
+        <details class="npp-acc__item">
+          <summary>Précautions d'emploi</summary>
+          <div class="npp-acc__body">
+            <div class="npp-acc__txt">{%- if precautions != blank -%}{{ precautions | newline_to_br }}{%- else -%}Complément alimentaire. Ne se substitue pas à une alimentation variée et équilibrée ni à un mode de vie sain. Ne pas dépasser la dose journalière recommandée. Tenir hors de portée des jeunes enfants. Déconseillé aux femmes enceintes ou allaitantes sans avis médical. En cas de traitement, demandez conseil à un professionnel de santé.{%- endif -%}</div>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 
-  {%- comment -%} ================= 2. ONGLETS ================= {%- endcomment -%}
-  {%- assign composition = p.metafields.custom.composition -%}
-  {%- assign ingredients = p.metafields.custom.ingredients -%}
-  {%- assign allergens = p.metafields.custom.allergens -%}
-  {%- assign usage = p.metafields.custom.usage -%}
-  {%- assign precautions = p.metafields.custom.precautions -%}
-  {%- assign pv_circuit = p.metafields.custom.provenance_circuit -%}
-  {%- assign pv_origin = p.metafields.custom.provenance_origine -%}
-  {%- assign pv_made = p.metafields.custom.provenance_fabrication -%}
-  {%- assign pv_certif = p.metafields.custom.provenance_certifications -%}
-  {%- assign pv_text = p.metafields.custom.provenance_texte | default: section.settings.provenance_default -%}
-  {%- assign tabs_id = 'NppTabs-' | append: section.id -%}
-  <section class="npp-tabs" id="{{ tabs_id }}">
-    <div class="npp-tabs__list" role="tablist" aria-label="Informations produit">
-      {%- if composition != blank or ingredients != blank -%}
-        <button type="button" class="npp-tabs__tab" role="tab" id="{{ tabs_id }}-t1" aria-controls="{{ tabs_id }}-p1">Composition</button>
-      {%- endif -%}
-      <button type="button" class="npp-tabs__tab" role="tab" id="{{ tabs_id }}-t2" aria-controls="{{ tabs_id }}-p2">Provenance</button>
-      <button type="button" class="npp-tabs__tab" role="tab" id="{{ tabs_id }}-t3" aria-controls="{{ tabs_id }}-p3">Conseils d'utilisation</button>
-    </div>
-
-    {%- if composition != blank or ingredients != blank -%}
-      <div class="npp-tabs__panel" role="tabpanel" id="{{ tabs_id }}-p1" aria-labelledby="{{ tabs_id }}-t1">
-        <div>
-          <h3 class="npp-tabs__h">Composition</h3>
-          <div class="npp-tabs__txt">{{ composition | default: p.metafields.custom.formule_dose | newline_to_br }}</div>
-        </div>
-        <div>
-          {%- if ingredients != blank -%}<h3 class="npp-tabs__h">Ingrédients</h3><div class="npp-tabs__txt">{{ ingredients | newline_to_br }}</div>{%- endif -%}
-          {%- if allergens != blank -%}<h3 class="npp-tabs__h npp-tabs__h--gap">Allergènes</h3><div class="npp-tabs__txt">{{ allergens | newline_to_br }}</div>{%- endif -%}
-        </div>
-      </div>
-    {%- endif -%}
-
-    <div class="npp-tabs__panel" role="tabpanel" id="{{ tabs_id }}-p2" aria-labelledby="{{ tabs_id }}-t2">
-      <div>
-        <h3 class="npp-tabs__h">D'où vient ce produit</h3>
-        <div class="npp-tabs__txt">{{ pv_text | newline_to_br }}</div>
-      </div>
-      {%- if pv_circuit != blank or pv_origin != blank or pv_made != blank or pv_certif != blank -%}
-        <dl class="npp-tabs__dl">
-          {%- if pv_origin != blank -%}<dt>Matières premières</dt><dd>{{ pv_origin | newline_to_br }}</dd>{%- endif -%}
-          {%- if pv_made != blank -%}<dt>Fabrication</dt><dd>{{ pv_made }}</dd>{%- endif -%}
-          {%- if pv_circuit != blank -%}<dt>Circuit</dt><dd>{{ pv_circuit }}</dd>{%- endif -%}
-          {%- if pv_certif != blank -%}<dt>Certifications</dt><dd>{{ pv_certif }}</dd>{%- endif -%}
-        </dl>
-      {%- elsif lbl_list.size > 0 -%}
-        <ul class="npp-tabs__labels">
-          {%- for l in lbl_list -%}{%- assign lk = l | downcase -%}<li>{%- render 'nat-label-icon', k: lk, s: 18 -%}<span>{{ l }}</span></li>{%- endfor -%}
-        </ul>
-      {%- endif -%}
-    </div>
-
-    <div class="npp-tabs__panel" role="tabpanel" id="{{ tabs_id }}-p3" aria-labelledby="{{ tabs_id }}-t3">
-      <div>
-        <h3 class="npp-tabs__h">Conseils d'utilisation</h3>
-        <div class="npp-tabs__txt">{%- if usage != blank -%}{{ usage | newline_to_br }}{%- else -%}Reportez-vous à l'étiquette du produit.{%- endif -%}</div>
-      </div>
-      <div>
-        <h3 class="npp-tabs__h">Précautions d'emploi</h3>
-        <div class="npp-tabs__txt">{%- if precautions != blank -%}{{ precautions | newline_to_br }}{%- else -%}Complément alimentaire. Ne se substitue pas à une alimentation variée et équilibrée ni à un mode de vie sain. Ne pas dépasser la dose journalière recommandée. Tenir hors de portée des jeunes enfants. Déconseillé aux femmes enceintes ou allaitantes sans avis médical. En cas de traitement, demandez conseil à un professionnel de santé.{%- endif -%}</div>
-      </div>
-    </div>
-  </section>
+  {%- comment -%} ================= 2. CE QUE DISENT LES ÉTUDES ================= {%- endcomment -%}
+  {%- render 'product-science', sci_product: p, sci_title: section.settings.sci_title, sci_note: section.settings.sci_note -%}
 
   {%- comment -%} ================= 3. RYTHME DE LA CURE ================= {%- endcomment -%}
   {%- render 'product-steps', steps_product: p,
@@ -288,78 +336,137 @@
         f_sub: section.settings.formula_sub,
         f_image: section.settings.formula_image,
         f_link: section.settings.formula_link,
-        f_pack: f_pack,
-        f_labels: lbl_list -%}
+        f_pack: f_pack -%}
 
-  {%- comment -%} ================= 5. AVIS CLIENTS ================= {%- endcomment -%}
-  <section class="npp-rv" id="NppReviews-{{ section.id }}">
-    <div class="npp-rv__summary">
-      <p class="npp-rv__eyebrow">Avis clients</p>
-      <h2 class="npp-rv__title">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
-      {%- if rv_count > 0 or rv_demo -%}
-        {%- if rv_demo -%}{%- assign show_avg = 4.8 -%}{%- assign show_n = 24 -%}{%- else -%}{%- assign show_avg = rv_avg -%}{%- assign show_n = rv_count -%}{%- endif -%}
-        <div class="npp-rv__score">
-          <span class="npp-rv__avg">{{ show_avg | round: 1 | replace: '.', ',' }}</span>
-          <div>
-            {%- render 'nat-stars', r: show_avg -%}
-            <p class="npp-rv__n">sur 5 · {{ show_n }} avis</p>
-          </div>
-        </div>
-        {%- if jm.histogram.size > 0 and rv_demo == false -%}
-          <ul class="npp-rv__bars">
-            {%- for h in jm.histogram -%}
-              <li><span>{{ h.rating }} ★</span><span class="npp-rv__bar"><span style="width:{{ h.percentage | default: 0 }}%;"></span></span><span>{{ h.frequency | default: 0 }}</span></li>
+  {%- comment -%} ================= 5. DES ACTIFS CHOISIS À LA SOURCE ================= {%- endcomment -%}
+  {%- if section.settings.show_source -%}
+    {%- if section.settings.source_image != blank -%}
+      {%- assign src_img = section.settings.source_image | image_url: width: 1800 -%}
+    {%- else -%}
+      {%- assign src_img = 'prov-lavande.jpg' | asset_url -%}
+    {%- endif -%}
+    <section class="npp-src">
+      <div class="npp-src__body">
+        <p class="npp-src__eyebrow">Origine</p>
+        <h2 class="npp-src__title">{{ section.settings.source_title }}</h2>
+        <p class="npp-src__text">{{ section.settings.source_text }}</p>
+        {%- if pv_origin != blank or pv_made != blank -%}
+          <dl class="npp-src__facts">
+            {%- if pv_origin != blank -%}<div><dt>Matières premières</dt><dd>{{ pv_origin | newline_to_br }}</dd></div>{%- endif -%}
+            {%- if pv_made != blank -%}<div><dt>Fabrication</dt><dd>{{ pv_made }}</dd></div>{%- endif -%}
+          </dl>
+        {%- endif -%}
+      </div>
+      <div class="npp-src__media" style="background-image:url('{{ src_img }}');">
+        <p class="npp-src__pin">
+          <span class="npp-src__place">{{ section.settings.source_place }}</span>
+          <span class="npp-src__note">{{ section.settings.source_note }}</span>
+        </p>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} ================= 6. CE QUI DISTINGUE CETTE FORMULE ================= {%- endcomment -%}
+  {%- if p.description != blank or pt_list.size > 0 -%}
+    {%- if section.settings.distinct_image != blank -%}
+      {%- assign dis_img = section.settings.distinct_image | image_url: width: 1400 -%}{%- assign dis_pack = false -%}
+    {%- elsif p.images.size > 2 -%}
+      {%- assign dis_img = p.images[2] | image_url: width: 1400 -%}{%- assign dis_pack = false -%}
+    {%- else -%}
+      {%- assign dis_img = p.featured_image | image_url: width: 1400 -%}{%- assign dis_pack = true -%}
+    {%- endif -%}
+    <section class="npp-dis">
+      <div class="npp-dis__media{% if dis_pack %} npp-dis__media--pack{% endif %}">
+        {%- if dis_img != blank -%}<img src="{{ dis_img }}" alt="" loading="lazy">{%- endif -%}
+      </div>
+      <div class="npp-dis__body">
+        <p class="npp-dis__eyebrow">La formule</p>
+        <h2 class="npp-dis__title">{{ section.settings.distinct_title | default: 'Ce qui distingue cette formule' }}</h2>
+        {%- if p.description != blank -%}<div class="npp-dis__text nat-rte">{{ p.description }}</div>{%- endif -%}
+        {%- if pt_list.size > 0 -%}
+          <ul class="npp-dis__points">
+            {%- for pt in pt_list -%}
+              {%- assign pk = pt | downcase -%}
+              <li><span class="npp-dis__ico">{%- render 'nat-label-icon', k: pk, s: 18 -%}</span><span>{{ pt }}</span></li>
             {%- endfor -%}
           </ul>
         {%- endif -%}
-      {%- endif -%}
-      {%- if rv_count > 0 or rv_demo -%}<button type="button" class="npp-rv__write" data-npp-write>Écrire un avis</button>{%- endif -%}
-    </div>
+      </div>
+    </section>
+  {%- endif -%}
 
-    <div class="npp-rv__list">
-      {%- if rv_count > 0 -%}
-        {%- for r in jm.reviews limit: 5 -%}
-          {%- assign r_name = r.reviewer_name | default: r.reviewer.name | default: r.author | default: 'Client' -%}
-          {%- assign r_body = r.body_html | default: r.body | default: r.content -%}
-          <article class="npp-rv__card">
-            <div class="npp-rv__cardtop">
-              {%- render 'nat-stars', r: r.rating -%}
-              {%- if r.created_at != blank -%}<time class="npp-rv__date">{{ r.created_at | date: '%d/%m/%Y' }}</time>{%- endif -%}
-            </div>
-            {%- if r.title != blank -%}<h3 class="npp-rv__cardtitle">{{ r.title | escape }}</h3>{%- endif -%}
-            <div class="npp-rv__body">{{ r_body | strip_html | truncatewords: 70 }}</div>
-            <p class="npp-rv__author">{{ r_name | escape }}{% if r.verified_buyer or r.verified == 'buyer' %}<span> · Achat vérifié</span>{% endif %}</p>
-          </article>
-        {%- endfor -%}
-      {%- elsif rv_demo -%}
-        <p class="npp-rv__demo">Aperçu visible uniquement dans l'éditeur de thème : ces avis d'exemple ne s'affichent jamais sur la boutique.</p>
-        {%- assign demo = 'Une routine facile à suivre|Une gélule le matin avec le petit-déjeuner, je n’oublie jamais. Composition courte et claire.|Claire M.;Je recommande|Le flacon dure bien deux mois, la livraison a été rapide et le colis soigné.|Thomas R.;Enfin des dosages lisibles|Tout est indiqué clairement, je sais exactement ce que je prends chaque jour.|Sophie L.;Très bon produit|Ma deuxième commande : la cure s’intègre sans effort à mon quotidien.|Julien P.' | split: ';' -%}
-        {%- for d in demo -%}
-          {%- assign dd = d | split: '|' -%}
-          <article class="npp-rv__card">
-            <div class="npp-rv__cardtop">{%- render 'nat-stars', r: 5 -%}<span class="npp-rv__date">Exemple</span></div>
-            <h3 class="npp-rv__cardtitle">{{ dd[0] }}</h3>
-            <div class="npp-rv__body">{{ dd[1] }}</div>
-            <p class="npp-rv__author">{{ dd[2] }}</p>
-          </article>
-        {%- endfor -%}
-      {%- else -%}
-        <div class="npp-rv__empty">
-          {%- render 'nat-stars', r: 0 -%}
-          <p class="npp-rv__emptytitle">Pas encore d'avis sur ce produit</p>
-          <p>Les premiers retours de nos clients apparaîtront ici après leur cure. Vous l'avez essayé ? Partagez votre expérience.</p>
-          <button type="button" class="npp-rv__write" data-npp-write>Écrire le premier avis</button>
+  {%- comment -%} ================= 7. AVIS CLIENTS ================= {%- endcomment -%}
+  {%- if section.settings.reviews_image != blank -%}
+    {%- assign rv_img = section.settings.reviews_image | image_url: width: 1200 -%}
+  {%- elsif p.images.size > 3 -%}
+    {%- assign rv_img = p.images[3] | image_url: width: 1200 -%}
+  {%- else -%}
+    {%- assign rv_img = 'prov-vignes.jpg' | asset_url -%}
+  {%- endif -%}
+  <section class="npp-rv" id="NppReviews-{{ section.id }}">
+    <div class="npp-rv__main">
+      <div class="npp-rv__head">
+        <div>
+          <p class="npp-rv__eyebrow">Avis clients</p>
+          <h2 class="npp-rv__title">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
         </div>
-      {%- endif -%}
-
-      {%- if rv_count > 5 -%}
-        {%- if section.settings.reviews_url != blank -%}
-          <a class="npp-rv__all" href="{{ section.settings.reviews_url }}">Voir tous les avis ({{ rv_count }}) →</a>
-        {%- else -%}
-          <button type="button" class="npp-rv__all" data-npp-all>Voir tous les avis ({{ rv_count }}) →</button>
+        {%- if rv_count > 0 or rv_demo -%}
+          {%- if rv_demo -%}{%- assign show_avg = 4.8 -%}{%- assign show_n = 24 -%}{%- else -%}{%- assign show_avg = rv_avg -%}{%- assign show_n = rv_count -%}{%- endif -%}
+          <div class="npp-rv__score">
+            <span class="npp-rv__avg">{{ show_avg | round: 1 | replace: '.', ',' }}<small>/5</small></span>
+            {%- render 'nat-stars', r: show_avg -%}
+            <p class="npp-rv__n">{{ show_n }} avis</p>
+          </div>
         {%- endif -%}
-      {%- endif -%}
+      </div>
+
+      <div class="npp-rv__list">
+        {%- if rv_count > 0 -%}
+          {%- for r in jm.reviews limit: 5 -%}
+            {%- assign r_name = r.reviewer_name | default: r.reviewer.name | default: r.author | default: 'Client' -%}
+            {%- assign r_body = r.body_html | default: r.body | default: r.content -%}
+            <article class="npp-rv__card">
+              <div class="npp-rv__cardtop">
+                <p class="npp-rv__author">{{ r_name | escape }}{% if r.verified_buyer or r.verified == 'buyer' %}<span> · Achat vérifié</span>{% endif %}</p>
+                {%- render 'nat-stars', r: r.rating -%}
+              </div>
+              {%- if r.title != blank -%}<h3 class="npp-rv__cardtitle">{{ r.title | escape }}</h3>{%- endif -%}
+              <div class="npp-rv__body">{{ r_body | strip_html | truncatewords: 60 }}</div>
+              {%- if r.created_at != blank -%}<time class="npp-rv__date">{{ r.created_at | date: '%d/%m/%Y' }}</time>{%- endif -%}
+            </article>
+          {%- endfor -%}
+        {%- elsif rv_demo -%}
+          <p class="npp-rv__demo">Aperçu visible uniquement dans l'éditeur de thème : ces avis d'exemple ne s'affichent jamais sur la boutique.</p>
+          {%- assign demo = 'Une routine facile à suivre|Une gélule le matin avec le petit-déjeuner, je n’oublie jamais. Composition courte et claire.|Claire M.;Je recommande|Le flacon dure bien deux mois, la livraison a été rapide et le colis soigné.|Thomas R.;Enfin des dosages lisibles|Tout est indiqué clairement, je sais exactement ce que je prends chaque jour.|Sophie L.' | split: ';' -%}
+          {%- for d in demo -%}
+            {%- assign dd = d | split: '|' -%}
+            <article class="npp-rv__card">
+              <div class="npp-rv__cardtop"><p class="npp-rv__author">{{ dd[2] }}</p>{%- render 'nat-stars', r: 5 -%}</div>
+              <h3 class="npp-rv__cardtitle">{{ dd[0] }}</h3>
+              <div class="npp-rv__body">{{ dd[1] }}</div>
+            </article>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="npp-rv__empty">
+            {%- render 'nat-stars', r: 0 -%}
+            <p class="npp-rv__emptytitle">Pas encore d'avis sur ce produit</p>
+            <p>Les premiers retours de nos clients apparaîtront ici après leur cure. Vous l'avez essayé ? Partagez votre expérience.</p>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="npp-rv__actions">
+        {%- if rv_count > 5 -%}
+          {%- if section.settings.reviews_url != blank -%}
+            <a class="npp-rv__all" href="{{ section.settings.reviews_url }}">Voir tous les avis ({{ rv_count }}) →</a>
+          {%- else -%}
+            <button type="button" class="npp-rv__all" data-npp-all>Voir tous les avis ({{ rv_count }}) →</button>
+          {%- endif -%}
+        {%- endif -%}
+        <button type="button" class="npp-rv__write" data-npp-write>{% if rv_count > 0 %}Écrire un avis{% else %}Écrire le premier avis{% endif %}</button>
+      </div>
     </div>
+    <div class="npp-rv__media">{%- if rv_img != blank -%}<img src="{{ rv_img }}" alt="" loading="lazy">{%- endif -%}</div>
 
     {%- comment -%} widget complet Judge.me (pagination, formulaire d'avis) : déplié à la demande {%- endcomment -%}
     <div class="npp-rv__widget" hidden>
@@ -368,21 +475,17 @@
   </section>
 </div>
 
-{%- comment -%} ================= 6. QUESTIONS (pleine largeur, avec visuel) ================= {%- endcomment -%}
+{%- comment -%} ================= 8. QUESTIONS (pleine largeur, avec visuel) ================= {%- endcomment -%}
 {%- if section.settings.faq_image != blank -%}
-  {%- assign faq_img = section.settings.faq_image -%}
-{%- elsif p.images.size > 2 -%}
-  {%- assign faq_img = p.images[2] -%}
-{%- elsif p.images.size > 1 -%}
-  {%- assign faq_img = p.images[1] -%}
+  {%- assign faq_src = section.settings.faq_image | image_url: width: 1600 -%}
+{%- elsif p.images.size > 4 -%}
+  {%- assign faq_src = p.images[4] | image_url: width: 1600 -%}
 {%- else -%}
-  {%- assign faq_img = p.featured_image -%}
+  {%- assign faq_src = 'prov-calanque.jpg' | asset_url -%}
 {%- endif -%}
 {%- assign pfaq = p.metafields.custom.faq -%}
 <section class="npp-faq">
-  <div class="npp-faq__media">
-    {%- if faq_img != blank -%}<img src="{{ faq_img | image_url: width: 1600 }}" alt="" loading="lazy">{%- endif -%}
-  </div>
+  <div class="npp-faq__media"><img src="{{ faq_src }}" alt="" loading="lazy"></div>
   <div class="npp-faq__body">
     <p class="nat-pfaq__eyebrow">Questions fréquentes</p>
     <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
@@ -391,7 +494,7 @@
         <div class="nat-pfaq__rte">{{ pfaq }}</div>
       {%- else -%}
         <details class="nat-pfaq__item" open><summary>Comment prendre ce complément ?</summary><div class="nat-pfaq__answer">
-          <p>Reportez-vous à l'onglet « Conseils d'utilisation » de la fiche : la prise se fait avec un grand verre d'eau, sur une cure de 1 à 3 mois.</p></div></details>
+          <p>Reportez-vous au volet « Conseils d'utilisation », juste sous le bouton d'achat : la prise se fait avec un grand verre d'eau, sur une cure de 1 à 3 mois.</p></div></details>
         <details class="nat-pfaq__item"><summary>En combien de temps voit-on les premiers effets ?</summary><div class="nat-pfaq__answer">
           <p>Comptez en général 2 à 4 semaines de prise régulière. Les ressentis varient d'une personne à l'autre.</p></div></details>
         <details class="nat-pfaq__item"><summary>Peut-on l'associer à d'autres compléments ?</summary><div class="nat-pfaq__answer">
@@ -407,34 +510,28 @@
 </section>
 
 {%- comment -%}
-  ================= 7. PRODUITS COMPLÉMENTAIRES =================
-  Pris dans le premier univers du produit (hors collections fourre-tout),
-  complétés au besoin par le reste du catalogue.
+  ================= 9. PRODUITS COMPLÉMENTAIRES =================
+  Même univers que le produit (hors suggestions déjà montrées sous l'achat),
+  complété au besoin par le reste du catalogue.
 {%- endcomment -%}
-{%- assign rel_col = nil -%}
-{%- for c in p.collections -%}
-  {%- if c.handle == 'all' or c.handle == 'frontpage' or c.handle contains 'selection' or c.handle == 'nouveautes' or c.handle == 'routines' -%}{%- continue -%}{%- endif -%}
-  {%- if c.products_count > 1 -%}{%- assign rel_col = c -%}{%- break -%}{%- endif -%}
-{%- endfor -%}
-{%- assign rel_ids = '|' | append: p.id | append: '|' -%}
 {%- capture rel_cards -%}
   {%- assign rel_n = 0 -%}
   {%- if rel_col != blank -%}
-    {%- for rp in rel_col.products limit: 12 -%}
+    {%- for rp in rel_col.products limit: 16 -%}
       {%- if rel_n >= 4 -%}{%- break -%}{%- endif -%}
       {%- assign rk = '|' | append: rp.id | append: '|' -%}
-      {%- if rel_ids contains rk or rp.available == false -%}{%- continue -%}{%- endif -%}
-      {%- assign rel_ids = rel_ids | append: rp.id | append: '|' -%}
+      {%- if used_ids contains rk or rp.available == false -%}{%- continue -%}{%- endif -%}
+      {%- assign used_ids = used_ids | append: rp.id | append: '|' -%}
       <div class="npp-rel__item">{%- render 'product-card', product: rp -%}</div>
       {%- assign rel_n = rel_n | plus: 1 -%}
     {%- endfor -%}
   {%- endif -%}
   {%- if rel_n < 4 -%}
-    {%- for rp in collections.all.products limit: 24 -%}
+    {%- for rp in collections.all.products limit: 30 -%}
       {%- if rel_n >= 4 -%}{%- break -%}{%- endif -%}
       {%- assign rk = '|' | append: rp.id | append: '|' -%}
-      {%- if rel_ids contains rk or rp.available == false or rp.tags contains 'Routine' -%}{%- continue -%}{%- endif -%}
-      {%- assign rel_ids = rel_ids | append: rp.id | append: '|' -%}
+      {%- if used_ids contains rk or rp.available == false or rp.tags contains 'Routine' -%}{%- continue -%}{%- endif -%}
+      {%- assign used_ids = used_ids | append: rp.id | append: '|' -%}
       <div class="npp-rel__item">{%- render 'product-card', product: rp -%}</div>
       {%- assign rel_n = rel_n | plus: 1 -%}
     {%- endfor -%}
@@ -515,9 +612,7 @@
           if (i !== cur) setActive(i);
         });
       }, { passive: true });
-      thumbs.forEach(function(t){
-        t.addEventListener('click', function(){ go(parseInt(t.dataset.i, 10) || 0); });
-      });
+      thumbs.forEach(function(t){ t.addEventListener('click', function(){ go(parseInt(t.dataset.i, 10) || 0); }); });
       var prev = gal.querySelector('.npp__nav--prev'), next = gal.querySelector('.npp__nav--next');
       if (prev) prev.addEventListener('click', function(){ go(cur - 1); });
       if (next) next.addEventListener('click', function(){ go(cur + 1); });
@@ -563,39 +658,26 @@
     var form = document.getElementById('NppForm-' + sid);
     if (form) {
       var cta = form.querySelector('.npp__cta'), ctaLabel = form.querySelector('.npp__cta-label');
-      form.querySelectorAll('input[name="id"]').forEach(function(input){
-        input.addEventListener('change', function(){
-          if (!input.checked) return;
-          form.querySelectorAll('.nat-var').forEach(function(l){ l.classList.toggle('is-selected', l.contains(input)); });
-          document.querySelectorAll('[data-npp-price]').forEach(function(el){ el.textContent = input.dataset.price; });
-          document.querySelectorAll('[data-npp-label]').forEach(function(el){ el.textContent = input.dataset.label; });
-          var ok = input.dataset.available === 'true';
-          if (cta) cta.disabled = !ok;
-          if (ctaLabel) ctaLabel.textContent = ok ? 'Ajouter au panier' : 'Épuisé';
-          try { var u = new URL(window.location.href); u.searchParams.set('variant', input.value); history.replaceState(null, '', u.toString()); } catch(e) {}
-        });
-      });
-    }
-
-    /* ---------- onglets ---------- */
-    var tabs = document.getElementById('NppTabs-' + sid);
-    if (tabs) {
-      var tbs = tabs.querySelectorAll('.npp-tabs__tab');
-      function openTab(b){
-        tbs.forEach(function(x){
-          var on = x === b;
-          x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
-          var pnl = document.getElementById(x.getAttribute('aria-controls')); if (pnl) pnl.hidden = !on;
-        });
+      function pick(input){
+        form.querySelectorAll('.nat-var').forEach(function(l){ l.classList.toggle('is-selected', l.contains(input)); });
+        document.querySelectorAll('[data-npp-price]').forEach(function(el){ el.textContent = input.dataset.price; });
+        document.querySelectorAll('[data-npp-label]').forEach(function(el){ el.textContent = input.dataset.label; });
+        var ok = input.dataset.available === 'true';
+        if (cta) cta.disabled = !ok;
+        if (ctaLabel) ctaLabel.textContent = ok ? 'Ajouter au panier' : 'Épuisé';
+        try { var u = new URL(window.location.href); u.searchParams.set('variant', input.value); history.replaceState(null, '', u.toString()); } catch(e) {}
       }
-      tbs.forEach(function(b, k){
-        b.addEventListener('click', function(){ openTab(b); });
-        b.addEventListener('keydown', function(e){
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          var j = (k + (e.key === 'ArrowRight' ? 1 : -1) + tbs.length) % tbs.length; tbs[j].focus(); openTab(tbs[j]);
+      form.querySelectorAll('input[name="id"]').forEach(function(input){
+        input.addEventListener('change', function(){ if (input.checked) pick(input); });
+      });
+      /* un toucher sur la case suffit, même si le navigateur ne déclenche pas « change » */
+      form.querySelectorAll('.nat-var').forEach(function(label){
+        label.addEventListener('click', function(){
+          var input = label.querySelector('input[name="id"]');
+          if (!input) return;
+          setTimeout(function(){ input.checked = true; pick(input); }, 0);
         });
       });
-      if (tbs.length) openTab(tbs[0]);
     }
 
     /* ---------- date de livraison (jours ouvrés) ---------- */
@@ -637,25 +719,39 @@
       { "type": "select", "id": "body_font_name", "label": "Police du texte", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Mulish","label":"Mulish"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Nunito Sans","label":"Nunito Sans"},{"value":"Work Sans","label":"Work Sans"},{"value":"Inter","label":"Inter"},{"value":"Raleway","label":"Raleway"},{"value":"Lora","label":"Lora"}] },
       { "type": "header", "content": "Pastilles", "info": "Petites bulles sous l'accroche (France, bio, vegan, actif breveté, TRAACS®, Friend of the Sea, EPAX®…). Chaque produit les définit dans son métachamp « Engagements », une par ligne ; à défaut, elles sont déduites de ses étiquettes (Vegan, Bio…). Celles ci-dessous s'ajoutent à tous les produits." },
       { "type": "textarea", "id": "engagements", "label": "Pastilles communes à tous les produits", "default": "Fabriqué en France\nEmballage 100 % naturel" },
-      { "type": "header", "content": "Provenance" },
-      { "type": "textarea", "id": "provenance_default", "label": "Texte par défaut", "default": "Nos compléments sont formulés en Provence et fabriqués en France, à partir d'actifs sélectionnés pour leur qualité et leur traçabilité.", "info": "Affiché quand le produit n'a pas de texte de provenance (métachamp « Provenance — texte libre »)." },
-      { "type": "header", "content": "Livraison" },
+      { "type": "header", "content": "Achat" },
       { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
+      { "type": "text", "id": "assoc_title", "label": "Titre des suggestions sous l'achat", "default": "Associez-le à" },
+      { "type": "textarea", "id": "provenance_default", "label": "Provenance : texte par défaut", "default": "Nos compléments sont formulés en Provence et fabriqués en France, à partir d'actifs sélectionnés pour leur qualité et leur traçabilité.", "info": "Affiché quand le produit n'a pas de texte de provenance (métachamp « Provenance — texte libre »)." },
+      { "type": "header", "content": "Ce que disent les études", "info": "S'affiche seulement si le produit a des données dans son métachamp « Études ». Une ligne par donnée : chiffre | libellé | phrase | lien vers l'étude." },
+      { "type": "text", "id": "sci_title", "label": "Titre", "default": "Ce que disent les études" },
+      { "type": "textarea", "id": "sci_note", "label": "Mention", "default": "Données issues d'études publiées portant sur l'actif principal de la formule, présentées à titre documentaire. Elles ne préjugent pas des effets individuels et ne constituent pas une allégation de santé propre au produit." },
       { "type": "header", "content": "Rythme de la cure", "info": "Une étape par ligne : titre | délai | phrase. Un produit peut définir son propre rythme via le métachamp « Rythme »." },
       { "type": "text", "id": "steps_title", "label": "Titre", "default": "Le rythme de votre cure" },
       { "type": "textarea", "id": "steps_default", "label": "Étapes par défaut", "default": "Les premiers jours | Semaine 1 | La cure s'installe. C'est la régularité de la prise, à heure fixe, qui compte le plus à ce stade.\nLes premiers ressentis | Semaines 2 à 4 | C'est en général la période où les premiers effets se font sentir, progressivement et variablement selon les personnes.\nLa cure complète | 1 à 3 mois | La durée que nous recommandons pour l'ensemble de nos cures, avant de faire le point sur vos besoins." },
       { "type": "textarea", "id": "steps_note", "label": "Mention sous les étapes", "default": "Ces repères décrivent le déroulé d'une cure et non un effet garanti : les ressentis varient d'une personne à l'autre." },
-      { "type": "header", "content": "Ce que contient chaque prise", "info": "Le tableau se saisit produit par produit dans le métachamp « formule ». Une ligne par actif : nom | dose | apport de référence. Les points forts reprennent les pastilles et le métachamp « formule_points »." },
+      { "type": "header", "content": "Ce que contient chaque prise", "info": "Le tableau se saisit produit par produit dans le métachamp « formule ». Une ligne par actif : nom | dose | apport de référence." },
       { "type": "text", "id": "formula_title", "label": "Titre", "default": "Ce que contient chaque prise" },
       { "type": "text", "id": "formula_sub", "label": "Sous-titre", "default": "Formulé pour être assimilé, pas seulement avalé." },
       { "type": "image_picker", "id": "formula_image", "label": "Visuel", "info": "À défaut, le deuxième visuel du produit est utilisé." },
       { "type": "url", "id": "formula_link", "label": "Lien « Voir tous les ingrédients »" },
+      { "type": "header", "content": "Des actifs choisis à la source" },
+      { "type": "checkbox", "id": "show_source", "label": "Afficher la bande", "default": true },
+      { "type": "text", "id": "source_title", "label": "Titre", "default": "Des actifs choisis à la source" },
+      { "type": "textarea", "id": "source_text", "label": "Texte", "default": "Chaque formule est élaborée en Provence, à partir d'actifs choisis pour leur forme, leur pureté et leur traçabilité, puis fabriquée en France. Pour chaque produit, l'origine des matières premières est indiquée dans le volet « Provenance »." },
+      { "type": "image_picker", "id": "source_image", "label": "Visuel", "info": "À défaut, un paysage de Provence fourni avec le thème." },
+      { "type": "text", "id": "source_place", "label": "Repère sur le visuel", "default": "Provence" },
+      { "type": "text", "id": "source_note", "label": "Sous le repère", "default": "Formulé près d'Aix · Fabriqué en France" },
+      { "type": "header", "content": "Ce qui distingue cette formule", "info": "Reprend la description du produit et ses points forts (pastilles + métachamp « formule_points »)." },
+      { "type": "text", "id": "distinct_title", "label": "Titre", "default": "Ce qui distingue cette formule" },
+      { "type": "image_picker", "id": "distinct_image", "label": "Visuel", "info": "À défaut, le troisième visuel du produit, ou son visuel principal." },
       { "type": "header", "content": "Avis clients", "info": "Les avis viennent de Judge.me. Activez son intégration dans Personnaliser > Intégrations d'applications pour le formulaire d'avis et la liste complète." },
       { "type": "text", "id": "reviews_title", "label": "Titre", "default": "Les avis de nos clients" },
+      { "type": "image_picker", "id": "reviews_image", "label": "Visuel à côté des avis", "info": "À défaut, le quatrième visuel du produit, ou un paysage fourni avec le thème." },
       { "type": "url", "id": "reviews_url", "label": "Page « Tous les avis » (facultatif)" },
       { "type": "header", "content": "Questions fréquentes" },
       { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions, nos réponses" },
-      { "type": "image_picker", "id": "faq_image", "label": "Visuel", "info": "À défaut, le troisième visuel du produit est utilisé." },
+      { "type": "image_picker", "id": "faq_image", "label": "Visuel", "info": "À défaut, le cinquième visuel du produit, ou un paysage fourni avec le thème." },
       { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" },
       { "type": "header", "content": "Produits complémentaires" },
       { "type": "text", "id": "related_title", "label": "Titre", "default": "Pour compléter votre cure" }
