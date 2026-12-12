@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "hero": {
@@ -82,8 +73,8 @@
           "type": "offre",
           "settings": {
             "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
-            "title": "Trouvez votre cure en 2 minutes",
-            "text": "Cinq questions sur vos objectifs, ce qui vous gêne et votre quotidien. Nous composons une cure précise : quels compléments, et à quel moment les prendre.",
+            "title": "Votre cure en 2 minutes",
+            "text": "Cinq questions sur vos besoins : nous composons la cure qui vous correspond.",
             "code": "",
             "cta": "Créer ma cure",
             "link": "/pages/diagnostic"
@@ -93,8 +84,8 @@
           "type": "offre",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_5v9hbg5v9hbg5v9h.jpg",
-            "title": "La sélection d'hiver",
-            "text": "Quand les jours raccourcissent : nos compléments de la saison froide, de la vitamine D3 au magnésium.",
+            "title": "Notre sélection d'hiver",
+            "text": "Vitamine D3, magnésium, vitamine C : nos essentiels pour traverser l'hiver.",
             "code": "",
             "cta": "Voir la sélection",
             "link": "/collections/selection-hiver"
@@ -311,8 +302,8 @@
         "body_font_name": "",
         "eyebrow": "",
         "title": "Suivez-nous",
-        "bg": "pale",
-        "handle": "Voir sur Instagram",
+        "bg": "dark",
+        "handle": "",
         "link": ""
       }
     }

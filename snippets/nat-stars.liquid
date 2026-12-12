@@ -1,7 +1,0 @@
-{%- comment -%}
-  Cinq étoiles remplies au prorata de la note (ex. 4,6 → 92 %).
-  Paramètre : r (note sur 5)
-{%- endcomment -%}
-{%- assign r_num = r | default: 0 | plus: 0 -%}
-{%- assign r_pct = r_num | times: 20 | round: 1 -%}
-<span class="nat-stars" role="img" aria-label="Note de {{ r_num | round: 1 | replace: '.', ',' }} sur 5"><span class="nat-stars__on" style="width:{{ r_pct }}%;"></span></span>
