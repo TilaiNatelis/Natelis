@@ -2091,3 +2091,6 @@ html,body{overflow-x:clip;}
 .nat-doc--legal .nat-rte table{width:100%;border-collapse:collapse;font-size:15px;}
 .nat-doc--legal .nat-rte th,.nat-doc--legal .nat-rte td{padding:12px 10px;border-bottom:1px solid rgba(46,58,34,.16);text-align:left;vertical-align:top;}
 .nat-doc--legal .nat-rte th{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+/* champs a angles droits : natelis.css arrondit input[type=email] etc. en
+   !important (specificite 0,1,1) — on repond avec deux classes */
+.nat-ft .nat-ft__input,.nat-field .nat-field__input,.nat-search-head .nat-psearch__input{border-radius:0 !important;}
