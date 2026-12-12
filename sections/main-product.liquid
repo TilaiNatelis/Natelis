@@ -76,14 +76,14 @@
     {%- assign cur_v = p.selected_or_first_available_variant -%}
 
     <div class="nat-pdp__buycol nat-np__info">
-      {%- if sub != blank -%}<p class="nat-np__eyebrow">{{ sub }}</p>{%- endif -%}
       <div class="nat-np__top">
-        <h1 class="nat-np__title">{{ p.title }}</h1>
+        <p class="nat-np__eyebrow">{{ sub }}</p>
         <a class="nat-np__rating" href="#NatReviews-{{ section.id }}">
           {%- render 'nat-stars', r: rv_avg -%}
           <span>{% if rv_count > 0 %}{{ rv_count }} avis{% else %}Donner mon avis{% endif %}</span>
         </a>
       </div>
+      <h1 class="nat-np__title">{{ p.title }}</h1>
 
       <div class="nat-np__desc nat-pdp__desc">{%- if p.description != blank -%}{{ p.description }}{%- else -%}<p>Une formule pure et concentrée, pensée pour s’intégrer simplement à votre rituel quotidien.</p>{%- endif -%}</div>
       {%- assign usage = p.metafields.custom.usage -%}
@@ -399,6 +399,8 @@
     {%- assign faq_src = section.settings.faq_image | image_url: width: 1600 -%}
   {%- elsif p.images.size > 3 -%}
     {%- assign faq_src = p.images[3] | image_url: width: 1600 -%}
+  {%- elsif p.images.size > 2 -%}
+    {%- assign faq_src = p.images[2] | image_url: width: 1600 -%}
   {%- elsif p.featured_image != blank -%}
     {%- assign faq_src = p.featured_image | image_url: width: 1600 -%}
   {%- endif -%}
