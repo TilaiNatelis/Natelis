@@ -2317,3 +2317,4 @@ html,body{overflow-x:clip;}
 .npp-rv__empty .npp-rv__write{margin-top:14px;}
 /* produits complementaires : un peu moins d'air entre les cartes que le catalogue */
 .npp-rel.nat-list .nat-card__name{font-size:clamp(16px, 1.2vw, 18px);}
+.npp-rel__link{flex:none;white-space:nowrap;}
