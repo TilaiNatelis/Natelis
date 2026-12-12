@@ -1,120 +1,93 @@
 {%- comment -%}
-  « Le rythme de votre cure » — frise interactive.
+  « Le rythme de votre cure » — bande lin sur toute la largeur.
+  Titre centré, puis une colonne par étape : pictogramme, nom, repère de
+  durée (pastille verte), phrase ; sous les colonnes, une ligne de temps.
+  L'étape en cours est mise en avant et la ligne se remplit doucement ; les
+  étapes défilent seules quand la bande est à l'écran (sur ordinateur), un
+  survol ou un clic choisit l'étape. Rien ne bouge si l'utilisateur a
+  demandé moins d'animations.
+
   Une étape par ligne, au format :   titre | délai | phrase explicative
   Le produit peut définir ses propres étapes via le métachamp custom.rythme ;
-  sinon on retombe sur le rythme de cure générique de la marque (paramètre
-  steps_fallback), sans allégation propre au produit.
-
-  Les étapes défilent seules quand la frise est à l'écran (une toutes les
-  5 secondes) : la jauge avance, le texte change. Un clic sur une étape la
-  choisit ; le survol met la frise en pause. Rien ne bouge si l'utilisateur
-  a demandé moins d'animations.
+  sinon on reprend le rythme de cure générique de la marque.
   Paramètres : steps_product, steps_title, steps_fallback, steps_note
 {%- endcomment -%}
 {%- assign st_raw = steps_product.metafields.custom.rythme | default: steps_fallback -%}
 {%- if st_raw != blank -%}
   {%- assign st_lines = st_raw | newline_to_br | split: '<br />' -%}
   {%- assign st_n = 0 -%}
-  {%- for line in st_lines -%}{%- if line != blank -%}{%- assign st_n = st_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-  {%- assign st_id = 'NatRythm-' | append: steps_product.id -%}
-  <section class="nat-rythm" id="{{ st_id }}" style="--n:{{ st_n }};">
-    <div class="nat-rythm__inner">
-      <div class="nat-rythm__head">
-        <p class="nat-rythm__eyebrow">Étape par étape</p>
-        <h2 class="nat-rythm__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
-        {%- if steps_note != blank -%}<p class="nat-rythm__note">{{ steps_note }}</p>{%- endif -%}
+  {%- for line in st_lines -%}{%- assign l = line | strip -%}{%- if l != blank -%}{%- assign st_n = st_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign st_id = 'NppSteps-' | append: steps_product.id -%}
+  <section class="npp-steps" id="{{ st_id }}" style="--n:{{ st_n }};">
+    <div class="npp-steps__inner">
+      <header class="npp-head">
+        <p class="npp-head__eyebrow">Étape par étape</p>
+        <h2 class="npp-head__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
+      </header>
+      <div class="npp-steps__grid">
+        {%- assign k = 0 -%}
+        {%- for line in st_lines -%}
+          {%- assign l = line | strip -%}
+          {%- if l == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign parts = l | split: '|' -%}
+          <article class="npp-steps__item{% if k == 0 %} is-active{% endif %}" data-i="{{ k }}" tabindex="0">
+            <span class="npp-steps__ico" aria-hidden="true">
+              {%- case k -%}
+                {%- when 0 -%}<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-6-6.5-6 0 4 2.5 6 6.5 6Z"/><path d="M12 15.5c0-3 2.2-5.5 6-5.5 0 3.6-2.2 5.5-6 5.5Z"/></svg>
+                {%- when 1 -%}<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>
+                {%- when 2 -%}<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></svg>
+                {%- else -%}<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/></svg>
+              {%- endcase -%}
+            </span>
+            <h3 class="npp-steps__name">{{ parts[0] | strip }}</h3>
+            <span class="npp-steps__when">{{ parts[1] | strip | default: parts[0] }}</span>
+            <p class="npp-steps__text">{{ parts[2] | strip }}</p>
+            <span class="npp-steps__seg" aria-hidden="true"></span>
+          </article>
+          {%- assign k = k | plus: 1 -%}
+        {%- endfor -%}
       </div>
-      <div class="nat-rythm__body">
-        <div class="nat-rythm__track" role="tablist" aria-label="Étapes de la cure">
-          <span class="nat-rythm__bar" aria-hidden="true"><span class="nat-rythm__fill"></span></span>
-          {%- assign k = 0 -%}
-          {%- for line in st_lines -%}
-            {%- assign l = line | strip -%}
-            {%- if l == blank -%}{%- continue -%}{%- endif -%}
-            {%- assign parts = l | split: '|' -%}
-            <button type="button" class="nat-rythm__node{% if k == 0 %} is-active{% endif %}" role="tab" data-i="{{ k }}" style="--i:{{ k }};"
-                    aria-selected="{% if k == 0 %}true{% else %}false{% endif %}" aria-controls="{{ st_id }}-p{{ k }}">
-              <span class="nat-rythm__dot" aria-hidden="true"></span>
-              <span class="nat-rythm__when">{{ parts[1] | strip | default: parts[0] }}</span>
-            </button>
-            {%- assign k = k | plus: 1 -%}
-          {%- endfor -%}
-        </div>
-        <div class="nat-rythm__panels">
-          {%- assign k = 0 -%}
-          {%- for line in st_lines -%}
-            {%- assign l = line | strip -%}
-            {%- if l == blank -%}{%- continue -%}{%- endif -%}
-            {%- assign parts = l | split: '|' -%}
-            {%- assign num = k | plus: 1 -%}
-            <div class="nat-rythm__panel{% if k == 0 %} is-active{% endif %}" id="{{ st_id }}-p{{ k }}" role="tabpanel" data-i="{{ k }}"{% if k != 0 %} hidden{% endif %}>
-              <span class="nat-rythm__num" aria-hidden="true">{% if num < 10 %}0{% endif %}{{ num }}</span>
-              <div>
-                <h3 class="nat-rythm__name">{{ parts[0] | strip }}</h3>
-                <p class="nat-rythm__text">{{ parts[2] | strip }}</p>
-              </div>
-            </div>
-            {%- assign k = k | plus: 1 -%}
-          {%- endfor -%}
-        </div>
-      </div>
+      {%- if steps_note != blank -%}<p class="npp-steps__note">{{ steps_note }}</p>{%- endif -%}
     </div>
   </section>
   <script>
     (function(){
       var root = document.getElementById('{{ st_id }}');
       if (!root) return;
-      var nodes = root.querySelectorAll('.nat-rythm__node');
-      var panels = root.querySelectorAll('.nat-rythm__panel');
-      var fill = root.querySelector('.nat-rythm__fill');
-      var n = nodes.length, cur = 0, timer = null, paused = false, running = false;
-      if (!n) return;
-      root.classList.add('is-armed');
+      var items = root.querySelectorAll('.npp-steps__item');
+      var n = items.length, cur = 0, timer = null, paused = false, inView = false;
+      if (n < 2) return;
       var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var wide = window.matchMedia ? window.matchMedia('(min-width: 769px)') : { matches: true };
+      if (!still) root.classList.add('is-armed');
       function schedule(){
         clearTimeout(timer);
         root.classList.remove('is-ticking');
-        if (still || paused || !running || n < 2) return;
-        void root.offsetWidth;            /* relance la jauge de 5 s */
+        if (still || paused || !inView || !wide.matches) return;
+        void root.offsetWidth;               /* relance le remplissage de la ligne */
         root.classList.add('is-ticking');
-        timer = setTimeout(function(){ show(cur + 1); }, 5000);
+        timer = setTimeout(function(){ show(cur + 1); }, 4500);
       }
       function show(i){
         cur = (i + n) % n;
-        nodes.forEach(function(b, k){
-          b.classList.toggle('is-active', k === cur);
-          b.classList.toggle('is-done', k < cur);
-          b.setAttribute('aria-selected', k === cur ? 'true' : 'false');
-          b.tabIndex = k === cur ? 0 : -1;
+        items.forEach(function(it, k){
+          it.classList.toggle('is-active', k === cur);
+          it.classList.toggle('is-past', k < cur);
         });
-        panels.forEach(function(p, k){ p.hidden = k !== cur; p.classList.toggle('is-active', k === cur); });
-        var ratio = n > 1 ? cur / (n - 1) : 1;
-        if (fill) fill.style.transform = 'scaleX(' + ratio + ')';
-        root.style.setProperty('--p', ratio);
         schedule();
       }
-      nodes.forEach(function(b){ b.addEventListener('click', function(){ show(parseInt(b.dataset.i, 10) || 0); }); });
-      root.querySelector('.nat-rythm__track').addEventListener('keydown', function(e){
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        show(cur + (e.key === 'ArrowRight' ? 1 : -1));
-        nodes[cur].focus();
+      items.forEach(function(it, k){
+        it.addEventListener('mouseenter', function(){ paused = true; show(k); });
+        it.addEventListener('focus', function(){ paused = true; show(k); });
+        it.addEventListener('click', function(){ paused = true; show(k); });
       });
-      function pause(){ paused = true; schedule(); }
-      function resume(){ paused = false; schedule(); }
-      root.addEventListener('mouseenter', pause);
-      root.addEventListener('mouseleave', resume);
-      root.addEventListener('focusin', pause);
-      root.addEventListener('focusout', function(e){ if (!root.contains(e.relatedTarget)) resume(); });
+      root.addEventListener('mouseleave', function(){ paused = false; schedule(); });
+      root.addEventListener('focusout', function(e){ if (!root.contains(e.relatedTarget)) { paused = false; schedule(); } });
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function(es){
-          es.forEach(function(e){
-            root.classList.toggle('is-seen', e.isIntersecting || root.classList.contains('is-seen'));
-            running = e.isIntersecting;
-            schedule();
-          });
-        }, { threshold: .35 }).observe(root);
-      } else { root.classList.add('is-seen'); running = true; }
+          es.forEach(function(e){ inView = e.isIntersecting; schedule(); });
+        }, { threshold: .4 }).observe(root);
+      } else { inView = true; }
       show(0);
     })();
   </script>

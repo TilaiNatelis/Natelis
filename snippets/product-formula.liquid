@@ -1,14 +1,15 @@
 {%- comment -%}
-  « Ce que contient chaque prise » — pleine largeur : visuel à gauche, à
-  droite le tableau des actifs pour une prise et le conditionnement (combien
-  de gélules, pour combien de temps). Les points forts et les bienfaits ont
-  leurs propres emplacements sur la fiche.
+  « Ce que contient chaque prise » — même écriture que le carré « −15 % sur
+  votre première cure » : panneau vert profond à gauche (petites capitales,
+  titre fin, texte clair), visuel à droite. Dans le panneau : la dose de
+  référence, le tableau des actifs, puis le conditionnement (combien de
+  gélules, pour combien de temps).
 
   Données :
     - custom.formule ........ une ligne par actif : nom | dose | apport de référence
                               (ex. « Acérola bio | 500 mg | 625 % VNR »)
     - custom.formule_dose ... « Pour 1 gélule »
-  La bande ne s'affiche pas si le tableau est vide : on ne fabrique jamais de
+  Le bloc ne s'affiche pas si le tableau est vide : on ne fabrique jamais de
   composition par défaut.
 
   Paramètres : f_product, f_title, f_sub, f_image, f_dose, f_link, f_pack
@@ -24,31 +25,30 @@
     {%- assign f_src = f_product.featured_image | image_url: width: 1400 -%}
   {%- endif -%}
 
-  <section class="nat-formula">
-    <div class="nat-formula__media"{% if f_src %} style="background-image:url('{{ f_src }}');"{% endif %}></div>
-    <div class="nat-formula__body">
-      <h2 class="nat-formula__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
-      {%- if f_sub != blank -%}<p class="nat-formula__sub">{{ f_sub }}</p>{%- endif -%}
+  <section class="npp-dose">
+    <div class="npp-dose__panel">
+      <p class="npp-dose__eyebrow">{{ f_product.metafields.custom.formule_dose | default: f_dose | default: 'Par prise' }}</p>
+      <h2 class="npp-dose__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
+      {%- if f_sub != blank -%}<p class="npp-dose__sub">{{ f_sub }}</p>{%- endif -%}
 
-      <div class="nat-formula__head">
-        <span>{{ f_product.metafields.custom.formule_dose | default: f_dose | default: 'Par prise' }}</span>
-        {%- if f_pack != blank -%}<span class="nat-formula__pack">{{ f_pack }}</span>{%- endif -%}
-      </div>
-
-      <ul class="nat-formula__list">
+      <ul class="npp-dose__list">
         {%- for line in f_lines -%}
           {%- assign cells = line | strip_html | strip | split: '|' -%}
           {%- if cells.size > 0 and cells[0] != blank -%}
-            <li class="nat-formula__row">
-              <span class="nat-formula__name">{{ cells[0] | strip }}</span>
-              {%- if cells[2] != blank -%}<span class="nat-formula__ar">{{ cells[2] | strip }}</span>{%- endif -%}
-              {%- if cells[1] != blank -%}<span class="nat-formula__dose">{{ cells[1] | strip }}</span>{%- endif -%}
+            <li class="npp-dose__row">
+              <span class="npp-dose__name">{{ cells[0] | strip }}</span>
+              {%- if cells[2] != blank -%}<span class="npp-dose__ar">{{ cells[2] | strip }}</span>{%- endif -%}
+              {%- if cells[1] != blank -%}<span class="npp-dose__val">{{ cells[1] | strip }}</span>{%- endif -%}
             </li>
           {%- endif -%}
         {%- endfor -%}
       </ul>
-      {%- if f_link != blank -%}<a class="nat-formula__all" href="{{ f_link }}">Voir tous les ingrédients →</a>{%- endif -%}
 
+      {%- if f_pack != blank -%}<p class="npp-dose__pack">{{ f_pack }}</p>{%- endif -%}
+      {%- if f_link != blank -%}<a class="npp-dose__link" href="{{ f_link }}">Voir tous les ingrédients <span aria-hidden="true">→</span></a>{%- endif -%}
+    </div>
+    <div class="npp-dose__media">
+      {%- if f_src -%}<img src="{{ f_src }}" alt="" loading="lazy">{%- endif -%}
     </div>
   </section>
 {%- endif -%}
