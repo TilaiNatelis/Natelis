@@ -312,10 +312,8 @@
             {%- endfor -%}
           </ul>
         {%- endif -%}
-      {%- else -%}
-        <p class="npp-rv__none">Ce produit n'a pas encore d'avis. Les premiers retours de nos clients apparaîtront ici après leur cure.</p>
       {%- endif -%}
-      <button type="button" class="npp-rv__write" data-npp-write>Écrire un avis</button>
+      {%- if rv_count > 0 or rv_demo -%}<button type="button" class="npp-rv__write" data-npp-write>Écrire un avis</button>{%- endif -%}
     </div>
 
     <div class="npp-rv__list">
@@ -348,7 +346,9 @@
       {%- else -%}
         <div class="npp-rv__empty">
           {%- render 'nat-stars', r: 0 -%}
-          <p>Soyez le premier à partager votre expérience de cure.</p>
+          <p class="npp-rv__emptytitle">Pas encore d'avis sur ce produit</p>
+          <p>Les premiers retours de nos clients apparaîtront ici après leur cure. Vous l'avez essayé ? Partagez votre expérience.</p>
+          <button type="button" class="npp-rv__write" data-npp-write>Écrire le premier avis</button>
         </div>
       {%- endif -%}
 
@@ -441,7 +441,7 @@
   {%- endif -%}
 {%- endcapture -%}
 {%- if rel_cards != blank -%}
-  <section class="npp-rel">
+  <section class="npp-rel nat-list">
     <div class="npp-rel__head">
       <h2 class="npp-rel__title">{{ section.settings.related_title | default: 'Pour compléter votre cure' }}</h2>
       <a class="npp-rel__link" href="{% if rel_col != blank %}{{ rel_col.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">Tout voir →</a>

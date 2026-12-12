@@ -2310,3 +2310,10 @@ html,body{overflow-x:clip;}
   .npp-stick__inner{gap:12px;}
   .npp-stick__btn{flex:1;}
 }
+/* avis : etat « pas encore d'avis » sur fond lin, dans la colonne de droite */
+.npp-rv__list:has(.npp-rv__empty){border-top:0;}
+.npp-rv__empty{align-items:flex-start;gap:10px;padding:clamp(28px, 3vw, 44px);background:#F3F0EA;}
+.npp-rv__empty .npp-rv__emptytitle{font-size:19px;font-weight:500;color:var(--green-deep);}
+.npp-rv__empty .npp-rv__write{margin-top:14px;}
+/* produits complementaires : un peu moins d'air entre les cartes que le catalogue */
+.npp-rel.nat-list .nat-card__name{font-size:clamp(16px, 1.2vw, 18px);}
