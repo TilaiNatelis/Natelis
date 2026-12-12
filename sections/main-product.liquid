@@ -1,114 +1,184 @@
 {% render 'section-fonts', section: section %}
 {%- comment -%}
-  La description produit et les rubriques de l'accordeon sont desormais du HTML
-  multi-paragraphes (fiche fournisseur). Ces quelques regles leur donnent un
-  rythme vertical propre ; elles restent au plus pres de la section.
+  ===================================================================
+  FICHE PRODUIT — style épuré, un seul fil de lecture :
+    1. visuels (grand visuel + vignettes à gauche) | colonne d'achat :
+       note clients, nom, mot d'accroche, pastilles (France, bio, vegan,
+       brevets…), formats et prix, ajout au panier, date de livraison ;
+    2. trois onglets simples : Composition · Provenance · Conseils d'utilisation ;
+    3. le rythme de la cure, sur toute la largeur (snippet product-steps) ;
+    4. ce que contient chaque prise, et les points forts (product-formula) ;
+    5. les avis clients : note, 5 derniers avis, accès à tous les avis ;
+    6. les questions fréquentes, sur toute la largeur, avec un visuel ;
+    7. une bande de produits complémentaires.
+  Une barre d'achat discrète apparaît en bas de l'écran quand le bouton
+  principal n'est plus visible.
+
+  Données (Admin > Produits > Métachamps) :
+    - accroche ................ le petit mot sous le nom
+    - engagements ............. les pastilles, une par ligne (ex. « Fabriqué
+                                en France », « Actif breveté », « Vegan »,
+                                « TRAACS® », « Friend of the Sea », « EPAX® »).
+                                Vide : déduites des étiquettes (Vegan, Bio…)
+    - composition, ingredients, allergens, usage, precautions, provenance_*
+    - formule, formule_dose, formule_points, benefits, rythme, faq
+  Les avis viennent de Judge.me (note et 5 derniers avis enregistrés sur le
+  produit) : rien n'est affiché tant qu'aucun avis n'existe. Dans l'éditeur
+  de thème seulement, des avis d'exemple montrent la mise en page.
+  ===================================================================
 {%- endcomment -%}
-{% style %}
-  .nat-pdp__desc p{margin:0 0 11px;}
-  .nat-pdp__desc p:last-child{margin-bottom:0;}
-  .nat-pdp__desc strong{font-weight:600;color:var(--green-deep);}
-  .nat-acc__body p{margin:0 0 10px;}
-  .nat-acc__body p:last-child{margin-bottom:0;}
-{% endstyle %}
 {%- assign p = product -%}
+{%- assign cur_v = p.selected_or_first_available_variant -%}
 {%- assign sub = p.metafields.custom.subtitle | default: p.type -%}
-{%- assign units = p.metafields.custom.units -%}
+{%- assign fmt = p.metafields.custom.format -%}
+{%- assign duree = p.metafields.custom.duree -%}
+{%- assign form_id = 'NppForm-' | append: section.id -%}
 
-<div class="nat-pdp-wrap">
-  <div style="font-size:12.5px;color:#9a8b6c;margin-bottom:26px;">
-    <a href="{{ routes.root_url }}">Accueil</a> ·
-    <a href="{{ routes.all_products_collection_url }}">Produits</a> ·
-    <span style="color:var(--green-deep);">{{ p.title }}</span>
-  </div>
+{%- comment -%} ---- avis Judge.me ---- {%- endcomment -%}
+{%- assign jm = p.metafields.judgeme.review_widget_data.value -%}
+{%- assign rv_count = jm.number_of_reviews | default: 0 | plus: 0 -%}
+{%- assign rv_avg = jm.average_rating | default: 0 | plus: 0 -%}
+{%- assign rv_demo = false -%}
+{%- if request.design_mode and rv_count == 0 -%}{%- assign rv_demo = true -%}{%- endif -%}
 
-  <div class="nat-pdp">
+{%- comment -%} ---- pastilles : produit, puis déduites, puis communes ; sans doublon ---- {%- endcomment -%}
+{%- assign lbl_prod = p.metafields.custom.engagements | newline_to_br | replace: '<br />', '|' -%}
+{%- assign lbl_auto = '' -%}
+{%- if p.metafields.custom.engagements == blank -%}
+  {%- if p.metafields.custom.provenance_fabrication.value contains 'France' -%}{%- assign lbl_auto = lbl_auto | append: '|Fabriqué en France' -%}{%- endif -%}
+  {%- if p.tags contains 'Bio' -%}{%- assign lbl_auto = lbl_auto | append: '|Bio' -%}{%- endif -%}
+  {%- if p.tags contains 'Vegan' -%}{%- assign lbl_auto = lbl_auto | append: '|Vegan' -%}{%- endif -%}
+  {%- if p.tags contains 'Liposomale' -%}{%- assign lbl_auto = lbl_auto | append: '|Forme liposomale' -%}{%- endif -%}
+{%- endif -%}
+{%- assign lbl_common = section.settings.engagements | newline_to_br | replace: '<br />', '|' -%}
+{%- assign lbl_all = lbl_prod | append: '|' | append: lbl_auto | append: '|' | append: lbl_common | split: '|' -%}
+{%- assign lbls = '' -%}{%- assign seen = '|' -%}
+{%- for it in lbl_all -%}
+  {%- assign t = it | strip -%}
+  {%- if t == blank -%}{%- continue -%}{%- endif -%}
+  {%- assign key = t | downcase | prepend: '|' | append: '|' -%}
+  {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+  {%- assign seen = seen | append: key -%}
+  {%- assign lbls = lbls | append: t | append: '§' -%}
+{%- endfor -%}
+{%- assign lbl_list = lbls | split: '§' -%}
 
-    {%- comment -%}
-      ---------- galerie ----------
-      Mosaïque de quatre visuels au maximum. Chaque case est carrée : la galerie
-      garde donc sa hauteur même quand un volet de l'accordéon s'ouvre et
-      allonge la colonne d'achat. Les visuels au-delà du quatrième restent
-      accessibles : le dernier porte un compteur et la visionneuse les fait
-      tous défiler.
-    {%- endcomment -%}
-    <div class="nat-gal" id="NatGal-{{ section.id }}">
-      {%- if p.images.size > 0 -%}
-        {%- assign shown = 4 -%}
-        {%- if p.images.size < 4 -%}{%- assign shown = p.images.size -%}{%- endif -%}
-        {%- assign extra = p.images.size | minus: shown -%}
-        {%- for image in p.images -%}
-          {%- if forloop.index0 < shown -%}
-            <button type="button" class="nat-gal__cell{% if shown == 1 %} nat-gal__cell--wide{% endif %}"
-                    data-gal-index="{{ forloop.index0 }}"
-                    aria-label="Agrandir le visuel {{ forloop.index }} sur {{ p.images.size }}">
-              {%- if forloop.first -%}
-                {%- if p.compare_at_price_max > p.price_min -%}
-                  <span class="nat-gal__badge nat-gal__badge--promo">Offre spéciale</span>
-                {%- elsif p.tags contains 'Nouveau' -%}
-                  <span class="nat-gal__badge nat-gal__badge--new">Nouveau</span>
-                {%- elsif p.tags contains 'Best-seller' -%}
-                  <span class="nat-gal__badge">Best-seller</span>
-                {%- endif -%}
-              {%- endif -%}
-              <img src="{{ image | image_url: width: 1000 }}" alt="{{ image.alt | default: p.title | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
-              {%- if forloop.index == shown and extra > 0 -%}
-                <span class="nat-gal__more">+{{ extra }} visuel{% if extra > 1 %}s{% endif %}</span>
-              {%- endif -%}
-            </button>
-          {%- endif -%}
-        {%- endfor -%}
-        {%- comment -%} source de la visionneuse : tous les visuels, y compris ceux non affichés {%- endcomment -%}
-        <script type="application/json" class="nat-gal__data">
-          [{% for image in p.images %}{"src":{{ image | image_url: width: 1800 | json }},"alt":{{ image.alt | default: p.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
-        </script>
-      {%- else -%}
-        <div class="nat-gal__cell nat-gal__cell--wide"><span class="nat-card__ph" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">{{ p.title }}</span></div>
+<div class="npp" data-section="{{ section.id }}">
+  <nav class="npp__crumbs" aria-label="Fil d'Ariane">
+    <a href="{{ routes.root_url }}">Accueil</a> · <a href="{{ routes.all_products_collection_url }}">Produits</a> · <span>{{ p.title }}</span>
+  </nav>
+
+  {%- comment -%} ================= 1. VISUELS + ACHAT ================= {%- endcomment -%}
+  <div class="npp__top">
+
+    <div class="npp__gallery{% if p.images.size < 2 %} npp__gallery--single{% endif %}" id="NppGal-{{ section.id }}">
+      {%- if p.images.size > 1 -%}
+        <div class="npp__thumbs">
+          <div class="npp__thumbs-list" role="tablist" aria-label="Visuels du produit">
+            {%- for image in p.images -%}
+              <button type="button" class="npp__thumb{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.index0 }}"
+                      role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Visuel {{ forloop.index }} sur {{ p.images.size }}">
+                <img src="{{ image | image_url: width: 220 }}" alt="" loading="lazy" width="110" height="110">
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
       {%- endif -%}
+
+      <div class="npp__stage">
+        {%- if p.images.size > 0 -%}
+          <div class="npp__track" tabindex="0" aria-label="Visuels du produit : faites défiler">
+            {%- for image in p.images -%}
+              <figure class="npp__slide{% if forloop.first %} npp__slide--pack{% endif %}" data-i="{{ forloop.index0 }}">
+                <img src="{{ image | image_url: width: 1200 }}"
+                     srcset="{{ image | image_url: width: 700 }} 700w, {{ image | image_url: width: 1000 }} 1000w, {{ image | image_url: width: 1400 }} 1400w"
+                     sizes="(min-width: 769px) 50vw, 100vw"
+                     alt="{{ image.alt | default: p.title | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}
+                     width="1200" height="1200">
+              </figure>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="npp__track"><figure class="npp__slide"><span class="npp__ph">{{ p.title }}</span></figure></div>
+        {%- endif -%}
+
+        {%- if p.compare_at_price_max > p.price_min -%}
+          <span class="npp__badge npp__badge--promo">Offre spéciale</span>
+        {%- elsif p.tags contains 'Nouveau' -%}
+          <span class="npp__badge">Nouveau</span>
+        {%- elsif p.tags contains 'Best-seller' -%}
+          <span class="npp__badge">Best-seller</span>
+        {%- endif -%}
+
+        {%- if p.images.size > 1 -%}
+          <button type="button" class="npp__nav npp__nav--prev" aria-label="Visuel précédent">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="npp__nav npp__nav--next" aria-label="Visuel suivant">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <p class="npp__count" aria-live="polite"><span class="npp__count-cur">1</span> / {{ p.images.size }}</p>
+          <div class="npp__dots" aria-hidden="true">
+            {%- for image in p.images -%}<span class="npp__dot{% if forloop.first %} is-active{% endif %}"></span>{%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if p.images.size > 0 -%}
+          <button type="button" class="npp__zoom" aria-label="Agrandir le visuel">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8v6M8 11h6"/></svg>
+          </button>
+          <script type="application/json" class="npp__data">
+            [{% for image in p.images %}{"src":{{ image | image_url: width: 1800 | json }},"alt":{{ image.alt | default: p.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+          </script>
+        {%- endif -%}
+      </div>
     </div>
 
-    {%- comment -%} ---------- panneau d'achat (suit le défilement) ---------- {%- endcomment -%}
-    <div class="nat-pdp__buycol"><div class="nat-pdp__buy">
-      {%- comment -%} note Judge.me (se remplit dès les premiers avis) {%- endcomment -%}
-      <div style="clear:both"></div>
-      <div class="jdgm-widget jdgm-preview-badge" data-id="{{ p.id }}" data-template="product"></div>
+    <div class="npp__info">
+      {%- if rv_count > 0 or rv_demo -%}
+        {%- if rv_demo -%}{%- assign show_avg = 4.8 -%}{%- assign show_n = 24 -%}{%- else -%}{%- assign show_avg = rv_avg -%}{%- assign show_n = rv_count -%}{%- endif -%}
+        <a class="npp__rating" href="#NppReviews-{{ section.id }}">
+          {%- render 'nat-stars', r: show_avg -%}
+          <strong>{{ show_avg | round: 1 | replace: '.', ',' }}/5</strong>
+          <span>{{ show_n }} avis{% if rv_demo %} · exemple (éditeur){% endif %}</span>
+        </a>
+      {%- endif -%}
 
-      <h1 class="nat-pdp__title">{{ p.title }}</h1>
+      {%- if sub != blank -%}<p class="npp__eyebrow">{{ sub }}</p>{%- endif -%}
+      <h1 class="npp__title">{{ p.title }}</h1>
+      {%- if fmt != blank or duree != blank -%}
+        <p class="npp__meta">{{ fmt }}{% if fmt != blank and duree != blank %} · {% endif %}{% if duree != blank %}Cure de {{ duree }}{% endif %}</p>
+      {%- endif -%}
 
-      <div class="nat-pdp__meta">
-        <span>{%- if p.selected_or_first_available_variant.sku != blank -%}Réf. {{ p.selected_or_first_available_variant.sku }}{%- elsif sub != blank -%}{{ sub }}{%- endif -%}</span>
-        <span>{%- if units != blank -%}{{ units }} unités{%- endif -%}</span>
-      </div>
+      {%- assign lead = p.metafields.custom.accroche -%}
+      {%- if lead == blank -%}{%- assign lead = p.description | strip_html | truncatewords: 32 -%}{%- endif -%}
+      {%- if lead != blank -%}<p class="npp__lead">{{ lead }}</p>{%- endif -%}
+      {%- if p.description != blank -%}
+        <details class="npp__more">
+          <summary><span class="npp__more-open">En savoir plus</span><span class="npp__more-close">Réduire</span></summary>
+          <div class="npp__desc nat-rte">{{ p.description }}</div>
+        </details>
+      {%- endif -%}
 
-      <div class="nat-pdp__desc">{%- if p.description != blank -%}{{ p.description }}{%- else -%}<p>Une formule pure et concentrée, pensée pour s’intégrer simplement à votre rituel quotidien. Actifs d’origine naturelle, dosés avec exigence et sans additifs controversés.</p>{%- endif -%}</div>
+      {%- if lbl_list.size > 0 -%}
+        <ul class="npp__labels" aria-label="Points forts">
+          {%- for l in lbl_list -%}
+            {%- assign lk = l | downcase -%}
+            <li class="npp__label">{%- render 'nat-label-icon', k: lk, s: 15 -%}<span>{{ l }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
 
-      {%- form 'product', p -%}
-        <span id="NatBuy-{{ section.id }}"></span>
-        {%- comment -%}
-          Sélecteur de format : toujours affiché, même lorsqu'il n'existe qu'une
-          seule option, pour que le prix, le conditionnement et la durée de cure
-          soient lisibles d'un coup d'œil. Choisir un format sélectionne la
-          variante (rechargement sur son URL) et ne déclenche surtout pas
-          l'ajout au panier.
-        {%- endcomment -%}
+      {%- form 'product', p, id: form_id, class: 'npp__form' -%}
         {%- assign only_one = false -%}
         {%- if p.variants.size == 1 -%}{%- assign only_one = true -%}{%- endif -%}
-        <div class="nat-vars{% if only_one %} nat-vars--single{% endif %}">
+        <div class="nat-vars npp__vars{% if only_one %} nat-vars--single{% endif %}" role="radiogroup" aria-label="Format">
           {%- for variant in p.variants -%}
-            {%- comment -%}
-              Libellé de la case : le titre de la variante, sauf pour un produit
-              à variante unique où Shopify renvoie « Default Title ». On prend
-              alors le conditionnement saisi dans custom.format.
-            {%- endcomment -%}
             {%- assign v_label = variant.title -%}
-            {%- if v_label == 'Default Title' or v_label == blank -%}
-              {%- assign v_label = p.metafields.custom.format | default: units -%}
-            {%- endif -%}
-            {%- assign v_duree = variant.metafields.custom.duree | default: p.metafields.custom.duree -%}
-            <label class="nat-var{% if variant == p.selected_or_first_available_variant %} is-selected{% endif %}{% unless variant.available %} nat-var--soldout{% endunless %}">
-              <input type="radio" name="id" value="{{ variant.id }}"
-                     {% if variant == p.selected_or_first_available_variant %}checked{% endif %}
-                     {% unless only_one %}data-variant-url="{{ p.url }}?variant={{ variant.id }}"{% endunless %}>
+            {%- if v_label == 'Default Title' or v_label == blank -%}{%- assign v_label = fmt | default: p.metafields.custom.units -%}{%- endif -%}
+            {%- assign v_duree = variant.metafields.custom.duree | default: duree -%}
+            <label class="nat-var{% if variant == cur_v %} is-selected{% endif %}{% unless variant.available %} nat-var--soldout{% endunless %}">
+              <input type="radio" name="id" value="{{ variant.id }}"{% if variant == cur_v %} checked{% endif %}
+                     data-price="{{ variant.price | money | escape }}" data-label="{{ v_label | escape }}" data-available="{{ variant.available }}">
               <span class="nat-var__text">
                 <span class="nat-var__title">
                   {%- if v_label != blank -%}<span class="nat-var__fmt">{{ v_label }}</span>{%- endif -%}
@@ -118,285 +188,445 @@
                   {%- if variant.compare_at_price > variant.price -%}<s class="nat-var__was">{{ variant.compare_at_price | money }}</s>{%- endif -%}
                 </span>
               </span>
-              {%- comment -%} repère d'état : la case active porte un « – », les autres un « + » {%- endcomment -%}
               {%- unless only_one -%}<span class="nat-var__mark" aria-hidden="true"></span>{%- endunless -%}
             </label>
           {%- endfor -%}
         </div>
-
-        {%- comment -%}
-          Pas de sélecteur de quantité : on ajoute une unité, le panier permet
-          d'ajuster ensuite. Le champ reste présent, masqué, pour le formulaire.
-        {%- endcomment -%}
         <input type="hidden" name="quantity" value="1">
-        {%- assign buy_price = p.selected_or_first_available_variant.price | default: p.price -%}
-        <button type="submit" class="nat-pdp__cta"{% unless p.available %} disabled{% endunless %}>
-          {%- if p.available -%}Ajouter au panier<span class="nat-pdp__cta-price">{{ buy_price | money }}</span>{%- else -%}Épuisé{%- endif -%}
+        <button type="submit" class="nat-pdp__cta npp__cta"{% unless cur_v.available %} disabled{% endunless %}>
+          <span class="npp__cta-label">{% if cur_v.available %}Ajouter au panier{% else %}Épuisé{% endif %}</span>
+          <span class="nat-pdp__cta-price" data-npp-price>{{ cur_v.price | money }}</span>
         </button>
       {%- endform -%}
 
-      {%- comment -%}
-        Estimation de livraison : jour ouvré calculé côté navigateur pour rester
-        juste quelle que soit la date de consultation (le délai est réglable).
-      {%- endcomment -%}
       {%- if p.available -%}
-        <p class="nat-pdp__ship" data-ship-days="{{ section.settings.ship_days | default: 3 }}"></p>
+        <p class="nat-pdp__ship npp__ship" data-ship-days="{{ section.settings.ship_days | default: 3 }}"></p>
       {%- endif -%}
-
-      {%- comment -%}
-        La colonne suit l'ordre de la référence : note, titre, référence,
-        description, formats, bouton, livraison, puis l'accordéon. Les
-        engagements et les bénéfices viennent après, pour ne pas repousser
-        l'accordéon hors de l'écran.
-      {%- endcomment -%}
-      <div class="nat-acc" style="margin-top:26px;">
-        {%- assign composition = p.metafields.custom.composition -%}
-        {%- assign usage = p.metafields.custom.usage -%}
-        {%- assign allergens = p.metafields.custom.allergens -%}
-        {%- assign faq = p.metafields.custom.faq -%}
-        {%- assign ingredients = p.metafields.custom.ingredients -%}
-        {%- if composition != blank -%}<details class="nat-acc__item"><summary>Composition</summary><div class="nat-acc__body">{{ composition | newline_to_br }}</div></details>{%- endif -%}
-        {%- if ingredients != blank -%}<details class="nat-acc__item"><summary>Ingrédients</summary><div class="nat-acc__body">{{ ingredients | newline_to_br }}</div></details>{%- endif -%}
-        {%- if usage != blank -%}<details class="nat-acc__item"><summary>Conseils d'utilisation</summary><div class="nat-acc__body">{{ usage | newline_to_br }}</div></details>{%- endif -%}
-
-        {%- comment -%}
-          Provenance : circuit d'approvisionnement, origine des matières premières,
-          lieu de fabrication et certifications. Tout est piloté par métachamps
-          (Admin > Produits > Métachamps) ; la rubrique n'apparaît que si au moins
-          un champ est renseigné — on n'affiche jamais d'allégation par défaut.
-        {%- endcomment -%}
-        {%- assign pv_circuit = p.metafields.custom.provenance_circuit -%}
-        {%- assign pv_origin = p.metafields.custom.provenance_origine -%}
-        {%- assign pv_made = p.metafields.custom.provenance_fabrication -%}
-        {%- assign pv_certif = p.metafields.custom.provenance_certifications -%}
-        {%- assign pv_text = p.metafields.custom.provenance_texte -%}
-        {%- if pv_circuit != blank or pv_origin != blank or pv_made != blank or pv_certif != blank or pv_text != blank -%}
-          <details class="nat-acc__item"><summary>Provenance</summary><div class="nat-acc__body">
-            <dl class="nat-prov">
-              {%- if pv_circuit != blank -%}<dt>Circuit</dt><dd>{{ pv_circuit }}</dd>{%- endif -%}
-              {%- if pv_origin != blank -%}<dt>Matières premières</dt><dd>{{ pv_origin }}</dd>{%- endif -%}
-              {%- if pv_made != blank -%}<dt>Fabrication</dt><dd>{{ pv_made }}</dd>{%- endif -%}
-              {%- if pv_certif != blank -%}<dt>Certifications</dt><dd>{{ pv_certif }}</dd>{%- endif -%}
-            </dl>
-            {%- if pv_text != blank -%}<p style="margin-top:12px;">{{ pv_text }}</p>{%- endif -%}
-          </div></details>
-        {%- endif -%}
-
-        {%- if allergens != blank -%}<details class="nat-acc__item"><summary>Allergènes</summary><div class="nat-acc__body">{{ allergens | newline_to_br }}</div></details>{%- endif -%}
-        {%- comment -%}
-          Les questions fréquentes ne sont plus dans la colonne d'achat : elles
-          ont leur bande dédiée en bas de fiche, sur le modèle d'Onatera.
-        {%- endcomment -%}
-        {%- assign precautions = p.metafields.custom.precautions -%}
-        <details class="nat-acc__item"><summary>Précautions d'emploi</summary><div class="nat-acc__body">
-          {%- if precautions != blank -%}{{ precautions | newline_to_br }}{%- else -%}<p>Complément alimentaire. Ne se substitue pas à une alimentation variée et équilibrée ni à un mode de vie sain. Ne pas dépasser la dose journalière recommandée. Tenir hors de portée des enfants. Déconseillé aux femmes enceintes ou allaitantes sans avis médical. En cas de traitement, demandez conseil à un professionnel de santé.</p>{%- endif -%}
-        </div></details>
-      </div>
-
-      {%- comment -%} engagements et bénéfices, sous l'accordéon {%- endcomment -%}
-      {%- render 'engagements', eng_product: p, eng_fallback: section.settings.engagements -%}
-
-      {%- assign benefits = p.metafields.custom.benefits.value -%}
-      {%- if benefits -%}
-        <div class="nat-benefits">
-          {%- for b in benefits -%}<div class="nat-benefit"><span>{{ b }}</span></div>{%- endfor -%}
-        </div>
-      {%- endif -%}
-    </div></div>
-  </div>
-
-  {%- comment -%}
-    Visionneuse : ouverte au clic sur un visuel, elle fait défiler l'intégralité
-    des visuels du produit — y compris ceux que la mosaïque n'affiche pas.
-  {%- endcomment -%}
-  <div class="nat-lb" id="NatLb-{{ section.id }}" hidden role="dialog" aria-modal="true" aria-label="Visuels du produit">
-    <button type="button" class="nat-lb__close" aria-label="Fermer">&times;</button>
-    <button type="button" class="nat-lb__nav nat-lb__nav--prev" aria-label="Visuel précédent">&lsaquo;</button>
-    <figure class="nat-lb__stage"><img class="nat-lb__img" src="" alt=""></figure>
-    <button type="button" class="nat-lb__nav nat-lb__nav--next" aria-label="Visuel suivant">&rsaquo;</button>
-    <div class="nat-lb__foot">
-      <div class="nat-lb__thumbs"></div>
-      <p class="nat-lb__count"></p>
+      <ul class="npp__assure">
+        <li>Livraison offerte dès 49 €</li>
+        <li>Retours sous 14 jours</li>
+        <li>Paiement sécurisé</li>
+      </ul>
     </div>
   </div>
 
-  {%- comment -%} ---------- ce que disent les études (piloté par métachamp) ---------- {%- endcomment -%}
-  {%- render 'product-science', sci_product: p,
-        sci_title: section.settings.sci_title,
-        sci_note: section.settings.sci_note -%}
+  {%- comment -%} ================= 2. ONGLETS ================= {%- endcomment -%}
+  {%- assign composition = p.metafields.custom.composition -%}
+  {%- assign ingredients = p.metafields.custom.ingredients -%}
+  {%- assign allergens = p.metafields.custom.allergens -%}
+  {%- assign usage = p.metafields.custom.usage -%}
+  {%- assign precautions = p.metafields.custom.precautions -%}
+  {%- assign pv_circuit = p.metafields.custom.provenance_circuit -%}
+  {%- assign pv_origin = p.metafields.custom.provenance_origine -%}
+  {%- assign pv_made = p.metafields.custom.provenance_fabrication -%}
+  {%- assign pv_certif = p.metafields.custom.provenance_certifications -%}
+  {%- assign pv_text = p.metafields.custom.provenance_texte | default: section.settings.provenance_default -%}
+  {%- assign tabs_id = 'NppTabs-' | append: section.id -%}
+  <section class="npp-tabs" id="{{ tabs_id }}">
+    <div class="npp-tabs__list" role="tablist" aria-label="Informations produit">
+      {%- if composition != blank or ingredients != blank -%}
+        <button type="button" class="npp-tabs__tab" role="tab" id="{{ tabs_id }}-t1" aria-controls="{{ tabs_id }}-p1">Composition</button>
+      {%- endif -%}
+      <button type="button" class="npp-tabs__tab" role="tab" id="{{ tabs_id }}-t2" aria-controls="{{ tabs_id }}-p2">Provenance</button>
+      <button type="button" class="npp-tabs__tab" role="tab" id="{{ tabs_id }}-t3" aria-controls="{{ tabs_id }}-p3">Conseils d'utilisation</button>
+    </div>
 
-  {%- comment -%} ---------- rythme de la cure (interactif), mis en avant avant la composition ---------- {%- endcomment -%}
+    {%- if composition != blank or ingredients != blank -%}
+      <div class="npp-tabs__panel" role="tabpanel" id="{{ tabs_id }}-p1" aria-labelledby="{{ tabs_id }}-t1">
+        <div>
+          <h3 class="npp-tabs__h">Composition</h3>
+          <div class="npp-tabs__txt">{{ composition | default: p.metafields.custom.formule_dose | newline_to_br }}</div>
+        </div>
+        <div>
+          {%- if ingredients != blank -%}<h3 class="npp-tabs__h">Ingrédients</h3><div class="npp-tabs__txt">{{ ingredients | newline_to_br }}</div>{%- endif -%}
+          {%- if allergens != blank -%}<h3 class="npp-tabs__h npp-tabs__h--gap">Allergènes</h3><div class="npp-tabs__txt">{{ allergens | newline_to_br }}</div>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="npp-tabs__panel" role="tabpanel" id="{{ tabs_id }}-p2" aria-labelledby="{{ tabs_id }}-t2">
+      <div>
+        <h3 class="npp-tabs__h">D'où vient ce produit</h3>
+        <div class="npp-tabs__txt">{{ pv_text | newline_to_br }}</div>
+      </div>
+      {%- if pv_circuit != blank or pv_origin != blank or pv_made != blank or pv_certif != blank -%}
+        <dl class="npp-tabs__dl">
+          {%- if pv_origin != blank -%}<dt>Matières premières</dt><dd>{{ pv_origin | newline_to_br }}</dd>{%- endif -%}
+          {%- if pv_made != blank -%}<dt>Fabrication</dt><dd>{{ pv_made }}</dd>{%- endif -%}
+          {%- if pv_circuit != blank -%}<dt>Circuit</dt><dd>{{ pv_circuit }}</dd>{%- endif -%}
+          {%- if pv_certif != blank -%}<dt>Certifications</dt><dd>{{ pv_certif }}</dd>{%- endif -%}
+        </dl>
+      {%- elsif lbl_list.size > 0 -%}
+        <ul class="npp-tabs__labels">
+          {%- for l in lbl_list -%}{%- assign lk = l | downcase -%}<li>{%- render 'nat-label-icon', k: lk, s: 18 -%}<span>{{ l }}</span></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="npp-tabs__panel" role="tabpanel" id="{{ tabs_id }}-p3" aria-labelledby="{{ tabs_id }}-t3">
+      <div>
+        <h3 class="npp-tabs__h">Conseils d'utilisation</h3>
+        <div class="npp-tabs__txt">{%- if usage != blank -%}{{ usage | newline_to_br }}{%- else -%}Reportez-vous à l'étiquette du produit.{%- endif -%}</div>
+      </div>
+      <div>
+        <h3 class="npp-tabs__h">Précautions d'emploi</h3>
+        <div class="npp-tabs__txt">{%- if precautions != blank -%}{{ precautions | newline_to_br }}{%- else -%}Complément alimentaire. Ne se substitue pas à une alimentation variée et équilibrée ni à un mode de vie sain. Ne pas dépasser la dose journalière recommandée. Tenir hors de portée des jeunes enfants. Déconseillé aux femmes enceintes ou allaitantes sans avis médical. En cas de traitement, demandez conseil à un professionnel de santé.{%- endif -%}</div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ================= 3. RYTHME DE LA CURE ================= {%- endcomment -%}
   {%- render 'product-steps', steps_product: p,
         steps_title: section.settings.steps_title,
         steps_fallback: section.settings.steps_default,
         steps_note: section.settings.steps_note -%}
 
-  {%- comment -%} ---------- ce que contient chaque prise (pleine largeur) ---------- {%- endcomment -%}
+  {%- comment -%} ================= 4. CE QUE CONTIENT CHAQUE PRISE ================= {%- endcomment -%}
+  {%- capture f_pack -%}{{ fmt }}{% if fmt != blank and duree != blank %} · {% endif %}{% if duree != blank %}{{ duree }} de cure{% endif %}{%- endcapture -%}
   {%- render 'product-formula', f_product: p,
         f_title: section.settings.formula_title,
         f_sub: section.settings.formula_sub,
         f_image: section.settings.formula_image,
-        f_link: section.settings.formula_link -%}
+        f_link: section.settings.formula_link,
+        f_pack: f_pack,
+        f_labels: lbl_list -%}
 
-  {%- comment -%} ---------- rappel d'achat : une ligne, visuel, nom, prix, bouton ---------- {%- endcomment -%}
-  {%- if p.available -%}
-    <div class="nat-recall">
-      <div class="nat-recall__box">
-        {%- if p.featured_image != blank -%}<img class="nat-recall__img" src="{{ p.featured_image | image_url: width: 160 }}" alt="" loading="lazy">{%- endif -%}
-        <div class="nat-recall__txt">
-          <p class="nat-recall__name">{{ p.title }}</p>
-          <p class="nat-recall__note">Livraison offerte dès 49 € · Cure de 1 à 3 mois</p>
+  {%- comment -%} ================= 5. AVIS CLIENTS ================= {%- endcomment -%}
+  <section class="npp-rv" id="NppReviews-{{ section.id }}">
+    <div class="npp-rv__summary">
+      <p class="npp-rv__eyebrow">Avis clients</p>
+      <h2 class="npp-rv__title">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
+      {%- if rv_count > 0 or rv_demo -%}
+        {%- if rv_demo -%}{%- assign show_avg = 4.8 -%}{%- assign show_n = 24 -%}{%- else -%}{%- assign show_avg = rv_avg -%}{%- assign show_n = rv_count -%}{%- endif -%}
+        <div class="npp-rv__score">
+          <span class="npp-rv__avg">{{ show_avg | round: 1 | replace: '.', ',' }}</span>
+          <div>
+            {%- render 'nat-stars', r: show_avg -%}
+            <p class="npp-rv__n">sur 5 · {{ show_n }} avis</p>
+          </div>
         </div>
-        <span class="nat-recall__price">{{ p.selected_or_first_available_variant.price | money }}</span>
-        <a class="nat-btn nat-recall__btn" href="#NatBuy-{{ section.id }}">Ajouter au panier</a>
-      </div>
-    </div>
-  {%- endif -%}
-
-  {%- comment -%}
-    ---------- avis clients (Judge.me) ----------
-    Deux colonnes : les avis à gauche, un visuel d'ambiance à droite, comme sur
-    la référence. Le visuel se replie sous les avis en dessous de 1024px.
-  {%- endcomment -%}
-  <div class="nat-reviews">
-    <div class="nat-reviews__head">
-      <p class="nat-section-head__eyebrow">Ils l'ont adopté</p>
-      <h2 class="nat-h2">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
-    </div>
-    <div class="nat-reviews__grid">
-      <div class="nat-reviews__list">
-        <div style="clear:both"></div>
-        <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget"
-             data-product-title="{{ p.title | escape }}" data-id="{{ p.id }}"></div>
-      </div>
-      {%- if section.settings.reviews_image != blank -%}
-        {%- assign rev_src = section.settings.reviews_image | image_url: width: 1000 -%}
-      {%- elsif p.images.size > 2 -%}
-        {%- assign rev_src = p.images[2] | image_url: width: 1000 -%}
-      {%- endif -%}
-      {%- if rev_src -%}
-        <div class="nat-reviews__media" style="background-image:url('{{ rev_src }}');" role="presentation"></div>
-      {%- endif -%}
-    </div>
-  </div>
-
-  {%- comment -%}
-    ---------- vos questions ----------
-    Titre et lien à gauche (ils restent visibles au défilement), questions
-    numérotées à droite. Le contenu vient du métachamp « faq » du produit ; à
-    défaut, les questions générales communes à toutes nos cures.
-  {%- endcomment -%}
-  {%- assign pfaq = p.metafields.custom.faq -%}
-  <section class="nat-pfaq">
-    <div class="nat-pfaq__head">
-      <p class="nat-pfaq__eyebrow">Questions fréquentes</p>
-      <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
-      <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Voir toutes les questions →</a>
-    </div>
-    <div class="nat-pfaq__body">
-      <div class="nat-pfaq__acc">
-        {%- if pfaq != blank -%}
-          <div class="nat-pfaq__rte">{{ pfaq }}</div>
-        {%- else -%}
-          <details class="nat-pfaq__item" open><summary>Comment prendre ce complément ?</summary><div class="nat-pfaq__answer">
-            <p>Reportez-vous à la rubrique « Conseils d'utilisation » de la fiche, avec un grand verre d'eau, sur une cure de 1 à 3 mois.</p></div></details>
-          <details class="nat-pfaq__item"><summary>En combien de temps voit-on les premiers effets ?</summary><div class="nat-pfaq__answer">
-            <p>Les bienfaits s'installent progressivement : comptez en général 2 à 4 semaines de prise régulière. Les ressentis varient d'une personne à l'autre.</p></div></details>
-          <details class="nat-pfaq__item"><summary>Peut-on l'associer à d'autres compléments ?</summary><div class="nat-pfaq__answer">
-            <p>Oui : un actif principal et un ou deux de soutien suffisent. Notre outil « Ma cure » compose pour vous une routine équilibrée.</p></div></details>
-          <details class="nat-pfaq__item"><summary>Où sont fabriqués vos compléments ?</summary><div class="nat-pfaq__answer">
-            <p>Nos formules sont développées et fabriquées en France, à partir d'actifs d'origine naturelle et sans additifs controversés.</p></div></details>
-          <details class="nat-pfaq__item"><summary>À qui s'adressent-ils ?</summary><div class="nat-pfaq__answer">
-            <p>À toute personne adulte souhaitant soutenir son bien-être. Déconseillé aux femmes enceintes ou allaitantes sans avis médical ; en cas de traitement, demandez conseil à un professionnel de santé.</p></div></details>
+        {%- if jm.histogram.size > 0 and rv_demo == false -%}
+          <ul class="npp-rv__bars">
+            {%- for h in jm.histogram -%}
+              <li><span>{{ h.rating }} ★</span><span class="npp-rv__bar"><span style="width:{{ h.percentage | default: 0 }}%;"></span></span><span>{{ h.frequency | default: 0 }}</span></li>
+            {%- endfor -%}
+          </ul>
         {%- endif -%}
-      </div>
+      {%- else -%}
+        <p class="npp-rv__none">Ce produit n'a pas encore d'avis. Les premiers retours de nos clients apparaîtront ici après leur cure.</p>
+      {%- endif -%}
+      <button type="button" class="npp-rv__write" data-npp-write>Écrire un avis</button>
+    </div>
+
+    <div class="npp-rv__list">
+      {%- if rv_count > 0 -%}
+        {%- for r in jm.reviews limit: 5 -%}
+          {%- assign r_name = r.reviewer_name | default: r.reviewer.name | default: r.author | default: 'Client' -%}
+          {%- assign r_body = r.body_html | default: r.body | default: r.content -%}
+          <article class="npp-rv__card">
+            <div class="npp-rv__cardtop">
+              {%- render 'nat-stars', r: r.rating -%}
+              {%- if r.created_at != blank -%}<time class="npp-rv__date">{{ r.created_at | date: '%d/%m/%Y' }}</time>{%- endif -%}
+            </div>
+            {%- if r.title != blank -%}<h3 class="npp-rv__cardtitle">{{ r.title | escape }}</h3>{%- endif -%}
+            <div class="npp-rv__body">{{ r_body | strip_html | truncatewords: 70 }}</div>
+            <p class="npp-rv__author">{{ r_name | escape }}{% if r.verified_buyer or r.verified == 'buyer' %}<span> · Achat vérifié</span>{% endif %}</p>
+          </article>
+        {%- endfor -%}
+      {%- elsif rv_demo -%}
+        <p class="npp-rv__demo">Aperçu visible uniquement dans l'éditeur de thème : ces avis d'exemple ne s'affichent jamais sur la boutique.</p>
+        {%- assign demo = 'Une routine facile à suivre|Une gélule le matin avec le petit-déjeuner, je n’oublie jamais. Composition courte et claire.|Claire M.;Je recommande|Le flacon dure bien deux mois, la livraison a été rapide et le colis soigné.|Thomas R.;Enfin des dosages lisibles|Tout est indiqué clairement, je sais exactement ce que je prends chaque jour.|Sophie L.;Très bon produit|Ma deuxième commande : la cure s’intègre sans effort à mon quotidien.|Julien P.' | split: ';' -%}
+        {%- for d in demo -%}
+          {%- assign dd = d | split: '|' -%}
+          <article class="npp-rv__card">
+            <div class="npp-rv__cardtop">{%- render 'nat-stars', r: 5 -%}<span class="npp-rv__date">Exemple</span></div>
+            <h3 class="npp-rv__cardtitle">{{ dd[0] }}</h3>
+            <div class="npp-rv__body">{{ dd[1] }}</div>
+            <p class="npp-rv__author">{{ dd[2] }}</p>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="npp-rv__empty">
+          {%- render 'nat-stars', r: 0 -%}
+          <p>Soyez le premier à partager votre expérience de cure.</p>
+        </div>
+      {%- endif -%}
+
+      {%- if rv_count > 5 -%}
+        {%- if section.settings.reviews_url != blank -%}
+          <a class="npp-rv__all" href="{{ section.settings.reviews_url }}">Voir tous les avis ({{ rv_count }}) →</a>
+        {%- else -%}
+          <button type="button" class="npp-rv__all" data-npp-all>Voir tous les avis ({{ rv_count }}) →</button>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} widget complet Judge.me (pagination, formulaire d'avis) : déplié à la demande {%- endcomment -%}
+    <div class="npp-rv__widget" hidden>
+      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ p.title | escape }}" data-id="{{ p.id }}">{{ p.metafields.judgeme.widget }}</div>
     </div>
   </section>
+</div>
 
-  {%- if recommendations.performed and recommendations.products_count > 0 -%}
-    <div style="margin-top:70px;">
-      <h2 class="nat-serif" style="font-size:32px;margin:0 0 26px;">Vous aimerez aussi</h2>
-      <div class="nat-grid-4">
-        {%- for rec in recommendations.products limit: 4 -%}{%- render 'product-card', product: rec -%}{%- endfor -%}
-      </div>
+{%- comment -%} ================= 6. QUESTIONS (pleine largeur, avec visuel) ================= {%- endcomment -%}
+{%- if section.settings.faq_image != blank -%}
+  {%- assign faq_img = section.settings.faq_image -%}
+{%- elsif p.images.size > 2 -%}
+  {%- assign faq_img = p.images[2] -%}
+{%- elsif p.images.size > 1 -%}
+  {%- assign faq_img = p.images[1] -%}
+{%- else -%}
+  {%- assign faq_img = p.featured_image -%}
+{%- endif -%}
+{%- assign pfaq = p.metafields.custom.faq -%}
+<section class="npp-faq">
+  <div class="npp-faq__media">
+    {%- if faq_img != blank -%}<img src="{{ faq_img | image_url: width: 1600 }}" alt="" loading="lazy">{%- endif -%}
+  </div>
+  <div class="npp-faq__body">
+    <p class="nat-pfaq__eyebrow">Questions fréquentes</p>
+    <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
+    <div class="nat-pfaq__acc npp-faq__acc">
+      {%- if pfaq != blank -%}
+        <div class="nat-pfaq__rte">{{ pfaq }}</div>
+      {%- else -%}
+        <details class="nat-pfaq__item" open><summary>Comment prendre ce complément ?</summary><div class="nat-pfaq__answer">
+          <p>Reportez-vous à l'onglet « Conseils d'utilisation » de la fiche : la prise se fait avec un grand verre d'eau, sur une cure de 1 à 3 mois.</p></div></details>
+        <details class="nat-pfaq__item"><summary>En combien de temps voit-on les premiers effets ?</summary><div class="nat-pfaq__answer">
+          <p>Comptez en général 2 à 4 semaines de prise régulière. Les ressentis varient d'une personne à l'autre.</p></div></details>
+        <details class="nat-pfaq__item"><summary>Peut-on l'associer à d'autres compléments ?</summary><div class="nat-pfaq__answer">
+          <p>Oui : un actif principal et un ou deux de soutien suffisent. Notre outil « Ma cure » compose pour vous une routine équilibrée.</p></div></details>
+        <details class="nat-pfaq__item"><summary>Où sont fabriqués vos compléments ?</summary><div class="nat-pfaq__answer">
+          <p>Nos formules sont développées en Provence et fabriquées en France, à partir d'actifs d'origine naturelle et sans additifs controversés.</p></div></details>
+        <details class="nat-pfaq__item"><summary>À qui s'adressent-ils ?</summary><div class="nat-pfaq__answer">
+          <p>À toute personne adulte souhaitant soutenir son bien-être. Déconseillé aux femmes enceintes ou allaitantes sans avis médical ; en cas de traitement, demandez conseil à un professionnel de santé.</p></div></details>
+      {%- endif -%}
     </div>
+    <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Voir toutes les questions →</a>
+  </div>
+</section>
+
+{%- comment -%}
+  ================= 7. PRODUITS COMPLÉMENTAIRES =================
+  Pris dans le premier univers du produit (hors collections fourre-tout),
+  complétés au besoin par le reste du catalogue.
+{%- endcomment -%}
+{%- assign rel_col = nil -%}
+{%- for c in p.collections -%}
+  {%- if c.handle == 'all' or c.handle == 'frontpage' or c.handle contains 'selection' or c.handle == 'nouveautes' or c.handle == 'routines' -%}{%- continue -%}{%- endif -%}
+  {%- if c.products_count > 1 -%}{%- assign rel_col = c -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- assign rel_ids = '|' | append: p.id | append: '|' -%}
+{%- capture rel_cards -%}
+  {%- assign rel_n = 0 -%}
+  {%- if rel_col != blank -%}
+    {%- for rp in rel_col.products limit: 12 -%}
+      {%- if rel_n >= 4 -%}{%- break -%}{%- endif -%}
+      {%- assign rk = '|' | append: rp.id | append: '|' -%}
+      {%- if rel_ids contains rk or rp.available == false -%}{%- continue -%}{%- endif -%}
+      {%- assign rel_ids = rel_ids | append: rp.id | append: '|' -%}
+      <div class="npp-rel__item">{%- render 'product-card', product: rp -%}</div>
+      {%- assign rel_n = rel_n | plus: 1 -%}
+    {%- endfor -%}
   {%- endif -%}
+  {%- if rel_n < 4 -%}
+    {%- for rp in collections.all.products limit: 24 -%}
+      {%- if rel_n >= 4 -%}{%- break -%}{%- endif -%}
+      {%- assign rk = '|' | append: rp.id | append: '|' -%}
+      {%- if rel_ids contains rk or rp.available == false or rp.tags contains 'Routine' -%}{%- continue -%}{%- endif -%}
+      {%- assign rel_ids = rel_ids | append: rp.id | append: '|' -%}
+      <div class="npp-rel__item">{%- render 'product-card', product: rp -%}</div>
+      {%- assign rel_n = rel_n | plus: 1 -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if rel_cards != blank -%}
+  <section class="npp-rel">
+    <div class="npp-rel__head">
+      <h2 class="npp-rel__title">{{ section.settings.related_title | default: 'Pour compléter votre cure' }}</h2>
+      <a class="npp-rel__link" href="{% if rel_col != blank %}{{ rel_col.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">Tout voir →</a>
+    </div>
+    <div class="npp-rel__grid">{{ rel_cards }}</div>
+  </section>
+{%- endif -%}
+
+{%- comment -%} ---- barre d'achat discrète (quand le bouton principal sort de l'écran) ---- {%- endcomment -%}
+{%- if p.available -%}
+  <div class="npp-stick" id="NppStick-{{ section.id }}">
+    <div class="npp-stick__inner">
+      {%- if p.featured_image != blank -%}<img class="npp-stick__img" src="{{ p.featured_image | image_url: width: 120 }}" alt="" loading="lazy" width="48" height="48">{%- endif -%}
+      <div class="npp-stick__txt">
+        <p class="npp-stick__name">{{ p.title }}</p>
+        <p class="npp-stick__var" data-npp-label>{{ cur_v.title | replace: 'Default Title', fmt }}</p>
+      </div>
+      <span class="npp-stick__price" data-npp-price>{{ cur_v.price | money }}</span>
+      <button type="submit" form="{{ form_id }}" class="npp-stick__btn">Ajouter au panier</button>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- comment -%} ---- visionneuse plein écran ---- {%- endcomment -%}
+<div class="nat-lb" id="NppLb-{{ section.id }}" hidden role="dialog" aria-modal="true" aria-label="Visuels du produit">
+  <button type="button" class="nat-lb__close" aria-label="Fermer">&times;</button>
+  <button type="button" class="nat-lb__nav nat-lb__nav--prev" aria-label="Visuel précédent">&lsaquo;</button>
+  <figure class="nat-lb__stage"><img class="nat-lb__img" src="" alt=""></figure>
+  <button type="button" class="nat-lb__nav nat-lb__nav--next" aria-label="Visuel suivant">&rsaquo;</button>
+  <div class="nat-lb__foot"><div class="nat-lb__thumbs"></div><p class="nat-lb__count"></p></div>
 </div>
 
 <script>
   (function(){
-    // Choisir un format change de variante (et met à jour le prix) sans rien ajouter au panier.
-    document.querySelectorAll('input[name="id"][data-variant-url]').forEach(function(input){
-      input.addEventListener('change', function(){
-        if(input.checked){ window.location.href = input.dataset.variantUrl; }
-      });
-    });
+    var sid = '{{ section.id }}';
+    var gal = document.getElementById('NppGal-' + sid);
 
-    // ---- visionneuse ----
-    var gal = document.getElementById('NatGal-{{ section.id }}');
-    var lb  = document.getElementById('NatLb-{{ section.id }}');
-    var data = gal && gal.querySelector('.nat-gal__data');
-    if(gal && lb && data){
-      var shots = [];
-      try { shots = JSON.parse(data.textContent); } catch(e){ shots = []; }
-      var img = lb.querySelector('.nat-lb__img');
-      var thumbs = lb.querySelector('.nat-lb__thumbs');
-      var count = lb.querySelector('.nat-lb__count');
-      var cur = 0;
-
-      shots.forEach(function(s, i){
-        var t = document.createElement('button');
-        t.type = 'button';
-        t.className = 'nat-lb__thumb';
-        t.setAttribute('aria-label', 'Visuel ' + (i + 1));
-        t.style.backgroundImage = 'url("' + s.src + '")';
-        t.addEventListener('click', function(){ show(i); });
-        thumbs.appendChild(t);
-      });
-
-      function show(i){
-        if(!shots.length) return;
-        cur = (i + shots.length) % shots.length;
-        img.src = shots[cur].src;
-        img.alt = shots[cur].alt || '';
-        count.textContent = (cur + 1) + ' / ' + shots.length;
-        thumbs.querySelectorAll('.nat-lb__thumb').forEach(function(t, k){
-          t.classList.toggle('is-active', k === cur);
-        });
-        var active = thumbs.children[cur];
-        if(active && active.scrollIntoView) active.scrollIntoView({ block:'nearest', inline:'center', behavior:'smooth' });
+    /* ---------- visuels : défilement, vignettes, flèches, points ---------- */
+    if (gal) {
+      var track = gal.querySelector('.npp__track');
+      var slides = gal.querySelectorAll('.npp__slide');
+      var thumbs = gal.querySelectorAll('.npp__thumb');
+      var list = gal.querySelector('.npp__thumbs-list');
+      var dots = gal.querySelectorAll('.npp__dot');
+      var curEl = gal.querySelector('.npp__count-cur');
+      var cur = 0, n = slides.length;
+      function setActive(i){
+        cur = i;
+        thumbs.forEach(function(t, k){ t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+        dots.forEach(function(d, k){ d.classList.toggle('is-active', k === i); });
+        if (curEl) curEl.textContent = i + 1;
+        var t = thumbs[i];
+        if (t && list) {
+          var top = t.offsetTop, bottom = top + t.offsetHeight;
+          if (top < list.scrollTop) list.scrollTo({ top: top - 8, behavior: 'smooth' });
+          else if (bottom > list.scrollTop + list.clientHeight) list.scrollTo({ top: bottom - list.clientHeight + 8, behavior: 'smooth' });
+        }
       }
-      function open(i){ show(i); lb.hidden = false; document.body.style.overflow = 'hidden';
-                        lb.querySelector('.nat-lb__close').focus(); }
-      function close(){ lb.hidden = true; document.body.style.overflow = ''; }
-
-      gal.querySelectorAll('[data-gal-index]').forEach(function(cell){
-        cell.addEventListener('click', function(){ open(parseInt(cell.dataset.galIndex, 10) || 0); });
+      function go(i){
+        if (!n || !track) return;
+        i = (i + n) % n;
+        track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+        setActive(i);
+      }
+      var raf = null;
+      if (track) track.addEventListener('scroll', function(){
+        if (raf) return;
+        raf = requestAnimationFrame(function(){
+          raf = null;
+          var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+          if (i !== cur) setActive(i);
+        });
+      }, { passive: true });
+      thumbs.forEach(function(t){
+        t.addEventListener('click', function(){ go(parseInt(t.dataset.i, 10) || 0); });
       });
-      lb.querySelector('.nat-lb__close').addEventListener('click', close);
-      lb.querySelector('.nat-lb__nav--prev').addEventListener('click', function(){ show(cur - 1); });
-      lb.querySelector('.nat-lb__nav--next').addEventListener('click', function(){ show(cur + 1); });
-      // clic sur le fond (et non sur le visuel ou les commandes) : on ferme
-      lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
-      document.addEventListener('keydown', function(e){
-        if(lb.hidden) return;
-        if(e.key === 'Escape') close();
-        else if(e.key === 'ArrowLeft') show(cur - 1);
-        else if(e.key === 'ArrowRight') show(cur + 1);
+      var prev = gal.querySelector('.npp__nav--prev'), next = gal.querySelector('.npp__nav--next');
+      if (prev) prev.addEventListener('click', function(){ go(cur - 1); });
+      if (next) next.addEventListener('click', function(){ go(cur + 1); });
+      if (track) track.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      });
+
+      /* ---------- visionneuse ---------- */
+      var lb = document.getElementById('NppLb-' + sid);
+      var data = gal.querySelector('.npp__data');
+      if (lb && data) {
+        var shots = []; try { shots = JSON.parse(data.textContent); } catch(e) {}
+        var img = lb.querySelector('.nat-lb__img'), lth = lb.querySelector('.nat-lb__thumbs'), cnt = lb.querySelector('.nat-lb__count'), lc = 0;
+        shots.forEach(function(s, i){
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'nat-lb__thumb';
+          b.setAttribute('aria-label', 'Visuel ' + (i + 1)); b.style.backgroundImage = 'url("' + s.src + '")';
+          b.addEventListener('click', function(){ show(i); }); lth.appendChild(b);
+        });
+        function show(i){
+          if (!shots.length) return;
+          lc = (i + shots.length) % shots.length;
+          img.src = shots[lc].src; img.alt = shots[lc].alt || '';
+          cnt.textContent = (lc + 1) + ' / ' + shots.length;
+          lth.querySelectorAll('.nat-lb__thumb').forEach(function(t, k){ t.classList.toggle('is-active', k === lc); });
+        }
+        function open(i){ show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.nat-lb__close').focus(); }
+        function close(){ lb.hidden = true; document.body.style.overflow = ''; go(lc); }
+        slides.forEach(function(s){ s.addEventListener('click', function(){ open(parseInt(s.dataset.i, 10) || 0); }); });
+        var zoom = gal.querySelector('.npp__zoom'); if (zoom) zoom.addEventListener('click', function(){ open(cur); });
+        lb.querySelector('.nat-lb__close').addEventListener('click', close);
+        lb.querySelector('.nat-lb__nav--prev').addEventListener('click', function(){ show(lc - 1); });
+        lb.querySelector('.nat-lb__nav--next').addEventListener('click', function(){ show(lc + 1); });
+        lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+        document.addEventListener('keydown', function(e){
+          if (lb.hidden) return;
+          if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(lc - 1); else if (e.key === 'ArrowRight') show(lc + 1);
+        });
+      }
+    }
+
+    /* ---------- formats : prix et libellés mis à jour sans recharger ---------- */
+    var form = document.getElementById('NppForm-' + sid);
+    if (form) {
+      var cta = form.querySelector('.npp__cta'), ctaLabel = form.querySelector('.npp__cta-label');
+      form.querySelectorAll('input[name="id"]').forEach(function(input){
+        input.addEventListener('change', function(){
+          if (!input.checked) return;
+          form.querySelectorAll('.nat-var').forEach(function(l){ l.classList.toggle('is-selected', l.contains(input)); });
+          document.querySelectorAll('[data-npp-price]').forEach(function(el){ el.textContent = input.dataset.price; });
+          document.querySelectorAll('[data-npp-label]').forEach(function(el){ el.textContent = input.dataset.label; });
+          var ok = input.dataset.available === 'true';
+          if (cta) cta.disabled = !ok;
+          if (ctaLabel) ctaLabel.textContent = ok ? 'Ajouter au panier' : 'Épuisé';
+          try { var u = new URL(window.location.href); u.searchParams.set('variant', input.value); history.replaceState(null, '', u.toString()); } catch(e) {}
+        });
       });
     }
 
-    // Estimation de livraison : on saute samedis et dimanches.
-    document.querySelectorAll('.nat-pdp__ship').forEach(function(el){
-      var left = parseInt(el.dataset.shipDays, 10) || 3;
-      var d = new Date();
-      while(left > 0){
-        d.setDate(d.getDate() + 1);
-        if(d.getDay() !== 0 && d.getDay() !== 6) left--;
+    /* ---------- onglets ---------- */
+    var tabs = document.getElementById('NppTabs-' + sid);
+    if (tabs) {
+      var tbs = tabs.querySelectorAll('.npp-tabs__tab');
+      function openTab(b){
+        tbs.forEach(function(x){
+          var on = x === b;
+          x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+          var pnl = document.getElementById(x.getAttribute('aria-controls')); if (pnl) pnl.hidden = !on;
+        });
       }
-      el.textContent = 'Livré chez vous le ' +
-        d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+      tbs.forEach(function(b, k){
+        b.addEventListener('click', function(){ openTab(b); });
+        b.addEventListener('keydown', function(e){
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          var j = (k + (e.key === 'ArrowRight' ? 1 : -1) + tbs.length) % tbs.length; tbs[j].focus(); openTab(tbs[j]);
+        });
+      });
+      if (tbs.length) openTab(tbs[0]);
+    }
+
+    /* ---------- date de livraison (jours ouvrés) ---------- */
+    document.querySelectorAll('.npp__ship').forEach(function(el){
+      var left = parseInt(el.dataset.shipDays, 10) || 3, d = new Date();
+      while (left > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) left--; }
+      el.textContent = 'Livré chez vous le ' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
     });
+
+    /* ---------- avis : tout voir / écrire un avis (widget Judge.me) ---------- */
+    var rv = document.getElementById('NppReviews-' + sid);
+    if (rv) {
+      var widget = rv.querySelector('.npp-rv__widget');
+      function reveal(){ if (widget) { widget.hidden = false; widget.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+      var all = rv.querySelector('[data-npp-all]'); if (all) all.addEventListener('click', function(){ reveal(); all.hidden = true; });
+      var write = rv.querySelector('[data-npp-write]');
+      if (write) write.addEventListener('click', function(){
+        reveal();
+        var link = rv.querySelector('.jdgm-write-rev-link');
+        if (link) link.click();
+      });
+    }
+
+    /* ---------- barre d'achat discrète ---------- */
+    var stick = document.getElementById('NppStick-' + sid);
+    var mainCta = form && form.querySelector('.npp__cta');
+    if (stick && mainCta && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ stick.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0); });
+      }).observe(mainCta);
+    }
   })();
 </script>
 
@@ -405,28 +635,29 @@
       { "type": "header", "content": "Polices (cette section)" },
       { "type": "select", "id": "heading_font_name", "label": "Police des titres", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Cormorant Garamond","label":"Cormorant Garamond"},{"value":"Playfair Display","label":"Playfair Display"},{"value":"EB Garamond","label":"EB Garamond"},{"value":"Lora","label":"Lora"},{"value":"Marcellus","label":"Marcellus"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Mulish","label":"Mulish"},{"value":"Raleway","label":"Raleway"}] },
       { "type": "select", "id": "body_font_name", "label": "Police du texte", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Mulish","label":"Mulish"},{"value":"Montserrat","label":"Montserrat"},{"value":"Poppins","label":"Poppins"},{"value":"Nunito Sans","label":"Nunito Sans"},{"value":"Work Sans","label":"Work Sans"},{"value":"Inter","label":"Inter"},{"value":"Raleway","label":"Raleway"},{"value":"Lora","label":"Lora"}] },
-      { "type": "header", "content": "Engagements", "info": "Affichés sous le bouton d'achat. Un engagement par ligne. Un produit peut surcharger cette liste via son métachamp « engagements »." },
-      { "type": "textarea", "id": "engagements", "label": "Engagements par défaut", "default": "Emballage 100% naturel" },
-      { "type": "header", "content": "Ce que disent les études", "info": "Le contenu se saisit produit par produit, dans le métachamp « Études ». Une ligne par donnée : chiffre | libellé | phrase | lien." },
-      { "type": "text", "id": "sci_title", "label": "Titre", "default": "Ce que disent les études" },
-      { "type": "textarea", "id": "sci_note", "label": "Mention légale", "default": "Données issues d'études publiées portant sur l'actif principal de la formule, présentées à titre documentaire. Elles ne préjugent pas des effets individuels et ne constituent pas une allégation de santé propre au produit." },
+      { "type": "header", "content": "Pastilles", "info": "Petites bulles sous l'accroche (France, bio, vegan, actif breveté, TRAACS®, Friend of the Sea, EPAX®…). Chaque produit les définit dans son métachamp « Engagements », une par ligne ; à défaut, elles sont déduites de ses étiquettes (Vegan, Bio…). Celles ci-dessous s'ajoutent à tous les produits." },
+      { "type": "textarea", "id": "engagements", "label": "Pastilles communes à tous les produits", "default": "Fabriqué en France\nEmballage 100 % naturel" },
+      { "type": "header", "content": "Provenance" },
+      { "type": "textarea", "id": "provenance_default", "label": "Texte par défaut", "default": "Nos compléments sont formulés en Provence et fabriqués en France, à partir d'actifs sélectionnés pour leur qualité et leur traçabilité.", "info": "Affiché quand le produit n'a pas de texte de provenance (métachamp « Provenance — texte libre »)." },
+      { "type": "header", "content": "Livraison" },
+      { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
       { "type": "header", "content": "Rythme de la cure", "info": "Une étape par ligne : titre | délai | phrase. Un produit peut définir son propre rythme via le métachamp « Rythme »." },
       { "type": "text", "id": "steps_title", "label": "Titre", "default": "Le rythme de votre cure" },
       { "type": "textarea", "id": "steps_default", "label": "Étapes par défaut", "default": "Les premiers jours | Semaine 1 | La cure s'installe. C'est la régularité de la prise, à heure fixe, qui compte le plus à ce stade.\nLes premiers ressentis | Semaines 2 à 4 | C'est en général la période où les premiers effets se font sentir, progressivement et variablement selon les personnes.\nLa cure complète | 1 à 3 mois | La durée que nous recommandons pour l'ensemble de nos cures, avant de faire le point sur vos besoins." },
       { "type": "textarea", "id": "steps_note", "label": "Mention sous les étapes", "default": "Ces repères décrivent le déroulé d'une cure et non un effet garanti : les ressentis varient d'une personne à l'autre." },
-      { "type": "header", "content": "Ce que contient chaque prise", "info": "Le tableau se saisit produit par produit dans le métachamp « formule ». Une ligne par actif : nom | dose | apport de référence. Les arguments courts sous le tableau viennent du métachamp « formule_points », séparés par des barres verticales." },
+      { "type": "header", "content": "Ce que contient chaque prise", "info": "Le tableau se saisit produit par produit dans le métachamp « formule ». Une ligne par actif : nom | dose | apport de référence. Les points forts reprennent les pastilles et le métachamp « formule_points »." },
       { "type": "text", "id": "formula_title", "label": "Titre", "default": "Ce que contient chaque prise" },
       { "type": "text", "id": "formula_sub", "label": "Sous-titre", "default": "Formulé pour être assimilé, pas seulement avalé." },
       { "type": "image_picker", "id": "formula_image", "label": "Visuel", "info": "À défaut, le deuxième visuel du produit est utilisé." },
       { "type": "url", "id": "formula_link", "label": "Lien « Voir tous les ingrédients »" },
-      { "type": "header", "content": "Livraison" },
-      { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
-      { "type": "header", "content": "Avis clients" },
-      { "type": "text", "id": "reviews_title", "label": "Titre du bloc avis", "default": "Les avis de nos clients" },
-      { "type": "image_picker", "id": "reviews_image", "label": "Visuel à côté des avis", "info": "À défaut, le troisième visuel du produit est utilisé." },
-      { "type": "header", "content": "Vos questions" },
+      { "type": "header", "content": "Avis clients", "info": "Les avis viennent de Judge.me. Activez son intégration dans Personnaliser > Intégrations d'applications pour le formulaire d'avis et la liste complète." },
+      { "type": "text", "id": "reviews_title", "label": "Titre", "default": "Les avis de nos clients" },
+      { "type": "url", "id": "reviews_url", "label": "Page « Tous les avis » (facultatif)" },
+      { "type": "header", "content": "Questions fréquentes" },
       { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions, nos réponses" },
-      { "type": "image_picker", "id": "faq_image", "label": "Visuel (plus affiché)", "info": "La nouvelle mise en page des questions n'affiche plus de visuel." },
-      { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" }
+      { "type": "image_picker", "id": "faq_image", "label": "Visuel", "info": "À défaut, le troisième visuel du produit est utilisé." },
+      { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" },
+      { "type": "header", "content": "Produits complémentaires" },
+      { "type": "text", "id": "related_title", "label": "Titre", "default": "Pour compléter votre cure" }
   ] }
 {% endschema %}
