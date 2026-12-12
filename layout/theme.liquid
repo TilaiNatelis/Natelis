@@ -52,8 +52,8 @@
   {%- assign bfont = settings.body_font_name | default: 'Mulish' -%}
   {%- assign hfam = hfont | replace: ' ', '+' -%}
   {%- assign bfam = bfont | replace: ' ', '+' -%}
-  {%- comment -%} une seule police pour tout le site : celle du texte, en graisses 300 a 800 {%- endcomment -%}
-  <link href="https://fonts.googleapis.com/css2?family={{ bfam }}:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+  {%- comment -%} une seule police pour tout le site : celle du texte, en graisses 300 a 700 {%- endcomment -%}
+  <link href="https://fonts.googleapis.com/css2?family={{ bfam }}:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
   {{ content_for_header }}
   {{ 'natelis.css' | asset_url | stylesheet_tag }}

@@ -1,11 +1,12 @@
 {%- comment -%}
-  Pied de page, trois temps :
-  1. la lettre : une bande lin, une phrase centrée et un champ souligné ;
-     après l'inscription, le code de bienvenue s'affiche (la promesse des
-     −15 % est tenue sur-le-champ, sans attendre un e-mail) ;
-  2. le fond vert : présentation de la marque, colonnes de liens, contact,
-     et le nom de la marque en très grand, en filigrane ;
-  3. la barre légale, avec les moyens de paiement réellement actifs.
+  Pied de page — mélange de deux références :
+  - d'Horace : le logo centré en tête, les colonnes de liens centrées sous
+    lui, une barre légale centrée en bas ;
+  - d'Onatera : le fond vert uni, le bloc d'inscription (titre, phrase,
+    champ e-mail et bouton accolés, réseaux sociaux) séparé des colonnes
+    par un filet vertical.
+  Après l'inscription, le code de bienvenue s'affiche : la promesse des
+  −15 % est tenue sur-le-champ.
   Les colonnes se configurent par blocs (titre + menu) ; sans configuration,
   on retombe sur les rubriques par défaut du site.
 {%- endcomment -%}
@@ -15,74 +16,20 @@
 {%- endfor -%}
 
 <footer class="nat-ft">
-
-  {%- comment -%} ---- 1. la lettre ---- {%- endcomment -%}
-  <div class="nat-ft__letter">
-    <p class="nat-ft__eyebrow">{{ section.settings.join_title | default: 'Rejoignez-nous' }}</p>
-    <h2 class="nat-ft__headline">{{ section.settings.headline | default: 'Une lettre par mois, des conseils de saison.' }}</h2>
-    {%- if section.settings.description != blank -%}<p class="nat-ft__desc">{{ section.settings.description }}</p>{%- endif -%}
-    {%- form 'customer', id: 'NatFootNews', class: 'nat-ft__formwrap' -%}
-      <input type="hidden" name="contact[tags]" value="newsletter">
-      {%- if form.posted_successfully? -%}
-        <p class="nat-ft__ok" role="status">Merci, votre inscription est confirmée.<br>
-          Votre code de bienvenue : <strong>{{ section.settings.welcome_code | default: 'BIENVENUE' }}</strong> — {{ section.settings.welcome_text | default: '−15 % sur votre première commande.' }}</p>
+  <div class="nat-ft__brand">
+    <a class="nat-ft__logolink" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} — accueil">
+      {%- assign flh = section.settings.logo_height | default: 48 -%}
+      {%- if section.settings.logo != blank -%}
+        {%- assign flh3 = flh | times: 3 -%}
+        <img class="nat-ft__logo" src="{{ section.settings.logo | image_url: height: flh3 }}" alt="{{ shop.name | escape }}" style="height:{{ flh }}px;" loading="lazy">
       {%- else -%}
-        {%- if form.errors -%}<p class="nat-ft__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
-        <div class="nat-ft__form">
-          <label class="nat-visually-hidden" for="NatFootEmail">Adresse e-mail</label>
-          <input class="nat-ft__input" id="NatFootEmail" type="email" name="contact[email]" autocomplete="email"
-                 placeholder="{{ section.settings.placeholder | default: 'Votre adresse e-mail' }}" required>
-          <button type="submit" class="nat-ft__submit">{{ section.settings.cta | default: "S'inscrire" }}
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-        <p class="nat-ft__fine">Désinscription en un clic, à tout moment.</p>
+        <span class="nat-ft__word">{{ shop.name }}</span>
       {%- endif -%}
-    {%- endform -%}
+    </a>
   </div>
 
-  {%- comment -%} ---- 2. le fond vert ---- {%- endcomment -%}
-  <div class="nat-ft__main">
-    <div class="nat-ft__grid">
-      <div class="nat-ft__about">
-        {%- assign flh = section.settings.logo_height | default: 48 -%}
-        {%- if section.settings.logo != blank -%}
-          {%- assign flh3 = flh | times: 3 -%}
-          <img class="nat-ft__logo" src="{{ section.settings.logo | image_url: height: flh3 }}"
-               alt="{{ shop.name }}" style="height:{{ flh }}px;" loading="lazy">
-        {%- else -%}
-          <span class="nat-ft__word">{{ shop.name }}</span>
-        {%- endif -%}
-        <p class="nat-ft__tag">{{ section.settings.tagline | default: 'Compléments alimentaires formulés en Provence et fabriqués en France. Des formules courtes, des dosages affichés en clair.' }}</p>
-        <a class="nat-ft__contact" href="{{ routes.root_url }}pages/contact">Une question ? Écrivez-nous
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-
-        {%- comment -%} réseaux : chaque icône n'apparaît que si son lien est renseigné {%- endcomment -%}
-        <div class="nat-ft__social">
-          {%- if section.settings.instagram != blank -%}
-            <a href="{{ section.settings.instagram }}" aria-label="Instagram" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
-            </a>
-          {%- endif -%}
-          {%- if section.settings.facebook != blank -%}
-            <a href="{{ section.settings.facebook }}" aria-label="Facebook" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6c-.29-.04-1.28-.12-2.43-.12-2.4 0-4.05 1.47-4.05 4.17V9.9H7.5V13h2.72v8h3.28Z"/></svg>
-            </a>
-          {%- endif -%}
-          {%- if section.settings.tiktok != blank -%}
-            <a href="{{ section.settings.tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.2 3h-2.6v11.4a2.3 2.3 0 1 1-2-2.28V9.4a5.1 5.1 0 1 0 4.6 5.07V8.9a6.1 6.1 0 0 0 3.3.97V7.2a3.55 3.55 0 0 1-3.3-3.4V3Z"/></svg>
-            </a>
-          {%- endif -%}
-          {%- if section.settings.pinterest != blank -%}
-            <a href="{{ section.settings.pinterest }}" aria-label="Pinterest" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3a9 9 0 0 0-3.3 17.36c-.08-.72-.15-1.83.03-2.62l1.07-4.53s-.27-.55-.27-1.36c0-1.28.74-2.23 1.66-2.23.78 0 1.16.59 1.16 1.29 0 .79-.5 1.96-.76 3.05-.22.92.46 1.67 1.36 1.67 1.63 0 2.89-1.72 2.89-4.21 0-2.2-1.58-3.74-3.84-3.74-2.62 0-4.15 1.96-4.15 3.99 0 .79.3 1.63.68 2.09a.28.28 0 0 1 .06.26l-.26 1.04c-.04.17-.13.2-.3.12-1.13-.52-1.83-2.16-1.83-3.48 0-2.83 2.06-5.44 5.94-5.44 3.11 0 5.53 2.22 5.53 5.19 0 3.1-1.95 5.58-4.66 5.58-.91 0-1.77-.47-2.06-1.03l-.56 2.14c-.2.78-.75 1.75-1.12 2.35A9 9 0 1 0 12 3Z"/></svg>
-            </a>
-          {%- endif -%}
-        </div>
-      </div>
-
-      {%- comment -%} ---- colonnes de liens ---- {%- endcomment -%}
+  <div class="nat-ft__grid">
+    <div class="nat-ft__cols">
       {%- if has_configured_blocks -%}
         {%- for block in section.blocks -%}
           <nav class="nat-ft__col" aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
@@ -102,18 +49,19 @@
           <a class="nat-ft__link" href="{{ routes.root_url }}collections/beaute-eclat">Beauté &amp; Éclat</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}collections/sport-mobilite">Sport &amp; Mobilité</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}collections/routines">Routines</a>
+          <a class="nat-ft__link" href="{{ routes.root_url }}collections/selection-hiver">Sélection d'hiver</a>
           <a class="nat-ft__link" href="{{ routes.all_products_collection_url }}">Tous les produits</a>
         </nav>
-        <nav class="nat-ft__col" aria-label="{{ shop.name | escape }}">
-          <p class="nat-ft__coltitle">La maison</p>
+        <nav class="nat-ft__col" aria-label="Explorer {{ shop.name | escape }}">
+          <p class="nat-ft__coltitle">Explorer {{ shop.name }}</p>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/notre-histoire">Notre histoire</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/nos-engagements">Nos engagements</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/complements-alimentaires-provence">Nos terres de Provence</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/conseils">Nos conseils</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/diagnostic">Créer ma cure</a>
         </nav>
-        <nav class="nat-ft__col" aria-label="Aide">
-          <p class="nat-ft__coltitle">Aide</p>
+        <nav class="nat-ft__col" aria-label="Services en ligne">
+          <p class="nat-ft__coltitle">Services en ligne</p>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/suivi-commande">Suivre ma commande</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/livraison-retours">Livraison &amp; retours</a>
           <a class="nat-ft__link" href="{{ routes.root_url }}pages/faq">Questions fréquentes</a>
@@ -123,27 +71,68 @@
       {%- endif -%}
     </div>
 
-    <p class="nat-ft__giant" aria-hidden="true">{{ shop.name }}</p>
+    <div class="nat-ft__news">
+      <p class="nat-ft__newstitle">{{ section.settings.join_title | default: 'Rejoignez-nous' }}</p>
+      {%- if section.settings.description != blank -%}<p class="nat-ft__newstext">{{ section.settings.description }}</p>{%- endif -%}
+      {%- form 'customer', id: 'NatFootNews', class: 'nat-ft__formwrap' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="nat-ft__ok" role="status">Merci, votre inscription est confirmée. Votre code de bienvenue :
+            <strong>{{ section.settings.welcome_code | default: 'BIENVENUE' }}</strong> — {{ section.settings.welcome_text | default: '−15 % sur votre première commande.' }}</p>
+        {%- else -%}
+          {%- if form.errors -%}<p class="nat-ft__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <div class="nat-ft__form">
+            <label class="nat-visually-hidden" for="NatFootEmail">Adresse e-mail</label>
+            <input class="nat-ft__input" id="NatFootEmail" type="email" name="contact[email]" autocomplete="email"
+                   placeholder="{{ section.settings.placeholder | default: 'E-mail' }}" required>
+            <button type="submit" class="nat-ft__submit">{{ section.settings.cta | default: "S'inscrire" }}</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
 
-    {%- comment -%} ---- 3. barre légale ---- {%- endcomment -%}
-    <div class="nat-ft__legal">
-      <span class="nat-ft__copy">© {{ 'now' | date: '%Y' }} {{ shop.name }} · Formulé en Provence</span>
-      <nav class="nat-ft__legallinks" aria-label="Informations légales">
-        <a href="{{ routes.root_url }}pages/cgv">CGV</a>
-        <a href="{{ routes.root_url }}pages/mentions-legales">Mentions légales</a>
-        <a href="{{ routes.root_url }}pages/politique-confidentialite">Confidentialité</a>
-        <a href="{{ routes.root_url }}pages/livraison-retours">Livraison &amp; retours</a>
-      </nav>
-      {%- comment -%}
-        Moyens de paiement reellement actifs sur la boutique : la liste vient de
-        Shopify, elle ne peut donc pas annoncer un moyen indisponible.
-      {%- endcomment -%}
-      {%- if shop.enabled_payment_types.size > 0 -%}
-        <div class="nat-pay nat-ft__pay" aria-label="Moyens de paiement acceptés">
-          {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'nat-pay__icon' }}{%- endfor -%}
-        </div>
-      {%- endif -%}
+      {%- comment -%} réseaux : chaque icône n'apparaît que si son lien est renseigné {%- endcomment -%}
+      <div class="nat-ft__social">
+        {%- if section.settings.instagram != blank -%}
+          <a href="{{ section.settings.instagram }}" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+              </a>
+        {%- endif -%}
+        {%- if section.settings.facebook != blank -%}
+          <a href="{{ section.settings.facebook }}" aria-label="Facebook" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6c-.29-.04-1.28-.12-2.43-.12-2.4 0-4.05 1.47-4.05 4.17V9.9H7.5V13h2.72v8h3.28Z"/></svg>
+              </a>
+        {%- endif -%}
+        {%- if section.settings.tiktok != blank -%}
+          <a href="{{ section.settings.tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.2 3h-2.6v11.4a2.3 2.3 0 1 1-2-2.28V9.4a5.1 5.1 0 1 0 4.6 5.07V8.9a6.1 6.1 0 0 0 3.3.97V7.2a3.55 3.55 0 0 1-3.3-3.4V3Z"/></svg>
+              </a>
+        {%- endif -%}
+        {%- if section.settings.pinterest != blank -%}
+          <a href="{{ section.settings.pinterest }}" aria-label="Pinterest" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3a9 9 0 0 0-3.3 17.36c-.08-.72-.15-1.83.03-2.62l1.07-4.53s-.27-.55-.27-1.36c0-1.28.74-2.23 1.66-2.23.78 0 1.16.59 1.16 1.29 0 .79-.5 1.96-.76 3.05-.22.92.46 1.67 1.36 1.67 1.63 0 2.89-1.72 2.89-4.21 0-2.2-1.58-3.74-3.84-3.74-2.62 0-4.15 1.96-4.15 3.99 0 .79.3 1.63.68 2.09a.28.28 0 0 1 .06.26l-.26 1.04c-.04.17-.13.2-.3.12-1.13-.52-1.83-2.16-1.83-3.48 0-2.83 2.06-5.44 5.94-5.44 3.11 0 5.53 2.22 5.53 5.19 0 3.1-1.95 5.58-4.66 5.58-.91 0-1.77-.47-2.06-1.03l-.56 2.14c-.2.78-.75 1.75-1.12 2.35A9 9 0 1 0 12 3Z"/></svg>
+              </a>
+        {%- endif -%}
+      </div>
     </div>
+  </div>
+
+  <div class="nat-ft__legal">
+    <nav class="nat-ft__legallinks" aria-label="Informations légales">
+      <a href="{{ routes.root_url }}pages/cgv">CGV</a>
+      <a href="{{ routes.root_url }}pages/mentions-legales">Mentions légales</a>
+      <a href="{{ routes.root_url }}pages/politique-confidentialite">Politique de confidentialité</a>
+      <a href="{{ routes.root_url }}pages/livraison-retours">Livraison &amp; retours</a>
+    </nav>
+    <p class="nat-ft__copy">© {{ 'now' | date: '%Y' }} {{ shop.name }}. Tous droits réservés · Formulé en Provence</p>
+    {%- comment -%}
+      Moyens de paiement reellement actifs sur la boutique : la liste vient de
+      Shopify, elle ne peut donc pas annoncer un moyen indisponible.
+    {%- endcomment -%}
+    {%- if shop.enabled_payment_types.size > 0 -%}
+      <div class="nat-pay nat-ft__pay" aria-label="Moyens de paiement acceptés">
+        {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'nat-pay__icon' }}{%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </footer>
 
@@ -155,15 +144,12 @@
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "range", "id": "logo_height", "label": "Hauteur du logo (px)", "min": 28, "max": 120, "step": 2, "unit": "px", "default": 48 },
     { "type": "header", "content": "Inscription" },
-    { "type": "text", "id": "join_title", "label": "Surtitre", "default": "Rejoignez-nous" },
-    { "type": "text", "id": "headline", "label": "Phrase d'accroche", "default": "Une lettre par mois, des conseils de saison." },
+    { "type": "text", "id": "join_title", "label": "Titre", "default": "Rejoignez-nous" },
     { "type": "textarea", "id": "description", "label": "Texte", "default": "Nos conseils de saison, nos nouveautés et −15% sur votre première cure." },
-    { "type": "text", "id": "placeholder", "label": "Champ e-mail", "default": "Votre adresse e-mail" },
+    { "type": "text", "id": "placeholder", "label": "Champ e-mail", "default": "E-mail" },
     { "type": "text", "id": "cta", "label": "Bouton", "default": "S'inscrire" },
     { "type": "text", "id": "welcome_code", "label": "Code affiché après l'inscription", "default": "BIENVENUE", "info": "Doit correspondre à un code de réduction actif (Réductions)." },
     { "type": "text", "id": "welcome_text", "label": "Avantage du code", "default": "−15 % sur votre première commande." },
-    { "type": "header", "content": "Présentation" },
-    { "type": "textarea", "id": "tagline", "label": "Texte sous le logo", "default": "Compléments alimentaires formulés en Provence et fabriqués en France. Des formules courtes, des dosages affichés en clair." },
     { "type": "header", "content": "Réseaux sociaux", "info": "Un lien vide n'affiche pas son icône." },
     { "type": "url", "id": "instagram", "label": "Instagram" },
     { "type": "url", "id": "facebook", "label": "Facebook" },
