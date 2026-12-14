@@ -2227,12 +2227,12 @@ html,body{overflow-x:clip;}
 .nat-np__crumbs a:hover{text-decoration:underline;text-underline-offset:2px;}
 .nat-np__gal{top:12px;grid-template-columns:clamp(60px, 6.25vw, 124px) minmax(0,1fr);gap:clamp(12px, 1.56vw, 30px);}
 .nat-np__info{padding-top:clamp(14px, 1.56vw, 30px);}
-.nat-np__title{font-size:clamp(26px, 2vw, 38px);line-height:1.1;}
+.nat-np__title{font-size:clamp(26px, 1.85vw, 36px);line-height:1.12;}
 .nat-np__rating{margin-top:.75em;}
 .nat-np__desc{margin-top:clamp(12px, .95vw, 18px);font-size:15px;line-height:1.45;}
 .nat-np__desc p{margin:0 0 8px;}
-.nat-np__desc.is-clamped{max-height:calc(4 * 1.45em + 8px);overflow:hidden;
-  -webkit-mask-image:linear-gradient(#000 55%, transparent);mask-image:linear-gradient(#000 55%, transparent);}
+.nat-np__desc.is-clamped > :nth-child(n+3){display:none;}
+.nat-np__desc.is-clamped > :nth-child(2){margin-bottom:0;}
 .nat-np__more{margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--green-deep);
   text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 .nat-np__more[hidden]{display:none;}
@@ -2257,6 +2257,7 @@ html,body{overflow-x:clip;}
 
 /* -- vos questions : bandeau tres fin, comme la reference (Onatera) ------- */
 .nat-pfaq.nat-bleed{min-height:0;}
+.nat-pfaq.nat-bleed .nat-pfaq__body{min-height:clamp(300px, 26vw, 500px);}
 .nat-pfaq.nat-bleed .nat-pfaq__media{min-height:0;}
 .nat-pfaq.nat-bleed .nat-pfaq__body{padding:clamp(28px, 3vw, 56px) var(--nat-edge-vw) clamp(28px, 3vw, 56px) clamp(32px, 4vw, 80px);}
 .nat-pfaq.nat-bleed .nat-pfaq__title{margin-bottom:16px;font-size:clamp(22px, 1.8vw, 30px);line-height:1.12;}

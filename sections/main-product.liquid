@@ -74,14 +74,14 @@
 
     <div class="nat-pdp__buycol nat-np__info">
       <div class="nat-np__top">
-        <h1 class="nat-np__title">{{ p.title }}{%- if sub != blank -%}<span class="nat-np__sub">{{ sub }}</span>{%- endif -%}</h1>
+        <h1 class="nat-np__title">{{ p.title }}</h1>
         <a class="nat-np__rating" href="#NatReviews-{{ section.id }}">
           {%- render 'nat-stars', r: rv_avg -%}
           <span>{% if rv_count > 0 %}{{ rv_count }} avis{% else %}Donner mon avis{% endif %}</span>
         </a>
       </div>
 
-      {%- comment -%} description : quatre lignes, la suite se déplie (comme la référence, tout tient dans l'écran) {%- endcomment -%}
+      {%- comment -%} description : accroche + premier paragraphe, la suite se déplie (comme la référence, tout tient dans l'écran) {%- endcomment -%}
       <div class="nat-np__desc nat-pdp__desc" data-desc>{%- if p.description != blank -%}{{ p.description }}{%- else -%}<p>Une formule pure et concentrée, pensée pour s’intégrer simplement à votre rituel quotidien.</p>{%- endif -%}</div>
       <button type="button" class="nat-np__more" data-desc-more hidden>Lire la suite</button>
       {%- assign usage = p.metafields.custom.usage -%}
@@ -485,17 +485,17 @@
       });
     });
 
-    // Description : repliée à quatre lignes si elle est plus longue.
+    // Description : l'accroche et le premier paragraphe, la suite se déplie.
     document.querySelectorAll('[data-desc]').forEach(function(d){
       var btn = d.parentNode.querySelector('[data-desc-more]');
-      d.classList.add('is-clamped');
-      if(d.scrollHeight > d.clientHeight + 4 && btn){
+      if(d.children.length > 2 && btn){
+        d.classList.add('is-clamped');
         btn.hidden = false;
         btn.addEventListener('click', function(){
           var open = d.classList.toggle('is-clamped') === false;
           btn.textContent = open ? 'Réduire' : 'Lire la suite';
         });
-      } else { d.classList.remove('is-clamped'); }
+      }
     });
 
     // ---- galerie : vignettes, glisser du doigt, visionneuse ----
