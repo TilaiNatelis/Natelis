@@ -146,7 +146,7 @@
                   {%- assign f_shown = 0 -%}
                   {%- for line in f_lines -%}
                     {%- assign cells = line | strip_html | strip | split: '|' -%}
-                    {%- if cells.size > 0 and cells[0] != blank and f_shown < 5 -%}
+                    {%- if cells.size > 0 and cells[0] != blank and f_shown < 4 -%}
                       {%- assign f_name = cells[0] | strip -%}
                       {%- assign f_first = f_name | slice: 0 -%}
                       {%- assign f_shown = f_shown | plus: 1 -%}
@@ -164,7 +164,7 @@
               <div class="nat-np__col">
                 <h2 class="nat-np__label">Bienfaits</h2>
                 <ul class="nat-np__list">
-                  {%- for bnf in benefits limit: 4 -%}<li>{{ bnf }}</li>{%- endfor -%}
+                  {%- for bnf in benefits limit: 3 -%}<li>{{ bnf }}</li>{%- endfor -%}
                 </ul>
               </div>
             {%- endif -%}
@@ -196,7 +196,6 @@
         </p>
 
         <div class="nat-np__fmt">
-          <h2 class="nat-np__label nat-np__label--plain">Format</h2>
         {%- comment -%}
           Formats : toujours deux cases, le format de base et le lot de 3.
           Un produit qui a ses deux variantes : choisir une case recharge la
@@ -355,6 +354,43 @@
   {%- endif -%}
 
   {%- comment -%}
+    ---------- provenance : bandeau fin ----------
+    Le parcours du produit, étape par étape. Chaque étape vient d'un métachamp
+    du produit ou, à défaut, de la valeur commune réglée dans la section ;
+    une étape sans donnée n'est pas affichée (rien n'est inventé). Les
+    particularités (Vegan, Friend of the Sea…) reprennent les boutons du haut.
+  {%- endcomment -%}
+  {%- assign pv_origin = p.metafields.custom.provenance_origine.value | default: p.metafields.custom.provenance_circuit.value -%}
+  {%- assign pv_form = section.settings.prov_formulation -%}
+  {%- assign pv_fill = p.metafields.custom.provenance_conditionnement.value | default: p.metafields.custom.provenance_fabrication.value | default: section.settings.prov_fabrication -%}
+  {%- assign pv_store = p.metafields.custom.provenance_stockage.value | default: section.settings.prov_stockage -%}
+  {%- assign pv_certif = p.metafields.custom.provenance_certifications.value -%}
+  {%- assign pv_n = 0 -%}
+  <section class="nat-pv nat-bleed" id="NatProvenance-{{ section.id }}">
+    <div class="nat-pv__in">
+      <div class="nat-pv__head">
+        <p class="nat-pv__eyebrow">Traçabilité</p>
+        <h2 class="nat-pv__title">{{ section.settings.prov_title | default: 'Provenance' }}</h2>
+        <p class="nat-pv__lead">Le parcours de votre cure, de la matière première jusqu'à chez vous.</p>
+      </div>
+      <div class="nat-pv__body">
+        <ol class="nat-pv__steps">
+          {%- if pv_origin != blank -%}{%- assign pv_n = pv_n | plus: 1 -%}<li class="nat-pv__step"><span class="nat-pv__num">0{{ pv_n }}</span><p class="nat-pv__label">Matières premières</p><p class="nat-pv__val">{{ pv_origin | newline_to_br }}</p></li>{%- endif -%}
+          {%- if pv_form != blank -%}{%- assign pv_n = pv_n | plus: 1 -%}<li class="nat-pv__step"><span class="nat-pv__num">0{{ pv_n }}</span><p class="nat-pv__label">Formulation</p><p class="nat-pv__val">{{ pv_form }}</p></li>{%- endif -%}
+          {%- if pv_fill != blank -%}{%- assign pv_n = pv_n | plus: 1 -%}<li class="nat-pv__step"><span class="nat-pv__num">0{{ pv_n }}</span><p class="nat-pv__label">Fabrication et mise en flacon</p><p class="nat-pv__val">{{ pv_fill }}</p></li>{%- endif -%}
+          {%- if pv_store != blank -%}{%- assign pv_n = pv_n | plus: 1 -%}<li class="nat-pv__step"><span class="nat-pv__num">0{{ pv_n }}</span><p class="nat-pv__label">Stockage et expédition</p><p class="nat-pv__val">{{ pv_store }}</p></li>{%- endif -%}
+        </ol>
+        {%- if lbl_html != blank or pv_certif != blank -%}
+          <div class="nat-pv__certs">
+            {%- if pv_certif != blank -%}<p class="nat-pv__certif">{{ pv_certif }}</p>{%- endif -%}
+            {%- if lbl_html != blank -%}<ul class="nat-np__chips nat-pv__chips">{{ lbl_html }}</ul>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}
     ---------- avis clients (Judge.me) ----------
     Note moyenne et répartition à gauche, avis à droite. Tout vient des
     données Judge.me du produit : aucun avis n'est inventé. Le formulaire
@@ -485,10 +521,10 @@
       });
     });
 
-    // Description : l'accroche et le premier paragraphe, la suite se déplie.
+    // Description : l'accroche seule, la suite se déplie (tout tient dans l'écran jusqu'au bouton).
     document.querySelectorAll('[data-desc]').forEach(function(d){
       var btn = d.parentNode.querySelector('[data-desc-more]');
-      if(d.children.length > 2 && btn){
+      if(d.children.length > 1 && btn){
         d.classList.add('is-clamped');
         btn.hidden = false;
         btn.addEventListener('click', function(){
@@ -714,6 +750,11 @@
       { "type": "text", "id": "formula_sub", "label": "Sous-titre", "default": "Formulé pour être assimilé, pas seulement avalé." },
       { "type": "image_picker", "id": "formula_image", "label": "Visuel au centre", "info": "À défaut, le visuel principal du produit, posé dans le disque central." },
       { "type": "url", "id": "formula_link", "label": "Lien « Voir tous les ingrédients »" },
+      { "type": "header", "content": "Provenance", "info": "Bandeau fin avant les avis. Chaque produit peut préciser ses étapes dans ses métachamps « Provenance — matières premières », « — mise en flacon » et « — stockage et expédition » ; à défaut, les valeurs communes ci-dessous. Une étape vide n'est pas affichée." },
+      { "type": "text", "id": "prov_title", "label": "Titre", "default": "Provenance" },
+      { "type": "text", "id": "prov_formulation", "label": "Formulation (commune)", "default": "En Provence" },
+      { "type": "text", "id": "prov_fabrication", "label": "Fabrication et mise en flacon (commune)", "default": "En France" },
+      { "type": "text", "id": "prov_stockage", "label": "Stockage et expédition (commune)", "info": "Par exemple : « Entrepôt à Aix-en-Provence, expédition sous 24 h ». Laissez vide tant que ce n'est pas défini." },
       { "type": "header", "content": "Livraison" },
       { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
       { "type": "header", "content": "Avis clients" },

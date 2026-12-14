@@ -62,12 +62,12 @@
 
   <section class="nat-orb nat-bleed" data-orb>
     <div class="nat-orb__head">
-      <p class="nat-orb__eyebrow">{{ f_product.metafields.custom.formule_dose | default: f_dose | default: 'Par prise' }}</p>
       <h2 class="nat-orb__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
       {%- if f_sub != blank -%}<p class="nat-orb__sub">{{ f_sub }}</p>{%- endif -%}
     </div>
 
     <div class="nat-orb__stage">
+      <p class="nat-orb__per">{{ f_product.metafields.custom.formule_dose | default: f_dose | default: 'Par prise' | strip }}</p>
       <svg class="nat-orb__lines" aria-hidden="true"></svg>
       <div class="nat-orb__core">
         <span class="nat-orb__ring nat-orb__ring--1" aria-hidden="true"><i></i></span>
