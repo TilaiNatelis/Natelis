@@ -16,6 +16,7 @@
 <section class="nat-qual">
   {%- if section.settings.show_press and avis.size > 0 -%}
     <div class="nat-press" id="NatPress-{{ section.id }}" data-interval="{{ section.settings.press_interval | default: 6 }}">
+      {%- if section.settings.press_title != blank -%}<h2 class="nat-press__title">{{ section.settings.press_title }}</h2>{%- endif -%}
       <div class="nat-press__quotes">
         {%- for block in avis -%}
           <blockquote class="nat-press__quote" id="NatPressQ-{{ block.id }}" role="tabpanel"{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
@@ -23,7 +24,7 @@
           </blockquote>
         {%- endfor -%}
       </div>
-      <div class="nat-press__sources" role="tablist" aria-label="Ils parlent de nous">
+      <div class="nat-press__sources" role="tablist" aria-label="{{ section.settings.press_title | default: 'Ils parlent de nous' | escape }}">
         {%- for block in avis -%}
           <button type="button" class="nat-press__src{% if forloop.first %} is-active{% endif %}" role="tab"
                   aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="NatPressQ-{{ block.id }}"
@@ -123,6 +124,7 @@
     ,
     { "type": "header", "content": "Bandeau d'avis (médias, marques)", "info": "Un bloc « Avis » par citation. Les avis fournis avec le thème sont des exemples : remplacez-les par des citations réelles, avec l'accord de leur auteur, avant la mise en ligne." },
     { "type": "checkbox", "id": "show_press", "label": "Afficher le bandeau d'avis", "default": true },
+    { "type": "text", "id": "press_title", "label": "Titre du bandeau", "info": "Par exemple : L'avis des professionnels. Laissez vide pour ne pas afficher de titre." },
     { "type": "range", "id": "press_interval", "label": "Défilement automatique", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
     { "type": "header", "content": "Bloc qualité" },
     { "type": "text", "id": "title", "label": "Titre", "default": "Ce qui fait la différence" },
@@ -134,7 +136,7 @@
       "type": "avis", "name": "Avis (bandeau)",
       "settings": [
         { "type": "textarea", "id": "quote", "label": "Citation", "info": "Sans guillemets : ils sont ajoutés automatiquement." },
-        { "type": "text", "id": "source", "label": "Source (média, marque)", "info": "Affichée en capitales si aucun logo n'est choisi." },
+        { "type": "text", "id": "source", "label": "Source (profession, ville, média, marque)", "info": "Affichée en capitales si aucun logo n'est choisi." },
         { "type": "image_picker", "id": "logo", "label": "Logo de la source (facultatif)", "info": "Affiché en blanc sur le fond sombre. PNG ou SVG détouré." }
       ]
     },
