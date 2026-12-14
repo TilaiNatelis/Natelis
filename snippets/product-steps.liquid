@@ -1,42 +1,45 @@
 {%- comment -%}
-  « Le rythme de votre cure » — bande pleine largeur, une frise horizontale
-  (verticale sur téléphone) qui se trace quand elle arrive à l'écran.
-  Une étape par ligne, au format :   titre | délai | phrase explicative
-  Le produit peut définir ses propres étapes via le métachamp custom.rythme ;
-  sinon on retombe sur le rythme de cure générique de la marque (paramètre
-  steps_fallback), qui ne comporte aucune allégation propre au produit.
-  Paramètres : steps_product, steps_title, steps_fallback, steps_note
+  « Le rythme de votre cure » — sur le modèle d'Onatera : pour chaque étape un
+  pictogramme, un nom, une pastille de délai et une phrase courte ; une frise
+  en bas, qui s'allume étape après étape quand le bloc arrive à l'écran.
+  Une étape par ligne :   titre | délai | phrase
+  Le produit peut définir ses étapes via le métachamp custom.rythme ; sinon le
+  rythme générique de la section (paramètre steps_fallback).
+  Paramètres : steps_product, steps_title, steps_fallback
 {%- endcomment -%}
 {%- assign st_raw = steps_product.metafields.custom.rythme | default: steps_fallback -%}
 {%- if st_raw != blank -%}
   {%- assign st_lines = st_raw | newline_to_br | split: '<br />' -%}
   {%- assign st_n = 0 -%}
   {%- for line in st_lines -%}{%- assign l = line | strip -%}{%- if l != blank -%}{%- assign st_n = st_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-  <section class="nat-rt nat-bleed" style="--n:{{ st_n }};">
-    <div class="nat-rt__in">
-      <div class="nat-rt__head">
-        <div>
-          <p class="nat-rt__eyebrow">Votre cure, étape par étape</p>
-          <h2 class="nat-rt__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
-        </div>
-        {%- if steps_note != blank -%}<p class="nat-rt__note">{{ steps_note }}</p>{%- endif -%}
-      </div>
-      <ol class="nat-rt__track">
-        <li class="nat-rt__rail" aria-hidden="true"><span class="nat-rt__fill"></span></li>
+  <section class="nat-cr nat-bleed" style="--n:{{ st_n }};" data-cr>
+    <div class="nat-cr__in">
+      <h2 class="nat-cr__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
+      <ol class="nat-cr__track">
         {%- assign st_i = 0 -%}
         {%- for line in st_lines -%}
           {%- assign l = line | strip -%}
           {%- if l != blank -%}
             {%- assign parts = l | split: '|' -%}
-            <li class="nat-rt__step" style="--i:{{ st_i }};">
-              <span class="nat-rt__dot">{% if st_i < 9 %}0{% endif %}{{ st_i | plus: 1 }}</span>
-              {%- if parts[1] != blank -%}<p class="nat-rt__when">{{ parts[1] | strip }}</p>{%- endif -%}
-              <h3 class="nat-rt__name">{{ parts[0] | strip }}</h3>
-              {%- if parts[2] != blank -%}<p class="nat-rt__text">{{ parts[2] | strip }}</p>{%- endif -%}
+            {%- assign ico = st_i | modulo: 4 -%}
+            <li class="nat-cr__step" style="--i:{{ st_i }};">
+              <span class="nat-cr__icon" aria-hidden="true">
+                {%- case ico -%}
+                  {%- when 0 -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8.6 9 6 4.5 6c0 4.4 3 7 7.5 7Z"/><path d="M12 15.5c0-4 2.7-6.5 7-6.5 0 4-2.7 6.5-7 6.5Z"/></svg>
+                  {%- when 1 -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/><path d="M7.5 12h2.2l1.3-2.4 2 4.6 1.3-2.2h2.2"/></svg>
+                  {%- when 2 -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.6c0 4.4 3 8 7 9.6 4-1.6 7-5.2 7-9.6V5.8L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+                  {%- else -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+                {%- endcase -%}
+              </span>
+              <h3 class="nat-cr__name">{{ parts[0] | strip }}</h3>
+              {%- if parts[1] != blank -%}<span class="nat-cr__when">{{ parts[1] | strip }}</span>{%- endif -%}
+              {%- if parts[2] != blank -%}<p class="nat-cr__text">{{ parts[2] | strip }}</p>{%- endif -%}
+              <span class="nat-cr__dot" aria-hidden="true"></span>
             </li>
             {%- assign st_i = st_i | plus: 1 -%}
           {%- endif -%}
         {%- endfor -%}
+        <li class="nat-cr__line" aria-hidden="true"><span class="nat-cr__fill"></span></li>
       </ol>
     </div>
   </section>

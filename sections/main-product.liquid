@@ -333,8 +333,7 @@
   {%- comment -%} ---------- rythme de la cure : pleine largeur, juste avant la composition ---------- {%- endcomment -%}
   {%- render 'product-steps', steps_product: p,
         steps_title: section.settings.steps_title,
-        steps_fallback: section.settings.steps_default,
-        steps_note: section.settings.steps_note -%}
+        steps_fallback: section.settings.steps_default -%}
 
   {%- comment -%} ---------- ce que contient chaque prise : pleine largeur ---------- {%- endcomment -%}
   {%- render 'product-formula', f_product: p,
@@ -369,9 +368,7 @@
   <section class="nat-pv nat-bleed" id="NatProvenance-{{ section.id }}">
     <div class="nat-pv__in">
       <div class="nat-pv__head">
-        <p class="nat-pv__eyebrow">Traçabilité</p>
         <h2 class="nat-pv__title">{{ section.settings.prov_title | default: 'Provenance' }}</h2>
-        <p class="nat-pv__lead">Le parcours de votre cure, de la matière première jusqu'à chez vous.</p>
       </div>
       <div class="nat-pv__body">
         <ol class="nat-pv__steps">
@@ -399,7 +396,6 @@
   {%- endcomment -%}
   <section class="nat-rv" id="NatReviews-{{ section.id }}">
     <div class="nat-rv__head">
-      <p class="nat-section-head__eyebrow">Avis clients</p>
       <h2 class="nat-h2">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
     </div>
     <div class="nat-rv__grid">
@@ -521,18 +517,63 @@
       });
     });
 
-    // Description : l'accroche seule, la suite se déplie (tout tient dans l'écran jusqu'au bouton).
-    document.querySelectorAll('[data-desc]').forEach(function(d){
-      var btn = d.parentNode.querySelector('[data-desc-more]');
-      if(d.children.length > 1 && btn){
-        d.classList.add('is-clamped');
-        btn.hidden = false;
-        btn.addEventListener('click', function(){
-          var open = d.classList.toggle('is-clamped') === false;
-          btn.textContent = open ? 'Réduire' : 'Lire la suite';
-        });
-      }
-    });
+    // Haut de fiche : tout tient dans l'écran et s'arrête pile à la date de
+    // livraison. Description trop longue : elle est coupée à la ligne près
+    // (« Lire la suite ») ; trop courte : l'espace restant est réparti entre
+    // les blocs, comme sur la référence.
+    var info = document.querySelector('.nat-np__info');
+    if(info){
+      var desc = info.querySelector('[data-desc]');
+      var more = info.querySelector('[data-desc-more]');
+      var stop = info.querySelector('.nat-np__ship') || info.querySelector('.nat-np__cta');
+      var gaps = [info.querySelector('.nat-np__chips'), info.querySelector('.nat-np__cols'), info.querySelector('.nat-np__price')].filter(Boolean);
+      var weights = gaps.length === 3 ? [.45, .2, .35] : gaps.map(function(){ return 1 / gaps.length; });
+      var fit = function(){
+        if(!desc || !stop) return;
+        gaps.forEach(function(g){ g.style.marginTop = ''; });
+        if(desc.dataset.open === '1') return;
+        desc.classList.remove('is-clamped');
+        if(more) more.hidden = true;
+        if(window.innerWidth < 901) return;
+        var target = window.innerHeight - 18;
+        var bottom = function(){ return stop.getBoundingClientRect().bottom + window.scrollY; };
+        var excess = bottom() - target;
+        if(excess > 0){
+          var lh = parseFloat(getComputedStyle(desc).lineHeight) || 22;
+          if(more) more.hidden = false;
+          desc.classList.add('is-clamped');
+          var n = Math.max(1, Math.floor((desc.scrollHeight - excess) / lh));
+          desc.style.setProperty('--lines', n);
+          while(bottom() > target && n > 1){ n--; desc.style.setProperty('--lines', n); }
+          while(n < 40){
+            desc.style.setProperty('--lines', n + 1);
+            if(bottom() > target || desc.scrollHeight <= desc.clientHeight){ break; }
+            n++;
+          }
+          desc.style.setProperty('--lines', n);
+          excess = bottom() - target;
+        }
+        if(excess < 0){
+          var extra = -excess;
+          gaps.forEach(function(g, i){
+            var cur = parseFloat(getComputedStyle(g).marginTop) || 0;
+            g.style.marginTop = (cur + extra * weights[i]) + 'px';
+          });
+        }
+      };
+      if(more) more.addEventListener('click', function(){
+        var open = desc.dataset.open !== '1';
+        desc.dataset.open = open ? '1' : '0';
+        desc.classList.toggle('is-clamped', !open);
+        more.textContent = open ? 'Réduire' : 'Lire la suite';
+        if(!open) fit();
+      });
+      fit();
+      var ft;
+      window.addEventListener('resize', function(){ clearTimeout(ft); ft = setTimeout(fit, 150); });
+      window.addEventListener('load', fit);
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
 
     // ---- galerie : vignettes, glisser du doigt, visionneuse ----
     var gal = document.getElementById('NatGal-{{ section.id }}');
@@ -629,21 +670,14 @@
         d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' }) + '</strong>';
     });
 
-    // Rythme de la cure : la frise se trace quand elle arrive à l'écran.
-    document.querySelectorAll('.nat-rt').forEach(function(rt){
+    // Rythme de la cure : les étapes s'allument l'une après l'autre, la frise se trace.
+    document.querySelectorAll('[data-cr]').forEach(function(cr){
       if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      rt.classList.add('is-armed');
+      cr.classList.add('is-armed');
       var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ rt.classList.add('is-in'); io.disconnect(); } });
-      }, { threshold: .35 });
-      io.observe(rt);
-    });
-    document.querySelectorAll('.nat-rt').forEach(function(rt){
-      if(!rt.classList.contains('is-armed')){ rt.classList.add('is-done'); return; }
-      var n = parseInt(getComputedStyle(rt).getPropertyValue('--n'), 10) || 3;
-      var wait = setInterval(function(){
-        if(rt.classList.contains('is-in')){ clearInterval(wait); setTimeout(function(){ rt.classList.add('is-done'); }, n * 900 + 700); }
-      }, 200);
+        es.forEach(function(e){ if(e.isIntersecting){ cr.classList.add('is-in'); io.disconnect(); } });
+      }, { threshold: .4 });
+      io.observe(cr);
     });
 
     // Ce que contient chaque prise : étiquettes en orbite autour du disque,
@@ -744,7 +778,6 @@
       { "type": "header", "content": "Rythme de la cure", "info": "Une étape par ligne : titre | délai | phrase. Un produit peut définir son propre rythme via le métachamp « Rythme »." },
       { "type": "text", "id": "steps_title", "label": "Titre", "default": "Le rythme de votre cure" },
       { "type": "textarea", "id": "steps_default", "label": "Étapes par défaut", "default": "Les premiers jours | Semaine 1 | La cure s'installe. C'est la régularité de la prise, à heure fixe, qui compte le plus à ce stade.\nLes premiers ressentis | Semaines 2 à 4 | C'est en général la période où les premiers effets se font sentir, progressivement et variablement selon les personnes.\nLa cure complète | 1 à 3 mois | La durée que nous recommandons pour l'ensemble de nos cures, avant de faire le point sur vos besoins." },
-      { "type": "textarea", "id": "steps_note", "label": "Mention sous les étapes", "default": "Ces repères décrivent le déroulé d'une cure et non un effet garanti : les ressentis varient d'une personne à l'autre." },
       { "type": "header", "content": "Ce que contient chaque prise", "info": "Plein écran : le produit au centre, ses actifs autour. Ils se saisissent produit par produit dans le métachamp « formule », une ligne par actif : nom | dose | apport de référence. S'il y a moins de quatre actifs, les arguments courts du métachamp « formule_points » complètent l'orbite." },
       { "type": "text", "id": "formula_title", "label": "Titre", "default": "Ce que contient chaque prise" },
       { "type": "text", "id": "formula_sub", "label": "Sous-titre", "default": "Formulé pour être assimilé, pas seulement avalé." },
