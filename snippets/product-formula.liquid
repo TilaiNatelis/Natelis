@@ -1,15 +1,15 @@
 {%- comment -%}
-  « Ce que contient chaque prise » — bande sombre pleine largeur, visuel à gauche, tableau des
-  actifs à droite, puis une ligne d'arguments courts.
+  « Ce que contient chaque prise » — plein écran. Le produit au centre, dans
+  un disque, et ses actifs qui gravitent autour, reliés au disque par un trait
+  fin (tracé en JavaScript d'après la position réelle de chaque étiquette).
 
-  Le contenu vient du métachamp produit « formule » (custom.formule), une ligne
-  par actif :   nom | dose | apport de référence
-  L'apport de référence est facultatif ; s'il est absent la colonne reste vide.
-  Exemple :     Acérola bio | 500 mg | 625% AR
-
-  Les arguments courts viennent du métachamp « formule_points », séparés par
-  des barres verticales.  La bande ne s'affiche pas si le métachamp est vide :
-  on ne fabrique jamais de composition par défaut.
+  Les actifs viennent du métachamp « formule » (custom.formule), une ligne par
+  actif :   nom | dose | apport de référence
+  Une ligne qui commence par « — » (« — soit 1 500 UI ») complète l'actif du
+  dessus. S'il y a moins de quatre actifs, les arguments courts du métachamp
+  « formule_points » (séparés par des barres) complètent l'orbite. Six
+  étiquettes au plus. La bande ne s'affiche pas si le métachamp est vide : on
+  ne fabrique jamais de composition par défaut.
 
   Paramètres : f_product, f_title, f_sub, f_image, f_dose, f_link
 {%- endcomment -%}
@@ -17,47 +17,71 @@
 {%- if f_raw != blank -%}
   {%- assign f_lines = f_raw | strip | newline_to_br | split: '<br />' -%}
   {%- if f_image != blank -%}
-    {%- assign f_src = f_image | image_url: width: 1600 -%}
-  {%- elsif f_product.images.size > 1 -%}
-    {%- assign f_src = f_product.images[1] | image_url: width: 1600 -%}
+    {%- assign f_src = f_image | image_url: width: 1200 -%}
   {%- elsif f_product.featured_image != blank -%}
-    {%- assign f_src = f_product.featured_image | image_url: width: 1600 -%}
+    {%- assign f_src = f_product.featured_image | image_url: width: 1200 -%}
   {%- endif -%}
 
-  <section class="nat-formula nat-bleed">
-    <div class="nat-formula__media"{% if f_src %} style="background-image:url('{{ f_src }}');"{% endif %}></div>
-    <div class="nat-formula__body"><div class="nat-formula__in">
-      <h2 class="nat-formula__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
-      {%- if f_sub != blank -%}<p class="nat-formula__sub">{{ f_sub }}</p>{%- endif -%}
-
-      <div class="nat-formula__head">
-        <span>{{ f_product.metafields.custom.formule_dose | default: f_dose | default: 'Par prise' }}</span>
-        {%- if f_link != blank -%}<a class="nat-formula__all" href="{{ f_link }}">Voir tous les ingrédients →</a>{%- endif -%}
-      </div>
-
-      <ul class="nat-formula__list">
-        {%- for line in f_lines -%}
-          {%- assign cells = line | strip_html | strip | split: '|' -%}
-          {%- if cells.size > 0 and cells[0] != blank -%}
-            <li class="nat-formula__row">
-              <span class="nat-formula__name">{{ cells[0] | strip }}</span>
-              {%- if cells[2] != blank -%}<span class="nat-formula__ar">{{ cells[2] | strip }}</span>{%- endif -%}
-              {%- if cells[1] != blank -%}<span class="nat-formula__dose">{{ cells[1] | strip }}</span>{%- endif -%}
-            </li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
-
-      {%- assign f_points = f_product.metafields.custom.formule_points -%}
-      {%- if f_points != blank -%}
-        <ul class="nat-formula__points">
-          {%- assign pts = f_points | split: '|' -%}
-          {%- for pt in pts -%}
-            {%- assign pt_t = pt | strip -%}
-            {%- if pt_t != blank -%}<li>{{ pt_t }}</li>{%- endif -%}
-          {%- endfor -%}
-        </ul>
+  {%- comment -%} étiquettes : actifs (avec leur ligne « — » éventuelle), puis arguments courts {%- endcomment -%}
+  {%- capture orb_items -%}
+    {%- assign n_items = 0 -%}
+    {%- assign open = false -%}
+    {%- for line in f_lines -%}
+      {%- assign cells = line | strip_html | strip | split: '|' -%}
+      {%- if cells.size == 0 or cells[0] == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign c_name = cells[0] | strip -%}
+      {%- assign c_dose = cells[1] | strip -%}
+      {%- assign c_ar = cells[2] | strip -%}
+      {%- assign c_first = c_name | slice: 0 -%}
+      {%- if c_first == '—' -%}
+        {%- if open -%}<span class="nat-orb__more">{{ c_name }} {{ c_dose }}{% if c_ar != blank %} · {{ c_ar }}{% endif %}</span>{%- endif -%}
+        {%- continue -%}
       {%- endif -%}
-    </div></div>
+      {%- if n_items >= 6 -%}{%- break -%}{%- endif -%}
+      {%- if open -%}</div></div>{%- endif -%}
+      {%- assign n_items = n_items | plus: 1 -%}
+      <div class="nat-orb__item" style="--k:{{ n_items }};"><span class="nat-orb__frame" aria-hidden="true"></span><div class="nat-orb__txt">
+        {%- if c_dose != blank -%}<span class="nat-orb__dose">{{ c_dose }}</span>{%- endif -%}
+        <span class="nat-orb__name">{{ c_name }}</span>
+        {%- if c_ar != blank -%}<span class="nat-orb__ar">{{ c_ar }}</span>{%- endif -%}
+      {%- assign open = true -%}
+    {%- endfor -%}
+    {%- if open -%}</div></div>{%- endif -%}
+    {%- assign f_points = f_product.metafields.custom.formule_points -%}
+    {%- if n_items < 4 and f_points != blank -%}
+      {%- assign pts = f_points | split: '|' -%}
+      {%- for pt in pts -%}
+        {%- assign pt_t = pt | strip -%}
+        {%- if pt_t == blank -%}{%- continue -%}{%- endif -%}
+        {%- if n_items >= 6 -%}{%- break -%}{%- endif -%}
+        {%- assign n_items = n_items | plus: 1 -%}
+        <div class="nat-orb__item nat-orb__item--pt" style="--k:{{ n_items }};"><span class="nat-orb__frame" aria-hidden="true"></span><div class="nat-orb__txt"><span class="nat-orb__name">{{ pt_t }}</span></div></div>
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  <section class="nat-orb nat-bleed" data-orb>
+    <div class="nat-orb__head">
+      <p class="nat-orb__eyebrow">{{ f_product.metafields.custom.formule_dose | default: f_dose | default: 'Par prise' }}</p>
+      <h2 class="nat-orb__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
+      {%- if f_sub != blank -%}<p class="nat-orb__sub">{{ f_sub }}</p>{%- endif -%}
+    </div>
+
+    <div class="nat-orb__stage">
+      <svg class="nat-orb__lines" aria-hidden="true"></svg>
+      <div class="nat-orb__core">
+        <span class="nat-orb__ring nat-orb__ring--1" aria-hidden="true"><i></i></span>
+        <span class="nat-orb__ring nat-orb__ring--2" aria-hidden="true"><i></i></span>
+        <div class="nat-orb__disc">
+          {%- if f_src -%}<img src="{{ f_src }}" alt="{{ f_product.featured_image.alt | default: f_product.title | escape }}" loading="lazy" width="1200" height="1200">{%- endif -%}
+        </div>
+      </div>
+      <div class="nat-orb__items">{{ orb_items }}</div>
+    </div>
+
+    <div class="nat-orb__foot">
+      <span>VNR : valeurs nutritionnelles de référence</span>
+      {%- if f_link != blank -%}<a class="nat-orb__all" href="{{ f_link }}">Voir tous les ingrédients →</a>{%- endif -%}
+    </div>
   </section>
 {%- endif -%}

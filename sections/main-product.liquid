@@ -16,13 +16,7 @@
 {%- assign units = p.metafields.custom.units -%}
 
 <div class="nat-pdp-wrap">
-  <div style="font-size:12.5px;color:#9a8b6c;margin-bottom:26px;">
-    <a href="{{ routes.root_url }}">Accueil</a> ·
-    <a href="{{ routes.all_products_collection_url }}">Produits</a> ·
-    <span style="color:var(--green-deep);">{{ p.title }}</span>
-  </div>
-
-  <div class="nat-pdp nat-np">
+  <div class="nat-pdp nat-np nat-bleed">
 
     {%- comment -%}
       ---------- galerie ----------
@@ -66,9 +60,9 @@
 
     {%- comment -%}
       ---------- colonne d'achat ----------
-      Ordre : titre et note, description, formats (prix, conditionnement,
-      durée), principaux actifs et bienfaits, prix, particularités, bouton,
-      date de livraison, puis les volets d'information.
+      Même placement que Nécessaire : titre et note sur une ligne, description,
+      particularités, principaux actifs | bienfaits, prix, formats côte à côte,
+      bouton, date de livraison ; puis les volets d'information.
     {%- endcomment -%}
     {%- assign jm = p.metafields.judgeme.review_widget_data.value -%}
     {%- assign rv_count = jm.number_of_reviews | default: 0 | plus: 0 -%}
@@ -76,14 +70,16 @@
     {%- assign cur_v = p.selected_or_first_available_variant -%}
 
     <div class="nat-pdp__buycol nat-np__info">
+      <nav class="nat-np__crumbs" aria-label="Fil d'Ariane">
+        <a href="{{ routes.root_url }}">Accueil</a> · <a href="{{ routes.all_products_collection_url }}">Produits</a>
+      </nav>
       <div class="nat-np__top">
-        <p class="nat-np__eyebrow">{{ sub }}</p>
+        <h1 class="nat-np__title">{{ p.title }}{%- if sub != blank -%}<span class="nat-np__sub">{{ sub }}</span>{%- endif -%}</h1>
         <a class="nat-np__rating" href="#NatReviews-{{ section.id }}">
           {%- render 'nat-stars', r: rv_avg -%}
           <span>{% if rv_count > 0 %}{{ rv_count }} avis{% else %}Donner mon avis{% endif %}</span>
         </a>
       </div>
-      <h1 class="nat-np__title">{{ p.title }}</h1>
 
       <div class="nat-np__desc nat-pdp__desc">{%- if p.description != blank -%}{{ p.description }}{%- else -%}<p>Une formule pure et concentrée, pensée pour s’intégrer simplement à votre rituel quotidien.</p>{%- endif -%}</div>
       {%- assign usage = p.metafields.custom.usage -%}
@@ -92,36 +88,43 @@
       {%- form 'product', p, class: 'nat-np__form' -%}
         <span id="NatBuy-{{ section.id }}"></span>
         {%- comment -%}
-          Formats : deux cases au plus, chacune avec le conditionnement, la durée
-          de cure et le prix. Choisir une case recharge la page sur la variante ;
-          rien n'est ajouté au panier.
+          Particularités : métachamp produit « engagements » (une par ligne :
+          TRAACS®, Friend of the Sea, Actif breveté…), puis ce qui se déduit des
+          données du produit (Fabriqué en France, Bio, Vegan, forme liposomale
+          ou chélatée), puis les engagements communs réglés dans la section.
+          Jamais d'allégation inventée : seules les données saisies s'affichent.
         {%- endcomment -%}
-        {%- assign only_one = false -%}
-        {%- if p.variants.size == 1 -%}{%- assign only_one = true -%}{%- endif -%}
-        <div class="nat-vars{% if only_one %} nat-vars--single{% endif %}">
-          {%- for variant in p.variants -%}
-            {%- assign v_label = variant.title -%}
-            {%- if v_label == 'Default Title' or v_label == blank -%}
-              {%- assign v_label = p.metafields.custom.format | default: units -%}
-            {%- endif -%}
-            {%- assign v_duree = variant.metafields.custom.duree | default: p.metafields.custom.duree -%}
-            <label class="nat-var{% if variant == cur_v %} is-selected{% endif %}{% unless variant.available %} nat-var--soldout{% endunless %}">
-              <input type="radio" name="id" value="{{ variant.id }}"
-                     {% if variant == cur_v %}checked{% endif %}
-                     {% unless only_one %}data-variant-url="{{ p.url }}?variant={{ variant.id }}"{% endunless %}>
-              <span class="nat-var__text">
-                <span class="nat-var__title">
-                  {%- if v_label != blank -%}<span class="nat-var__fmt">{{ v_label }}</span>{%- endif -%}
-                  {%- if v_duree != blank -%}<span class="nat-var__duree">{{ v_duree }}</span>{%- endif -%}
-                </span>
-                <span class="nat-var__price">{{ variant.price | money }}
-                  {%- if variant.compare_at_price > variant.price -%}<s class="nat-var__was">{{ variant.compare_at_price | money }}</s>{%- endif -%}
-                </span>
-              </span>
-              {%- unless only_one -%}<span class="nat-var__mark" aria-hidden="true"></span>{%- endunless -%}
-            </label>
+        {%- assign eng = p.metafields.custom.engagements -%}
+        {%- if eng.type contains 'list' -%}
+          {%- assign lbl_prod = eng.value | join: '|' -%}
+        {%- else -%}
+          {%- assign lbl_prod = eng.value | newline_to_br | replace: '<br />', '|' -%}
+        {%- endif -%}
+        {%- assign lbl_auto = '' -%}
+        {%- assign ing_k = p.metafields.custom.ingredients.value | downcase -%}
+        {%- if p.metafields.custom.provenance_fabrication.value contains 'France' -%}{%- assign lbl_auto = lbl_auto | append: '|Fabriqué en France' -%}{%- endif -%}
+        {%- if p.tags contains 'Bio' -%}{%- assign lbl_auto = lbl_auto | append: '|Bio' -%}{%- endif -%}
+        {%- if p.tags contains 'Vegan' -%}{%- assign lbl_auto = lbl_auto | append: '|Vegan' -%}{%- endif -%}
+        {%- if p.tags contains 'Liposomale' -%}{%- assign lbl_auto = lbl_auto | append: '|Forme liposomale' -%}{%- endif -%}
+        {%- if ing_k contains 'chélaté' -%}{%- assign lbl_auto = lbl_auto | append: '|Forme chélatée' -%}{%- endif -%}
+        {%- if ing_k contains 'cartidyss' -%}{%- assign lbl_auto = lbl_auto | append: '|Cartidyss®' -%}{%- endif -%}
+        {%- assign lbl_common = section.settings.engagements | newline_to_br | replace: '<br />', '|' -%}
+        {%- assign lbl_all = lbl_prod | append: '|' | append: lbl_auto | append: '|' | append: lbl_common | split: '|' -%}
+        {%- assign seen = '|' -%}
+        {%- capture lbl_html -%}
+          {%- for it in lbl_all -%}
+            {%- assign t = it | strip -%}
+            {%- if t == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign key = t | downcase | prepend: '|' | append: '|' -%}
+            {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+            {%- assign seen = seen | append: key -%}
+            {%- assign lk = t | downcase -%}
+            <li class="nat-np__chip">{%- render 'nat-label-icon', k: lk, s: 16 -%}<span>{{ t }}</span></li>
           {%- endfor -%}
-        </div>
+        {%- endcapture -%}
+        {%- if lbl_html != blank -%}
+          <ul class="nat-np__chips" aria-label="Particularités">{{ lbl_html }}</ul>
+        {%- endif -%}
 
         {%- comment -%}
           Principaux actifs (métachamp « formule » : nom | dose | apport) et
@@ -190,47 +193,41 @@
           <span class="nat-np__qty">{{ cur_label }}{% if cur_duree != blank %} · cure de {{ cur_duree }}{% endif %}</span>
         </p>
 
+        <div class="nat-np__fmt">
+          <h2 class="nat-np__label nat-np__label--plain">Format</h2>
         {%- comment -%}
-          Particularités : métachamp produit « engagements » (une par ligne :
-          TRAACS®, Friend of the Sea, Actif breveté…), puis ce qui se déduit des
-          données du produit (Fabriqué en France, Bio, Vegan, forme liposomale
-          ou chélatée), puis les engagements communs réglés dans la section.
-          Jamais d'allégation inventée : seules les données saisies s'affichent.
+          Formats : deux cases au plus, chacune avec le conditionnement, la durée
+          de cure et le prix. Choisir une case recharge la page sur la variante ;
+          rien n'est ajouté au panier.
         {%- endcomment -%}
-        {%- assign eng = p.metafields.custom.engagements -%}
-        {%- if eng.type contains 'list' -%}
-          {%- assign lbl_prod = eng.value | join: '|' -%}
-        {%- else -%}
-          {%- assign lbl_prod = eng.value | newline_to_br | replace: '<br />', '|' -%}
-        {%- endif -%}
-        {%- assign lbl_auto = '' -%}
-        {%- assign ing_k = p.metafields.custom.ingredients.value | downcase -%}
-        {%- if p.metafields.custom.provenance_fabrication.value contains 'France' -%}{%- assign lbl_auto = lbl_auto | append: '|Fabriqué en France' -%}{%- endif -%}
-        {%- if p.tags contains 'Bio' -%}{%- assign lbl_auto = lbl_auto | append: '|Bio' -%}{%- endif -%}
-        {%- if p.tags contains 'Vegan' -%}{%- assign lbl_auto = lbl_auto | append: '|Vegan' -%}{%- endif -%}
-        {%- if p.tags contains 'Liposomale' -%}{%- assign lbl_auto = lbl_auto | append: '|Forme liposomale' -%}{%- endif -%}
-        {%- if ing_k contains 'chélaté' -%}{%- assign lbl_auto = lbl_auto | append: '|Forme chélatée' -%}{%- endif -%}
-        {%- if ing_k contains 'cartidyss' -%}{%- assign lbl_auto = lbl_auto | append: '|Cartidyss®' -%}{%- endif -%}
-        {%- assign lbl_common = section.settings.engagements | newline_to_br | replace: '<br />', '|' -%}
-        {%- assign lbl_all = lbl_prod | append: '|' | append: lbl_auto | append: '|' | append: lbl_common | split: '|' -%}
-        {%- assign seen = '|' -%}
-        {%- capture lbl_html -%}
-          {%- for it in lbl_all -%}
-            {%- assign t = it | strip -%}
-            {%- if t == blank -%}{%- continue -%}{%- endif -%}
-            {%- assign key = t | downcase | prepend: '|' | append: '|' -%}
-            {%- if seen contains key -%}{%- continue -%}{%- endif -%}
-            {%- assign seen = seen | append: key -%}
-            {%- assign lk = t | downcase -%}
-            <li class="nat-np__chip">{%- render 'nat-label-icon', k: lk, s: 16 -%}<span>{{ t }}</span></li>
+        {%- assign only_one = false -%}
+        {%- if p.variants.size == 1 -%}{%- assign only_one = true -%}{%- endif -%}
+        <div class="nat-vars{% if only_one %} nat-vars--single{% endif %}">
+          {%- for variant in p.variants -%}
+            {%- assign v_label = variant.title -%}
+            {%- if v_label == 'Default Title' or v_label == blank -%}
+              {%- assign v_label = p.metafields.custom.format | default: units -%}
+            {%- endif -%}
+            {%- assign v_duree = variant.metafields.custom.duree | default: p.metafields.custom.duree -%}
+            <label class="nat-var{% if variant == cur_v %} is-selected{% endif %}{% unless variant.available %} nat-var--soldout{% endunless %}">
+              <input type="radio" name="id" value="{{ variant.id }}"
+                     {% if variant == cur_v %}checked{% endif %}
+                     {% unless only_one %}data-variant-url="{{ p.url }}?variant={{ variant.id }}"{% endunless %}>
+              <span class="nat-var__text">
+                <span class="nat-var__title">
+                  {%- if v_label != blank -%}<span class="nat-var__fmt">{{ v_label }}</span>{%- endif -%}
+                  {%- if v_duree != blank -%}<span class="nat-var__duree">{{ v_duree }}</span>{%- endif -%}
+                </span>
+                <span class="nat-var__price">{{ variant.price | money }}
+                  {%- if variant.compare_at_price > variant.price -%}<s class="nat-var__was">{{ variant.compare_at_price | money }}</s>{%- endif -%}
+                </span>
+              </span>
+              {%- unless only_one -%}<span class="nat-var__mark" aria-hidden="true"></span>{%- endunless -%}
+            </label>
           {%- endfor -%}
-        {%- endcapture -%}
-        {%- if lbl_html != blank -%}
-          <div class="nat-np__chips-wrap">
-            <h2 class="nat-np__label nat-np__label--plain">Particularités</h2>
-            <ul class="nat-np__chips">{{ lbl_html }}</ul>
-          </div>
-        {%- endif -%}
+        </div>
+        </div>
+
 
         <input type="hidden" name="quantity" value="1">
         <button type="submit" class="nat-pdp__cta nat-np__cta"{% unless cur_v.available %} disabled{% endunless %}>
@@ -418,13 +415,14 @@
             <p>Les bienfaits s'installent progressivement : comptez en général 2 à 4 semaines de prise régulière. Les ressentis varient d'une personne à l'autre.</p></div></details>
           <details class="nat-pfaq__item"><summary>Peut-on l'associer à d'autres compléments ?</summary><div class="nat-pfaq__answer">
             <p>Oui : un actif principal et un ou deux de soutien suffisent. Notre outil « Ma cure » compose pour vous une routine équilibrée.</p></div></details>
-          <details class="nat-pfaq__item"><summary>Où sont fabriqués vos compléments ?</summary><div class="nat-pfaq__answer">
+          <details class="nat-pfaq__item is-extra" hidden><summary>Où sont fabriqués vos compléments ?</summary><div class="nat-pfaq__answer">
             <p>Nos formules sont développées et fabriquées en France, à partir d'actifs d'origine naturelle et sans additifs controversés.</p></div></details>
-          <details class="nat-pfaq__item"><summary>À qui s'adressent-ils ?</summary><div class="nat-pfaq__answer">
+          <details class="nat-pfaq__item is-extra" hidden><summary>À qui s'adressent-ils ?</summary><div class="nat-pfaq__answer">
             <p>À toute personne adulte souhaitant soutenir son bien-être. Déconseillé aux femmes enceintes ou allaitantes sans avis médical ; en cas de traitement, demandez conseil à un professionnel de santé.</p></div></details>
         {%- endif -%}
       </div>
-      <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Voir toutes les questions →</a>
+      {%- if pfaq == blank -%}<button type="button" class="nat-pfaq__more" data-faq-more>Voir toutes les questions</button>{%- endif -%}
+      <a class="nat-pfaq__all"{% if pfaq == blank %} hidden{% endif %} href="{{ section.settings.faq_url | default: '/pages/faq' }}">Toutes nos questions fréquentes →</a>
     </div>
   </section>
 
@@ -559,6 +557,74 @@
       }, 200);
     });
 
+    // Ce que contient chaque prise : étiquettes en orbite autour du disque,
+    // reliées par un trait (ordinateur) ; en grille sous le disque sur téléphone.
+    document.querySelectorAll('[data-orb]').forEach(function(orb){
+      var stage = orb.querySelector('.nat-orb__stage');
+      var core = orb.querySelector('.nat-orb__core');
+      var svg = orb.querySelector('.nat-orb__lines');
+      var items = Array.prototype.slice.call(orb.querySelectorAll('.nat-orb__item'));
+      var mq = window.matchMedia('(min-width: 900px)');
+      var NS = 'http://www.w3.org/2000/svg';
+      function layout(){
+        svg.innerHTML = '';
+        if(!mq.matches || items.length < 2){
+          orb.classList.remove('is-orbit');
+          items.forEach(function(it){ it.style.left = it.style.top = ''; it.classList.remove('is-left', 'is-right'); });
+          return;
+        }
+        orb.classList.add('is-orbit');
+        var sr = stage.getBoundingClientRect();
+        var cr = core.getBoundingClientRect();
+        var cx = cr.left - sr.left + cr.width / 2, cy = cr.top - sr.top + cr.height / 2, R = core.offsetWidth / 2;
+        var rx = R + Math.min(230, sr.width * .14), ry = Math.min(R * 1.2, sr.height / 2 - 40);
+        var n = items.length, L = Math.ceil(n / 2);
+        items.forEach(function(it, i){
+          var left = i < L, idx = left ? i : i - L, cnt = left ? L : n - L;
+          var a = cnt === 1 ? 0 : (-50 + 100 * idx / (cnt - 1)) * Math.PI / 180;
+          var x = left ? cx - rx * Math.cos(a) : cx + rx * Math.cos(a);
+          var y = cy + ry * Math.sin(a);
+          it.classList.toggle('is-left', left);
+          it.classList.toggle('is-right', !left);
+          it.style.left = x + 'px';
+          it.style.top = y + 'px';
+          // trait : du bord intérieur du cadre jusqu'au disque
+          var x1 = left ? x + 32 : x - 32;
+          var ang = Math.atan2(y - cy, x1 - cx);
+          var x2 = cx + (R + 10) * Math.cos(ang), y2 = cy + (R + 10) * Math.sin(ang);
+          var ln = document.createElementNS(NS, 'line');
+          ln.setAttribute('x1', x1); ln.setAttribute('y1', y); ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
+          ln.style.setProperty('--len', Math.ceil(Math.hypot(x2 - x1, y2 - y)));
+          var dot = document.createElementNS(NS, 'circle');
+          dot.setAttribute('cx', x2); dot.setAttribute('cy', y2); dot.setAttribute('r', 3);
+          svg.appendChild(ln); svg.appendChild(dot);
+        });
+      }
+      layout();
+      var t;
+      window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(layout, 120); });
+      window.addEventListener('load', layout);
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        orb.classList.add('is-armed');
+        var io = new IntersectionObserver(function(es){
+          es.forEach(function(e){ if(e.isIntersecting){ orb.classList.add('is-in'); io.disconnect(); } });
+        }, { threshold: .3 });
+        io.observe(orb);
+      }
+    });
+
+    // Vos questions : « Voir toutes les questions » déplie les suivantes.
+    document.querySelectorAll('[data-faq-more]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var box = btn.closest('.nat-pfaq');
+        box.querySelectorAll('.nat-pfaq__item.is-extra').forEach(function(d){ d.hidden = false; });
+        var all = box.querySelector('.nat-pfaq__all');
+        if(all) all.hidden = false;
+        btn.hidden = true;
+      });
+    });
+
     // Avis : « Écrire un avis » et « Voir tous les avis » déplient le module Judge.me.
     var rv = document.getElementById('NatReviews-{{ section.id }}');
     if(rv){
@@ -590,10 +656,10 @@
       { "type": "text", "id": "steps_title", "label": "Titre", "default": "Le rythme de votre cure" },
       { "type": "textarea", "id": "steps_default", "label": "Étapes par défaut", "default": "Les premiers jours | Semaine 1 | La cure s'installe. C'est la régularité de la prise, à heure fixe, qui compte le plus à ce stade.\nLes premiers ressentis | Semaines 2 à 4 | C'est en général la période où les premiers effets se font sentir, progressivement et variablement selon les personnes.\nLa cure complète | 1 à 3 mois | La durée que nous recommandons pour l'ensemble de nos cures, avant de faire le point sur vos besoins." },
       { "type": "textarea", "id": "steps_note", "label": "Mention sous les étapes", "default": "Ces repères décrivent le déroulé d'une cure et non un effet garanti : les ressentis varient d'une personne à l'autre." },
-      { "type": "header", "content": "Ce que contient chaque prise", "info": "Le tableau se saisit produit par produit dans le métachamp « formule ». Une ligne par actif : nom | dose | apport de référence. Les arguments courts sous le tableau viennent du métachamp « formule_points », séparés par des barres verticales." },
+      { "type": "header", "content": "Ce que contient chaque prise", "info": "Plein écran : le produit au centre, ses actifs autour. Ils se saisissent produit par produit dans le métachamp « formule », une ligne par actif : nom | dose | apport de référence. S'il y a moins de quatre actifs, les arguments courts du métachamp « formule_points » complètent l'orbite." },
       { "type": "text", "id": "formula_title", "label": "Titre", "default": "Ce que contient chaque prise" },
       { "type": "text", "id": "formula_sub", "label": "Sous-titre", "default": "Formulé pour être assimilé, pas seulement avalé." },
-      { "type": "image_picker", "id": "formula_image", "label": "Visuel", "info": "À défaut, le deuxième visuel du produit est utilisé." },
+      { "type": "image_picker", "id": "formula_image", "label": "Visuel au centre", "info": "À défaut, le visuel principal du produit, posé dans le disque central." },
       { "type": "url", "id": "formula_link", "label": "Lien « Voir tous les ingrédients »" },
       { "type": "header", "content": "Livraison" },
       { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
