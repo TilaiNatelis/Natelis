@@ -2135,6 +2135,8 @@ html,body{overflow-x:clip;}
 @media (max-width:1100px){ .nat-np__cols{grid-template-columns:1fr;} }
 @media (max-width:900px){
   .nat-np.nat-bleed{grid-template-columns:1fr;padding:0 var(--nat-side);margin-top:0;}
+  .nat-np__gal{grid-template-columns:minmax(0,1fr);gap:10px;}
+  .nat-np__thumbs{height:auto;min-height:0;}
   .nat-np__stage{aspect-ratio:1/1;max-height:none;}
   .nat-np__thumb{aspect-ratio:1/1;}
 }
