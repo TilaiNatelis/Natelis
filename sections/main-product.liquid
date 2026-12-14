@@ -17,6 +17,9 @@
 
 <div class="nat-pdp-wrap">
   <div class="nat-pdp nat-np nat-bleed">
+    <nav class="nat-np__crumbs" aria-label="Fil d'Ariane">
+      <a href="{{ routes.root_url }}">Accueil</a> / <a href="{{ routes.all_products_collection_url }}">Produits</a> / <span>{{ p.title }}</span>
+    </nav>
 
     {%- comment -%}
       ---------- galerie ----------
@@ -70,9 +73,6 @@
     {%- assign cur_v = p.selected_or_first_available_variant -%}
 
     <div class="nat-pdp__buycol nat-np__info">
-      <nav class="nat-np__crumbs" aria-label="Fil d'Ariane">
-        <a href="{{ routes.root_url }}">Accueil</a> · <a href="{{ routes.all_products_collection_url }}">Produits</a>
-      </nav>
       <div class="nat-np__top">
         <h1 class="nat-np__title">{{ p.title }}{%- if sub != blank -%}<span class="nat-np__sub">{{ sub }}</span>{%- endif -%}</h1>
         <a class="nat-np__rating" href="#NatReviews-{{ section.id }}">
@@ -81,7 +81,9 @@
         </a>
       </div>
 
-      <div class="nat-np__desc nat-pdp__desc">{%- if p.description != blank -%}{{ p.description }}{%- else -%}<p>Une formule pure et concentrée, pensée pour s’intégrer simplement à votre rituel quotidien.</p>{%- endif -%}</div>
+      {%- comment -%} description : quatre lignes, la suite se déplie (comme la référence, tout tient dans l'écran) {%- endcomment -%}
+      <div class="nat-np__desc nat-pdp__desc" data-desc>{%- if p.description != blank -%}{{ p.description }}{%- else -%}<p>Une formule pure et concentrée, pensée pour s’intégrer simplement à votre rituel quotidien.</p>{%- endif -%}</div>
+      <button type="button" class="nat-np__more" data-desc-more hidden>Lire la suite</button>
       {%- assign usage = p.metafields.custom.usage -%}
       {%- if usage != blank -%}<p class="nat-np__usage">{{ usage }}</p>{%- endif -%}
 
@@ -196,13 +198,16 @@
         <div class="nat-np__fmt">
           <h2 class="nat-np__label nat-np__label--plain">Format</h2>
         {%- comment -%}
-          Formats : deux cases au plus, chacune avec le conditionnement, la durée
-          de cure et le prix. Choisir une case recharge la page sur la variante ;
-          rien n'est ajouté au panier.
+          Formats : toujours deux cases, le format de base et le lot de 3.
+          Un produit qui a ses deux variantes : choisir une case recharge la
+          page sur la variante. Un produit à variante unique : la seconde case
+          « Lot de 3 » ajoute trois unités du format de base (prix × 3), en
+          attendant une vraie variante « Lot de 3 ». Rien n'est ajouté au
+          panier au choix d'une case.
         {%- endcomment -%}
         {%- assign only_one = false -%}
         {%- if p.variants.size == 1 -%}{%- assign only_one = true -%}{%- endif -%}
-        <div class="nat-vars{% if only_one %} nat-vars--single{% endif %}">
+        <div class="nat-vars">
           {%- for variant in p.variants -%}
             {%- assign v_label = variant.title -%}
             {%- if v_label == 'Default Title' or v_label == blank -%}
@@ -212,7 +217,7 @@
             <label class="nat-var{% if variant == cur_v %} is-selected{% endif %}{% unless variant.available %} nat-var--soldout{% endunless %}">
               <input type="radio" name="id" value="{{ variant.id }}"
                      {% if variant == cur_v %}checked{% endif %}
-                     {% unless only_one %}data-variant-url="{{ p.url }}?variant={{ variant.id }}"{% endunless %}>
+                     {% if only_one %}data-qty="1" data-price="{{ variant.price | money | escape }}" data-label="{{ v_label | escape }}{% if v_duree != blank %} · cure de {{ v_duree | escape }}{% endif %}"{% else %}data-variant-url="{{ p.url }}?variant={{ variant.id }}"{% endif %}>
               <span class="nat-var__text">
                 <span class="nat-var__title">
                   {%- if v_label != blank -%}<span class="nat-var__fmt">{{ v_label }}</span>{%- endif -%}
@@ -222,12 +227,32 @@
                   {%- if variant.compare_at_price > variant.price -%}<s class="nat-var__was">{{ variant.compare_at_price | money }}</s>{%- endif -%}
                 </span>
               </span>
-              {%- unless only_one -%}<span class="nat-var__mark" aria-hidden="true"></span>{%- endunless -%}
+              <span class="nat-var__mark" aria-hidden="true"></span>
             </label>
           {%- endfor -%}
+          {%- if only_one -%}
+            {%- assign base_v = p.variants.first -%}
+            {%- assign lot_price = base_v.price | times: 3 -%}
+            {%- assign d_base = p.metafields.custom.duree | default: '' | strip -%}
+            {%- assign d_parts = d_base | split: ' ' -%}
+            {%- assign d_num = d_parts[0] | plus: 0 -%}
+            {%- assign d_lot = '' -%}
+            {%- if d_num > 0 -%}{%- assign d_lot = d_num | times: 3 | append: ' ' | append: d_parts[1] -%}{%- endif -%}
+            <label class="nat-var{% unless base_v.available %} nat-var--soldout{% endunless %}">
+              <input type="radio" name="id" value="{{ base_v.id }}" data-qty="3"
+                     data-price="{{ lot_price | money | escape }}" data-label="Lot de 3{% if d_lot != blank %} · cure de {{ d_lot | escape }}{% endif %}">
+              <span class="nat-var__text">
+                <span class="nat-var__title">
+                  <span class="nat-var__fmt">Lot de 3</span>
+                  {%- if d_lot != blank -%}<span class="nat-var__duree">{{ d_lot }}</span>{%- endif -%}
+                </span>
+                <span class="nat-var__price">{{ lot_price | money }}</span>
+              </span>
+              <span class="nat-var__mark" aria-hidden="true"></span>
+            </label>
+          {%- endif -%}
         </div>
         </div>
-
 
         <input type="hidden" name="quantity" value="1">
         <button type="submit" class="nat-pdp__cta nat-np__cta"{% unless cur_v.available %} disabled{% endunless %}>
@@ -443,6 +468,34 @@
       input.addEventListener('change', function(){
         if(input.checked){ window.location.href = input.dataset.variantUrl; }
       });
+    });
+
+    // Formats d'un produit à variante unique : base ou lot de 3, sans rechargement.
+    document.querySelectorAll('.nat-var input[data-qty]').forEach(function(input){
+      input.addEventListener('change', function(){
+        if(!input.checked) return;
+        var form = input.form;
+        var qty = form && form.querySelector('input[name="quantity"]');
+        if(qty) qty.value = input.dataset.qty;
+        form.querySelectorAll('.nat-var').forEach(function(l){ l.classList.toggle('is-selected', l.contains(input)); });
+        var amount = document.querySelector('.nat-np__amount');
+        var label = document.querySelector('.nat-np__qty');
+        if(amount) amount.textContent = input.dataset.price;
+        if(label) label.textContent = input.dataset.label;
+      });
+    });
+
+    // Description : repliée à quatre lignes si elle est plus longue.
+    document.querySelectorAll('[data-desc]').forEach(function(d){
+      var btn = d.parentNode.querySelector('[data-desc-more]');
+      d.classList.add('is-clamped');
+      if(d.scrollHeight > d.clientHeight + 4 && btn){
+        btn.hidden = false;
+        btn.addEventListener('click', function(){
+          var open = d.classList.toggle('is-clamped') === false;
+          btn.textContent = open ? 'Réduire' : 'Lire la suite';
+        });
+      } else { d.classList.remove('is-clamped'); }
     });
 
     // ---- galerie : vignettes, glisser du doigt, visionneuse ----
