@@ -577,19 +577,19 @@
         var sr = stage.getBoundingClientRect();
         var cr = core.getBoundingClientRect();
         var cx = cr.left - sr.left + cr.width / 2, cy = cr.top - sr.top + cr.height / 2, R = core.offsetWidth / 2;
-        var rx = R + Math.min(230, sr.width * .14), ry = Math.min(R * 1.2, sr.height / 2 - 40);
+        var rx = R + Math.min(180, sr.width * .12), ry = Math.min(R * 1.15, sr.height / 2 - 60);
         var n = items.length, L = Math.ceil(n / 2);
         items.forEach(function(it, i){
           var left = i < L, idx = left ? i : i - L, cnt = left ? L : n - L;
-          var a = cnt === 1 ? 0 : (-50 + 100 * idx / (cnt - 1)) * Math.PI / 180;
+          var a = cnt === 1 ? 0 : (-42 + 84 * idx / (cnt - 1)) * Math.PI / 180;
           var x = left ? cx - rx * Math.cos(a) : cx + rx * Math.cos(a);
           var y = cy + ry * Math.sin(a);
           it.classList.toggle('is-left', left);
           it.classList.toggle('is-right', !left);
           it.style.left = x + 'px';
           it.style.top = y + 'px';
-          // trait : du bord intérieur du cadre jusqu'au disque
-          var x1 = left ? x + 32 : x - 32;
+          // trait : du petit carré jusqu'au disque
+          var x1 = left ? x + 6 : x - 6;
           var ang = Math.atan2(y - cy, x1 - cx);
           var x2 = cx + (R + 10) * Math.cos(ang), y2 = cy + (R + 10) * Math.sin(ang);
           var ln = document.createElementNS(NS, 'line');
