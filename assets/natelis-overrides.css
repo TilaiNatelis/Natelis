@@ -2374,3 +2374,6 @@ html,body{overflow-x:clip;}
 .nat-np__info.fit-tight .nat-np__list li:nth-child(n+3){display:none;}
 .nat-np__info.fit-tight .nat-np__fmt .nat-var{min-height:46px;padding-top:5px;padding-bottom:5px;}
 .nat-np__info.fit-tight .nat-np__cta{height:46px;margin-top:10px;}
+/* cartes produit : plus de ligne de gamme au-dessus du nom */
+.nat-card__obj{display:none !important;}
+.nat-card__name{margin-top:12px;}
