@@ -528,23 +528,37 @@
       var stop = info.querySelector('.nat-np__ship') || info.querySelector('.nat-np__cta');
       var gaps = [info.querySelector('.nat-np__chips'), info.querySelector('.nat-np__cols'), info.querySelector('.nat-np__price')].filter(Boolean);
       var weights = gaps.length === 3 ? [.45, .2, .35] : gaps.map(function(){ return 1 / gaps.length; });
+      // Paliers, du plus complet au plus serré : description d'au moins trois
+      // lignes, puis un bienfait de moins, puis deux, puis espacements
+      // resserrés avec une description d'une ligne au minimum.
+      var levels = [['', 3], ['fit-b2', 3], ['fit-b1', 2], ['fit-b1 fit-tight', 1]];
       var fit = function(){
         if(!desc || !stop) return;
         gaps.forEach(function(g){ g.style.marginTop = ''; });
+        info.classList.remove('fit-b2', 'fit-b1', 'fit-tight');
         if(desc.dataset.open === '1') return;
         desc.classList.remove('is-clamped');
         if(more) more.hidden = true;
         if(window.innerWidth < 901) return;
         var target = window.innerHeight - 18;
         var bottom = function(){ return stop.getBoundingClientRect().bottom + window.scrollY; };
-        var excess = bottom() - target;
-        if(excess > 0){
-          var lh = parseFloat(getComputedStyle(desc).lineHeight) || 22;
+        var lh = parseFloat(getComputedStyle(desc).lineHeight) || 22;
+        var excess = 0;
+        for(var k = 0; k < levels.length; k++){
+          info.classList.remove('fit-b2', 'fit-b1', 'fit-tight');
+          if(levels[k][0]) levels[k][0].split(' ').forEach(function(c){ info.classList.add(c); });
+          desc.classList.remove('is-clamped');
+          if(more) more.hidden = true;
+          excess = bottom() - target;
+          if(excess <= 0) break;
+          var minL = levels[k][1];
+          var fullL = Math.round(desc.scrollHeight / lh);
+          if(fullL <= minL && k < levels.length - 1) continue;
           if(more) more.hidden = false;
           desc.classList.add('is-clamped');
-          var n = Math.max(1, Math.floor((desc.scrollHeight - excess) / lh));
+          var n = Math.max(minL, Math.floor((desc.scrollHeight - excess) / lh));
           desc.style.setProperty('--lines', n);
-          while(bottom() > target && n > 1){ n--; desc.style.setProperty('--lines', n); }
+          while(bottom() > target && n > minL){ n--; desc.style.setProperty('--lines', n); }
           while(n < 40){
             desc.style.setProperty('--lines', n + 1);
             if(bottom() > target || desc.scrollHeight <= desc.clientHeight){ break; }
@@ -552,6 +566,7 @@
           }
           desc.style.setProperty('--lines', n);
           excess = bottom() - target;
+          if(excess <= 0) break;
         }
         if(excess < 0){
           var extra = -excess;
