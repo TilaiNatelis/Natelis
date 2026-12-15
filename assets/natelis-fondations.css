@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Navélie — Fondations
+   Variables (couleurs, colonne, espacements), typographie, boutons, champs, grilles génériques, règles communes à tout le site.
+   Chargé après natelis.css, dans l'ordre : fondations, entete-pied, accueil,
+   catalogue, fiche-produit, panier, diagnostic, pages, attente.
+   ========================================================================== */
+
+/* ==========================================================================
+   Surcharges Navelie — chargees APRES natelis.css
+   --------------------------------------------------------------------------
+   PRINCIPE : une seule mise en page pour tout le site, avec les termes et les
+   couleurs Navelie. Pas de style special pour les pages saison.
+
+   COMPOSITION (d'apres la capture pleine page d'Onatera, 798 x 2000) : le
+   contenu tient dans UNE colonne centree ; seuls les fonds vont d'un bord a
+   l'autre (heros, bandes de couleur, pied de page). Mesures en proportions de
+   la largeur de capture — seules les proportions survivent a la reduction.
+
+     colonne de contenu      x 96..701 / 798   75,9 %   marges 12 % de chaque cote
+       en-tete, titres, cartes, bande « besoins », pied de page : meme colonne
+     heros                   pleine largeur, texte cale sur la colonne
+     cartes produit          139 px, ecart 3,5   4 visibles + 1/4 de la 5e
+     visuels « besoins »     141 x 210 (2/3), ecart 14,5 = 2,4 % de la colonne
+       libelle en capitales blanches, en haut a gauche de la photo
+     bande « besoins »       fond gris clair pleine largeur
+     respiration verticale   28 a 35 px entre blocs, soit ~4,4 % de la largeur
+
+     0. Grille de page
+     1. Carte produit
+     2. Mega-menu
+     3. Banniere de saison
+     4. Univers
+     5. Nos valeurs
+     6. Panneau des offres
+     7. Diagnostic
+     8. Echelle typographique
+     9. En-tetes de section
+    10. Bandes et rangees de l'accueil
+    11. Pages de liste
+    12. Fiche produit : galerie figee
+    13. Plus de zoom au survol
+    14. Selecteur de format
+    15. Panier
+    16. Suivi de commande
+    17. Pages de liste : outils et auto-promo
+    18. Carre d'inscription (facon Horace)
+    19. Bloc qualite et bandeau d'avis (facon Horace)
+    20. Navigation de saison, accessibilite
+    21. Diagnostic : choix multiples
+    22. Reprises responsives
+    23. Recherche predictive
+    24. Page d'attente (mot de passe)
+    25. FAQ : rubriques
+    26. Telephone et tablette
+    27. Pages catalogue
+    28. Heros de l'accueil
+    29. Une seule police
+    30. Blocs remis dans le style
+    31. Texte mis en avant, fiche, panier, resultat de cure
+   ========================================================================== */
+/* Une colonne pour tout le site. Sa marge laterale suit la fenetre
+   (20vw - 150px, bornee a 20..236px) et la colonne plafonne a 1460px :
+     fenetre  marge  colonne
+      1920    234    1452   75,6 %  (reference : 75,9 %)
+      1440    138    1164   80,8 %
+      1280    106    1068
+      1024     55     914
+     <= 850    20    plein ecran moins 40
+   La colonne se pose par la LARGEUR, jamais par une marge interne : les pages
+   de texte qui fixent en ligne un max-width de 760-820px le gardent intact.
+   --nat-edge sert aux bandes pleine largeur dont le contenu doit s'aligner
+   sur la colonne (en-tete, texte du heros). */
+:root{
+  --nat-side:clamp(20px, calc(20vw - 150px), 236px);
+  --nat-colmax:1460px;
+  --nat-col:min(var(--nat-colmax), 100% - 2 * var(--nat-side));
+  --nat-colw:min(var(--nat-colmax), 100vw - 2 * var(--nat-side));  /* pour les calculs */
+  --nat-edge:max(var(--nat-side), (100% - var(--nat-colmax)) / 2);
+  /* meme bord, rapporte a la fenetre : pour les elements dont le parent n'est
+     pas pleine largeur (panneaux d'une grille bord a bord) */
+  --nat-edge-vw:max(var(--nat-side), (100vw - var(--nat-colmax)) / 2);
+  --nat-gutter:var(--nat-side);
+  --nat-space:clamp(44px, 4.2vw, 80px);  /* respiration entre deux blocs */
+  --nat-gap-prod:8px;                    /* 3,5 / 605 de la colonne */
+  --nat-gap-card:clamp(12px, 1.9vw, 36px); /* 14,5 / 605 de la colonne */
+  --nat-gap-tile:var(--nat-gap-card);
+}
+
+.nat-wrap,
+.nat-wrap--season{box-sizing:border-box;width:var(--nat-col);max-width:none;
+  margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;}
+
+.nat-grid-3,
+.nat-grid-4,
+.nat-grid-5,
+.nat-grid--season{gap:var(--nat-gap-prod);}
+
+.nat-grid-3{gap:var(--nat-gap-card);}
+
+.nat-grid--products > *,
+.nat-grid-3 > *,
+.nat-grid-4 > *,
+.nat-grid-5 > *{min-width:0;}
+
+/* natelis.css comptait 34 tailles distinctes sans progression lisible. Huit
+   crans suffisent. --fs-lg vaut 20px : c'est la taille du texte des cartes de
+   la reference, deduite de son interligne de 30px. */
+:root{
+  --fs-xs:12px;    /* mentions, legendes, sur-titres */
+  --fs-sm:13px;    /* meta, nombre d'avis */
+  --fs-base:15px;  /* texte courant, interface, boutons */
+  --fs-md:17px;    /* chapo */
+  --fs-lg:20px;    /* cartes produit */
+  --fs-xl:24px;    /* titre de bloc */
+  --fs-2xl:32px;   /* titre de section */
+  --fs-3xl:42px;   /* titre de page */
+}
+
+.nat-split__title{font-size:var(--fs-3xl);line-height:1.1;}
+
+.nat-h2{font-size:var(--fs-2xl);line-height:1.14;}
+
+.nat-link,
+.nat-btn,
+.nat-tab{font-size:var(--fs-base);}
+
+.nat-eyebrow,
+.nat-section-head__eyebrow{
+  font-size:var(--fs-xs);letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;color:var(--olive-light);margin:0 0 6px;}
+
+.nat-h2{font-family:var(--serif);font-weight:500;
+  text-transform:none;letter-spacing:.005em;color:var(--green-deep);margin:0;}
+
+.nat-section-head{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:20px;margin-bottom:clamp(18px, 1.8vw, 30px);}
+
+/* Lien « tout voir » : un simple lien souligne en petites capitales, comme
+   la reference, plutot qu'un bouton borde qui alourdissait chaque en-tete. */
+.nat-section-head .nat-link{display:inline-flex;align-items:center;flex:none;
+  height:auto;min-height:0;padding:4px 0;border:0;background:none;box-shadow:none;
+  font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green-deep);white-space:nowrap;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;
+  transition:color .15s;}
+
+.nat-section-head .nat-link:hover{background:none;color:var(--olive);}
+
+/* Meme colonne que l'accueil : la banniere, les outils et la grille
+   s'alignent sur l'en-tete et le pied de page. --nat-list reste defini pour
+   les regles qui s'y referent encore. */
+:root{--nat-list:var(--nat-colmax);}
+
+/* Quatre colonnes ; gouttieres relevees : 32px horizontal, 44px vertical. */
+.nat-grid--products,
+.nat-grid--season{grid-template-columns:repeat(3,1fr);gap:44px 32px;}
+
+.nat-grid--products > *,
+.nat-grid--season > *{min-width:0;}
+
+.nat-pill{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 18px;
+  border:1px solid var(--green-deep);border-radius:999px;background:#fff;color:var(--green-deep);
+  font-family:var(--sans);font-size:var(--fs-base);cursor:pointer;transition:background .15s,color .15s;}
+
+.nat-pill:hover{background:var(--green-deep);color:#fff;}
+
+.nat-pill__icon{flex:none;}
+
+.nat-pill--select{position:relative;padding:0;}
+
+.nat-pill--select:hover{background:var(--soft);color:var(--green-deep);}
+
+.nat-pill--select select{appearance:none;-webkit-appearance:none;border:0;background:transparent;height:100%;
+  padding:0 42px 0 18px;font:inherit;color:inherit;cursor:pointer;border-radius:999px;}
+
+.nat-pill--select select:focus-visible{outline:2px solid var(--olive);outline-offset:2px;}
+
+.nat-pill--select .nat-pill__icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;}
+
+/* Texte lu par les lecteurs d'écran mais non affiché. */
+.nat-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+.nat-ps{position:absolute;top:calc(100% + 10px);left:0;z-index:80;box-sizing:border-box;
+  width:min(600px, calc(100vw - 32px));max-height:min(72vh, 640px);overflow:auto;
+  background:#fff;border:1px solid var(--border);border-radius:8px;
+  box-shadow:0 18px 50px rgba(12,17,14,.16);padding:8px 0 10px;text-align:left;
+  font-family:var(--sans);color:var(--green-deep);}
+
+.nat-ps[hidden]{display:none;}
+
+.nat-ps__label{margin:12px 18px 6px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--olive-light);}
+
+.nat-ps__item{display:flex;align-items:center;gap:14px;padding:8px 18px;color:var(--green-deep);
+  text-decoration:none;line-height:1.3;}
+
+.nat-ps__item:hover,
+.nat-ps__item.is-active{background:var(--pale);}
+
+.nat-ps__thumb{flex:none;width:52px;height:52px;border-radius:4px;overflow:hidden;background:#F4F3F1;}
+
+.nat-ps__thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+
+.nat-ps__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+
+.nat-ps__name{font-size:var(--fs-base);font-weight:500;}
+
+.nat-ps__name mark{background:none;color:inherit;font-weight:800;}
+
+.nat-ps__sub,
+.nat-ps__meta{font-size:var(--fs-sm);color:var(--brown);}
+
+.nat-ps__item:not(.nat-ps__item--prod) .nat-ps__meta{margin-left:auto;}
+
+.nat-ps__price{flex:none;font-size:var(--fs-base);font-weight:700;}
+
+.nat-ps__chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 8px;}
+
+.nat-ps__chip{border:1px solid var(--border);border-radius:999px;background:#fff;padding:7px 14px;
+  font-family:var(--sans);font-size:var(--fs-sm);color:var(--green-deep);cursor:pointer;}
+
+.nat-ps__chip:hover{border-color:var(--olive-light);background:var(--pale);}
+
+.nat-ps__empty{margin:10px 18px 4px;font-size:var(--fs-sm);color:var(--brown);}
+
+.nat-ps__all{margin:8px 0 0;padding:14px 18px 6px;border-top:1px solid var(--border);
+  font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+
+.nat-soon__logo .nat-logo-text{font-size:clamp(38px, 3.4vw, 54px);}
+
+@media (max-width:1100px){
+  .nat-grid--products,
+  .nat-grid--season{grid-template-columns:repeat(3,1fr);}
+}
+
+@media (max-width:900px){
+  .nat-grid-3,
+  .nat-grid-4,
+  .nat-grid-5,
+  .nat-grid--season{gap:16px;}
+  .nat-section-head{flex-direction:row;align-items:flex-end;gap:14px;}
+}
+
+@media (max-width:768px){
+  :root{--fs-3xl:30px;--fs-2xl:24px;--fs-xl:20px;--fs-lg:16px;--fs-md:15px;}
+  .nat-grid--products,
+  .nat-grid--season{grid-template-columns:repeat(2,1fr);gap:30px 18px;}
+  .nat-pill{height:38px;padding:0 14px;font-size:var(--fs-sm);}
+  .nat-pill--select{padding:0;}
+}
+
+@media (max-width:560px){
+  .nat-section-head .nat-link{font-size:11px;letter-spacing:.08em;}
+  .nat-section-head{align-items:flex-start;flex-direction:column;gap:8px;}
+}
+
+/* Titres, textes, menus : tout est desormais compose dans la police du texte
+   (Mulish), en lettres fines pour les titres — l'ecriture moderne et sobre
+   du heros. Les titres en Cormorant et les menus en Montserrat
+   disparaissent. La police se regle dans Parametres du theme > Police du
+   texte ; elle s'applique alors aussi aux titres. */
+:root{--fs-3xl:38px;--fs-2xl:28px;--fs-xl:21px;}
+
+@media (max-width:768px){
+  :root{--fs-3xl:28px;--fs-2xl:23px;--fs-xl:19px;}
+}
+
+/* les boutons et champs n'heritent pas de la police par defaut (Arial) */
+button,
+input,
+select,
+textarea{font-family:inherit;}
+
+.nat-h2,
+.nat-serif,
+.nat-split__title{
+  font-weight:300;letter-spacing:-.01em;}
+
+.nat-chip,
+.nat-chip:hover,
+.nat-chip.is-active{height:auto;padding:6px 0;background:none;border:0;
+  border-bottom:1px solid transparent;border-radius:0 !important;font-size:var(--fs-sm);font-weight:400;color:var(--brown);}
+
+.nat-chip:hover{color:var(--green-deep);}
+
+.nat-chip.is-active{color:var(--green-deep);font-weight:600;border-bottom-color:var(--green-deep);}
+
+.nat-cure-item__buy .nat-card__add{border-radius:0 !important;}
+
+.nat-h2,
+.nat-serif,
+.nat-split__title{font-weight:400;}
+
+.nat-section-head__eyebrow{color:var(--olive);}
+
+/* Recherche : en-tete du catalogue, champ a droite. */
+.nat-search-head .nat-psearch{max-width:none;margin:0;}
+
+.nat-search-head .nat-psearch__input{height:54px;border:0;border-bottom:2px solid var(--green-deep);border-radius:0 !important;
+  padding:0 4px;background:none;font-size:16px;font-weight:500;}
+
+.nat-search-head .nat-psearch__btn{height:54px;border-radius:0 !important;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+
+.nat-section-head__eyebrow{color:var(--olive);}
+
+.nat-h2{text-wrap:balance;}
+
+.nat-search-head .nat-psearch__input{border-radius:0 !important;}
+
+/* Les bandes pleine largeur sortent de la colonne avec 100vw ; overflow-x:clip
+   coupe le debordement de la barre de defilement sans casser le collant. */
+html,
+body{overflow-x:clip;}
+
+.nat-bleed{box-sizing:border-box;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);}
+
+@keyframes nat-orb-spin{to{transform:rotate(360deg);}}
+
+:root{--nv-garrigue:#526F12;--nv-sapin:#2E3A22;--nv-sable:#D9C7A3;--nv-blanc:#FFFAEF;--nv-noir:#0C110E;}
+
+/* Plus de petits sur-titres au-dessus des titres, sur tout le site : les
+   titres parlent seuls. (La page d'attente garde sa date d'ouverture.) */
+[class*="eyebrow"]:not(.nat-soon__eyebrow){display:none !important;}
+
+@keyframes nat-cr-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}

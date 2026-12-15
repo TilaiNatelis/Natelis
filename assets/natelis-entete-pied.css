@@ -1,0 +1,441 @@
+/* ==========================================================================
+   Navélie — En-tête et pied de page
+   Barre d'annonce, panneau des offres, en-tête, menu, méga-menu, menu mobile, recherche prédictive, tiroir panier, réassurance, pied de page.
+   Chargé après natelis.css, dans l'ordre : fondations, entete-pied, accueil,
+   catalogue, fiche-produit, panier, diagnostic, pages, attente.
+   ========================================================================== */
+
+/* Bandes pleine largeur : le fond court d'un bord a l'autre, le contenu se
+   cale sur la colonne. */
+.nat-header{padding-left:var(--nat-edge);padding-right:var(--nat-edge);}
+
+.nat-reassure__inner,
+.nat-foot__top,
+.nat-foot__legal,
+.nat-offers__inner{box-sizing:border-box;width:var(--nat-col);
+  max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;}
+
+.nat-mega__cards{flex-wrap:nowrap;gap:18px;max-width:none;}
+
+.nat-mega__card{width:196px;flex:0 1 196px;min-width:0;}
+
+.nat-mega__thumb{width:100%;height:auto;aspect-ratio:216/152;}
+
+.nat-mega__foot{margin-top:26px;padding-top:20px;justify-content:center;flex-wrap:nowrap;}
+
+/* Barre : les messages se centrent sur la LARGEUR DE L'ECRAN. Le chevron ne
+   fait plus partie du groupe centre (il le decalait de 9px vers la gauche) :
+   il est pose a part, sur le bord droit de la colonne, et le bouton reserve
+   la meme marge des deux cotes. Les messages occupent la meme case de
+   grille ; chacun y est centre dans les deux sens, si bien qu'un message
+   d'une ligne ne reste plus colle en haut quand l'autre en fait deux. */
+.nat-promo{position:relative;padding:0 var(--nat-edge);font-size:13.5px;letter-spacing:.02em;}
+
+.nat-promo__btn{position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:40px;box-sizing:border-box;padding:7px 30px;margin:0;
+  background:none;border:none;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;}
+
+.nat-promo__track{display:grid;align-items:center;justify-items:center;width:100%;}
+
+.nat-promo__msg{align-self:center;justify-self:center;max-width:100%;line-height:1.4;text-wrap:balance;}
+
+.nat-promo strong{font-weight:700;letter-spacing:.06em;}
+
+/* chevron trace en CSS (le caractere « ⌄ » n'est pas centre dans sa ligne,
+   et se decalait vers le haut une fois retourne) */
+.nat-promo__chev{position:absolute;right:2px;top:50%;width:7px;height:7px;font-size:0;line-height:0;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:translateY(-75%) rotate(45deg);transition:transform .2s ease;}
+
+.nat-promo.is-open .nat-promo__chev{transform:translateY(-25%) rotate(225deg);}
+
+/* Panneau : les cartes se partagent toute la largeur de la colonne (elles
+   restaient calees a gauche, sur 375px chacune) ; titre et texte centres, a
+   la meme taille d'une carte a l'autre. */
+.nat-offers{background:var(--soft);border-bottom:1px solid var(--border);}
+
+.nat-offers__inner{padding-top:22px;padding-bottom:30px;}
+
+.nat-offers__head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;}
+
+.nat-offers__title{font-size:var(--fs-base);font-weight:600;color:var(--green-deep);margin:0;}
+
+.nat-offers__close{background:none;border:none;cursor:pointer;font-size:26px;line-height:1;
+  color:var(--green-deep);padding:0 4px;}
+
+.nat-offers__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px),1fr));gap:16px;}
+
+.nat-offers__card{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--pale);padding:22px 24px;min-width:0;text-align:center;}
+
+.nat-offers__cardtitle{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);
+  line-height:1.2;color:var(--green-deep);margin:0;text-wrap:balance;}
+
+.nat-offers__cardtext{font-size:var(--fs-sm);line-height:22px;color:var(--green-deep);margin:8px 0 0;}
+
+.nat-offers__code{display:inline-block;background:var(--green-deep);color:#fff;padding:1px 8px;
+  font-weight:700;letter-spacing:.06em;line-height:20px;}
+
+.nat-offers__link{display:inline-block;margin-top:12px;font-size:var(--fs-sm);font-weight:600;
+  color:var(--green-deep);text-decoration:underline;text-underline-offset:3px;}
+
+a.nat-promo__inner:hover .nat-promo__img{transform:none;}
+
+/* Bandeau de réassurance : les quatre arguments occupent toute la largeur de
+   la colonne (le premier calé à gauche, le dernier à droite) au lieu de se
+   tasser à gauche de leur quart. */
+.nat-reassure__inner{justify-content:space-between;gap:20px 32px;padding-top:34px;padding-bottom:34px;}
+
+.nat-reassure__item{flex:0 1 auto;min-width:0;gap:15px;}
+
+.nat-reassure__icon{font-size:26px;}
+
+.nat-reassure__title{font-size:var(--fs-md);}
+
+.nat-reassure__text{font-size:14px;margin-top:2px;}
+
+/* Moyens de paiement : rendus par Shopify, donc toujours a jour. */
+.nat-pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:7px;margin-top:16px;}
+
+.nat-pay svg,
+.nat-pay .nat-pay__icon{height:23px;width:auto;display:block;}
+
+.nat-pay--drawer{margin-top:14px;}
+
+/* barre legale du pied de page : fond sombre, les icones s'y posent a droite */
+.nat-foot__pay{margin-top:0;justify-content:flex-end;gap:6px;}
+
+/* champ e-mail et bouton accoles : angles droits (natelis.css arrondit tous
+   les champs, en !important) */
+.nat-foot__input,
+.nat-foot__submit{border-radius:0 !important;}
+
+.nat-foot__pay svg,
+.nat-foot__pay .nat-pay__icon{height:20px;}
+
+/* panier lateral : libelles centres dans les deux sens, acces a la page panier */
+.nat-drawer__cta{display:flex !important;align-items:center;justify-content:center;width:100%;
+  height:50px;margin-top:12px;padding:0 20px;text-align:center;box-sizing:border-box;}
+
+.nat-drawer__fullcart{margin-top:10px;}
+
+button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;font-family:var(--sans);}
+
+.nat-drawer__line{display:flex;justify-content:space-between;gap:12px;
+  font-size:var(--fs-sm);color:var(--olive);font-weight:600;margin-bottom:8px;}
+
+.nat-drawer__taxes{font-size:11.5px;color:#9a8b6c;margin:6px 0 0;}
+
+/* Formulaire de la page de recherche : classe propre, .nat-search étant le
+   champ de l'en-tête (masqué sur mobile par natelis.css). */
+.nat-psearch{display:flex;max-width:520px;margin:18px auto 0;}
+
+.nat-psearch__input{flex:1;min-width:0;height:48px;padding:0 18px;border:1px solid var(--border);border-right:0;
+  background:#fff;font-family:var(--sans);font-size:var(--fs-base);color:var(--green-deep);}
+
+.nat-psearch__input:focus{outline:none;border-color:var(--olive);}
+
+.nat-psearch__btn{flex:none;height:48px;padding:0 22px;border:1px solid var(--green-deep);background:var(--green-deep);
+  color:#fff;font-family:var(--sans);font-size:var(--fs-sm);font-weight:600;cursor:pointer;}
+
+.nat-search__sub{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);color:var(--green-deep);margin:56px 0 18px;}
+
+/* L'entrée de saison (« Sélection d'hiver ») : pastille aux couleurs de
+   l'hiver — bleu givré, texte bleu nuit —, et non plus le beige de l'automne.
+   Les deux teintes se règlent dans Paramètres du thème > Couleurs. */
+.nat-nav__item--saison{background:var(--winter, #DDE7EE);color:var(--winter-deep, #29475A);font-weight:600;
+  padding:0 21px;margin:0;border-radius:0;letter-spacing:.01em;box-shadow:none;}
+
+.nat-nav__item--saison:hover,
+.nat-nav__item--saison.is-active{background:var(--winter-hover, #CCDBE5);color:var(--winter-deep, #29475A);box-shadow:none;}
+
+/* Tiroirs (panier, menu mobile) : fermés, ils attendent hors champ, mais leur
+   ombre de 40px débordait dans la page et grisait les deux bords de chaque
+   écran. L'ombre n'existe plus que tiroir ouvert ; fermé, le tiroir est aussi
+   masqué aux lecteurs d'écran et au clavier. */
+.nat-drawer,
+.nat-mnav{box-shadow:none;visibility:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s linear .35s;}
+
+.nat-drawer.is-open,
+.nat-mnav.is-open{visibility:visible;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s;}
+
+.nat-drawer.is-open{box-shadow:-10px 0 40px rgba(12,17,14,.2);}
+
+.nat-mnav.is-open{box-shadow:10px 0 40px rgba(12,17,14,.2);}
+
+/* Panneau sous le champ (en-tête et page de recherche), rempli par
+   assets/natelis-search.js : produits avec vignette et prix, univers et
+   pages, conseils, puis « Voir tous les résultats ». */
+.nat-search,
+.nat-psearch{position:relative;}
+
+.nat-search input::placeholder{color:#9a8b6c;}
+
+.nat-psearch .nat-ps{width:100%;}
+
+@media (max-width:1240px){
+  .nat-mega{max-width:calc(100vw - 40px);}
+  .nat-mega__cards{max-width:none;}
+  .nat-mega__card{width:auto;flex-basis:168px;}
+  .nat-mega__thumb{width:100%;height:auto;}
+}
+
+@media (max-width:1000px){
+  .nat-mega__cards{max-width:none;gap:14px;}
+  .nat-mega__card{width:auto;flex-basis:140px;}
+  .nat-mega__thumb{width:100%;height:auto;}
+}
+
+@media (max-width:900px){
+  .nat-offers__inner{padding:18px 0 24px;}
+}
+
+/* Reprise d'ensemble de l'ergonomie sur petit ecran : logo au centre exact
+   de l'en-tete, recherche accessible par une loupe, barre d'offres sur deux
+   lignes equilibrees, arguments de reassurance en deux colonnes nettes,
+   sources presse sur une rangee, pied de page compact et centre, galerie
+   produit qui defile au doigt. */
+.nat-header__left{display:flex;align-items:center;gap:2px;}
+
+.nat-header__searchbtn{display:none;}
+
+@media (max-width:900px){
+  /* En-tete : grille a trois colonnes egales — menu et loupe a gauche, logo
+       au centre, compte et panier a droite. Les deux colonnes laterales ayant
+       la meme largeur, le logo tombe au milieu de l'ecran quel que soit le
+       nombre d'icones de chaque cote. */
+  .nat-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;
+      column-gap:8px;padding-top:12px;padding-bottom:12px;}
+  .nat-header__left{grid-column:1;grid-row:1;justify-self:start;margin-left:-9px;}
+  .nat-header .nat-burger{margin:0;}
+  .nat-header__searchbtn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;
+      padding:0;margin:0;background:none;border:0;cursor:pointer;color:var(--green-deep);}
+  .nat-header > .nat-logo-link{grid-column:2;grid-row:1;margin:0;}
+  .nat-header > .nat-header__spacer{display:none;}
+  .nat-header > .nat-header__icons{grid-column:3;grid-row:1;justify-self:end;gap:18px;}
+  .nat-header__logo{height:36px !important;}
+  .nat-header .nat-logo-text{font-size:30px !important;}
+  /* la loupe deroule le champ sous l'en-tete, sur toute la largeur */
+  .nat-header.is-search-open > .nat-search{display:flex;grid-column:1 / -1;grid-row:2;
+      width:auto;height:44px;margin:12px 0 2px;}
+}
+
+@media (max-width:360px){
+  .nat-header__logo{height:31px !important;}
+  .nat-header > .nat-header__icons{gap:14px;}
+}
+
+@media (max-width:768px){
+  /* Barre d'offres : texte un peu plus petit, deux lignes equilibrees,
+       toujours centrees sur l'ecran. */
+  .nat-promo{font-size:13px;letter-spacing:.01em;}
+  .nat-promo__btn{padding:6px 26px;min-height:38px;}
+  .nat-offers__cardtitle{font-size:var(--fs-lg);}
+  /* Reassurance : deux colonnes egales, l'icone au-dessus du texte, centre. */
+  .nat-reassure__inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;
+      padding-top:28px;padding-bottom:28px;}
+  .nat-reassure__item{flex-direction:column;align-items:center;justify-content:flex-start;
+      gap:7px;min-width:0;text-align:center;}
+  .nat-reassure__icon{font-size:20px;line-height:1;}
+  .nat-reassure__title{font-size:14.5px;line-height:1.3;}
+  .nat-reassure__text{font-size:13px;line-height:1.45;margin-top:3px;}
+}
+
+@media (max-width:640px){
+  /* Pied de page : marque, inscription et reseaux centres ; champ e-mail
+       et bouton sur une seule ligne (le champ s'ecrasait en colonne) ; liens
+       sur deux colonnes ; barre legale et moyens de paiement centres. */
+  .nat-foot__top{gap:36px;padding-top:44px;padding-bottom:34px;}
+  .nat-foot__brand{text-align:center;}
+  .nat-foot__logo,
+  .nat-foot__word{margin-left:auto;margin-right:auto;}
+  .nat-foot__jointitle{margin-top:28px;}
+  .nat-foot__joindesc{margin-left:auto;margin-right:auto;font-size:14.5px;}
+  .nat-foot__form{flex-direction:row;max-width:420px;margin-left:auto;margin-right:auto;}
+  .nat-foot__input{flex:1 1 auto;min-width:0;height:50px;border-right:none;padding:0 14px;}
+  .nat-foot__submit{flex:none;height:50px;padding:0 18px;}
+  .nat-foot__social{justify-content:center;}
+  .nat-foot__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;}
+  .nat-foot__col:last-child:nth-child(odd){grid-column:1 / -1;display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-content:start;}
+  .nat-foot__col:last-child:nth-child(odd) .nat-foot__coltitle{grid-column:1 / -1;}
+  .nat-foot__link{font-size:14.5px;margin-top:12px;}
+  .nat-foot__legal{flex-direction:column;align-items:center;text-align:center;gap:16px;
+      padding-top:22px;padding-bottom:26px;}
+  .nat-foot__legallinks{justify-content:center;gap:10px 20px;}
+  .nat-foot__pay{justify-content:center;}
+}
+
+.nat-nav__list,
+.nat-mega__cardlabel{font-family:var(--sans);}
+
+.nat-foot__word,
+.nat-offers__cardtitle,
+.nat-promo__title,
+.nat-search__sub{
+  font-weight:300;letter-spacing:-.01em;}
+
+.nat-offers__cardtitle{font-weight:400;letter-spacing:0;}
+
+.nat-foot__word{font-weight:400;letter-spacing:.14em;}
+
+/* Panneau « Les offres du moment » : fond blanc, cartes sans aplat separees
+   d'un filet, petites capitales pour l'en-tete et le code. */
+.nat-offers{background:#fff;}
+
+.nat-offers__inner{padding-top:24px;padding-bottom:30px;}
+
+.nat-offers__head{padding-bottom:18px;}
+
+.nat-offers__title{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive-light);}
+
+.nat-offers__close{font-size:24px;font-weight:300;}
+
+.nat-offers__grid{gap:0;}
+
+.nat-offers__card{padding:8px 32px;background:none;border-left:1px solid var(--border);}
+
+.nat-offers__card:first-child{border-left:0;}
+
+.nat-offers__cardtitle{font-size:22px;font-weight:300;}
+
+.nat-offers__cardtext{margin-top:8px;color:var(--brown);}
+
+.nat-offers__code{padding:0 0 1px;background:none;color:var(--green-deep);border-bottom:1px solid currentColor;
+  font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1.4;}
+
+@media (max-width:768px){
+  .nat-offers__card{padding:14px 0;border-left:0;}
+  .nat-offers__card + .nat-offers__card{border-top:1px solid var(--border);}
+}
+
+/* Logo de l'en-tete un peu plus grand. Agrandi par une mise a l'echelle :
+   sa place dans la mise en page ne change pas, rien d'autre ne bouge. */
+.nat-header__logo,
+.nat-header .nat-logo-text{transform:scale(1.2);transform-origin:left center;}
+
+@media (max-width:900px){
+  .nat-header__logo,
+  .nat-header .nat-logo-text{transform:scale(1.15);transform-origin:center center;}
+}
+
+/* Fond vert uni ; logo centre en tete ; trois colonnes de liens puis, apres
+   un filet vertical, le bloc d'inscription ; barre legale centree. */
+.nat-ft{background:var(--green-deep);color:#fff;}
+
+.nat-ft__brand{display:flex;justify-content:center;padding:clamp(44px, 4.4vw, 64px) var(--nat-side) 0;}
+
+.nat-ft__logolink{display:inline-flex;}
+
+.nat-ft__logo{display:block;width:auto;}
+
+.nat-ft__word{display:block;font-size:34px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#fff;}
+
+.nat-ft__grid{box-sizing:border-box;width:min(1180px, 100% - 2 * var(--nat-side));margin:0 auto;
+  padding:clamp(36px, 3.6vw, 52px) 0 clamp(40px, 4vw, 60px);display:grid;
+  grid-template-columns:minmax(0,3fr) minmax(300px,1.35fr);align-items:start;}
+
+.nat-ft__cols{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:32px;padding-right:clamp(32px, 4vw, 64px);}
+
+.nat-ft__col{display:flex;flex-direction:column;align-items:flex-start;}
+
+.nat-ft__coltitle{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;}
+
+.nat-ft__link{margin-top:12px;font-size:15px;font-weight:400;line-height:1.35;color:rgba(255,255,255,.82);transition:color .18s ease;}
+
+.nat-ft__link:hover{color:#fff;}
+
+.nat-ft__news{padding-left:clamp(32px, 4vw, 64px);border-left:1px solid rgba(255,255,255,.22);}
+
+.nat-ft__newstitle{margin:0;font-size:21px;font-weight:500;line-height:1.25;color:#fff;}
+
+.nat-ft__newstext{margin:10px 0 0;font-size:15px;font-weight:400;line-height:1.6;color:rgba(255,255,255,.8);}
+
+.nat-ft__formwrap{margin-top:20px;}
+
+.nat-ft__form{display:flex;}
+
+.nat-ft__input{flex:1 1 auto;min-width:0;height:50px;padding:0 16px;background:transparent;
+  border:1px solid rgba(255,255,255,.6) !important;border-right:0 !important;border-radius:0 !important;box-shadow:none !important;
+  outline:none;color:#fff;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;}
+
+.nat-ft__input::placeholder{color:rgba(255,255,255,.65);}
+
+.nat-ft__input:focus{border-color:#fff !important;}
+
+.nat-ft__submit{flex:none;height:50px;padding:0 22px;background:#F3F0EA;border:1px solid #F3F0EA;border-radius:0 !important;
+  color:var(--green-deep);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease;}
+
+.nat-ft__submit:hover{background:#fff;}
+
+.nat-ft__ok{margin:0;font-size:14px;line-height:1.6;color:#fff;}
+
+.nat-ft__ok strong{letter-spacing:.06em;}
+
+.nat-ft__err{margin:0 0 10px;font-size:13px;color:#F2C6BE;}
+
+.nat-ft__social{display:flex;gap:16px;margin-top:22px;color:#fff;}
+
+.nat-ft__social:empty{display:none;}
+
+.nat-ft__social a{display:flex;opacity:.85;transition:opacity .18s ease;}
+
+.nat-ft__social a:hover{opacity:1;}
+
+.nat-ft__legal{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px var(--nat-side) 26px;
+  border-top:1px solid rgba(255,255,255,.22);text-align:center;}
+
+.nat-ft__legallinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;}
+
+.nat-ft__legallinks a{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);}
+
+.nat-ft__legallinks a:hover{color:#fff;}
+
+.nat-ft__copy{margin:0;font-size:13px;color:rgba(255,255,255,.62);}
+
+.nat-ft__pay{margin-top:2px;justify-content:center;gap:6px;}
+
+.nat-ft__pay svg,
+.nat-ft__pay .nat-pay__icon{height:20px;}
+
+@media (max-width:1024px){
+  .nat-ft__grid{grid-template-columns:1fr;}
+  .nat-ft__cols{padding-right:0;}
+  .nat-ft__news{order:-1;margin-bottom:36px;padding:0 0 36px;border-left:0;border-bottom:1px solid rgba(255,255,255,.22);
+      text-align:center;}
+  .nat-ft__newstext{max-width:460px;margin-left:auto;margin-right:auto;}
+  .nat-ft__form{max-width:460px;margin:0 auto;}
+  .nat-ft__social{justify-content:center;}
+}
+
+@media (max-width:640px){
+  .nat-ft__cols{grid-template-columns:repeat(2, minmax(0,1fr));gap:30px 20px;}
+  .nat-ft__col:last-child:nth-child(odd){grid-column:1 / -1;}
+  .nat-ft__input{padding:0 12px;}
+  .nat-ft__submit{padding:0 16px;}
+}
+
+/* Ecriture d'origine (14px, casse normale), un cran plus appuyee ;
+   « Selection d'hiver » garde sa pastille bleu givre (section 20),
+   « Ma cure » se distingue par un trait vert permanent. */
+.nat-nav__item{font-weight:600;}
+
+.nat-nav__item--diag{background:none;border:0;padding:0 21px;font-weight:600;letter-spacing:.01em;}
+
+.nat-nav__item--diag{color:var(--olive);box-shadow:inset 0 -2px 0 currentColor;}
+
+.nat-nav__item--diag:hover,
+.nat-nav__item--diag.is-active{background:none;color:var(--green-deep);box-shadow:inset 0 -2px 0 currentColor;}
+
+.nat-promo__title,
+.nat-search__sub{font-weight:400;}
+
+.nat-offers__cardtitle{font-weight:500;}
+
+/* champs a angles droits : natelis.css arrondit input[type=email] etc. en
+   !important (specificite 0,1,1) — on repond avec deux classes */
+.nat-ft .nat-ft__input{border-radius:0 !important;}

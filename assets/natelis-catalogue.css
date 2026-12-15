@@ -1,0 +1,597 @@
+/* ==========================================================================
+   Navélie — Catalogue
+   Pages de collection et de recherche, filtres, cartes produit, cases d'auto-promo, carré newsletter, pages saison.
+   Chargé après natelis.css, dans l'ordre : fondations, entete-pied, accueil,
+   catalogue, fiche-produit, panier, diagnostic, pages, attente.
+   ========================================================================== */
+
+.nat-cat-hero__body{box-sizing:border-box;width:var(--nat-col);
+  max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;}
+
+.nat-card{min-width:0;}
+
+/* natelis.css donne height:100% aux cartes. Dans un conteneur flex de hauteur
+   automatique ce pourcentage n'a rien a quoi se rapporter et la carte cesse de
+   s'etirer : chacune prend sa propre hauteur et le bouton se cale en bas de SA
+   carte, pas de la rangee. */
+.nat-card{height:auto;align-self:stretch;}
+
+/* Chaque emplacement a une hauteur FIXE : c'est ce qui aligne notes, prix et
+   boutons d'une carte a l'autre. La reference assume le blanc sous les noms
+   courts — sur sa 3e rangee, un nom d'une ligne et un nom de deux lignes ont
+   leurs notes au meme niveau. La ligne de note garde donc sa place meme vide. */
+.nat-card__media{background:#F4F3F1;aspect-ratio:1/1;}
+
+.nat-card__obj{display:block;height:30px;line-height:30px;margin-top:19px;
+  font-size:var(--fs-lg);font-weight:400;letter-spacing:0;text-transform:none;
+  color:var(--green-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* Le nom prend sa hauteur naturelle (une ou deux lignes) ; prix et note
+   partagent une ligne, calee en bas de la carte avec le bouton. Un nom court
+   ou un produit sans note ne laisse plus de trou sous le nom. */
+.nat-card__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;height:auto;line-height:30px;margin-top:0;
+  font-size:var(--fs-lg);font-weight:400;color:var(--olive);}
+
+.nat-card__row{margin-top:auto;padding-top:12px;}
+
+.nat-card__pr{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:4px 12px;margin:0 0 14px;}
+
+.nat-card__price{display:block;height:auto;line-height:1.3;margin:0;white-space:nowrap;
+  font-size:var(--fs-lg);font-weight:700;color:var(--green-deep);}
+
+.nat-card__rating{height:auto;line-height:1.3;margin:0;font-size:var(--fs-sm);
+  color:var(--green-deep);letter-spacing:0;white-space:nowrap;}
+
+.nat-card__rating span{font-size:var(--fs-sm);color:var(--brown);letter-spacing:0;margin-left:1px;}
+
+.nat-card__compare{font-size:var(--fs-base);margin-left:8px;}
+
+.nat-card__add{height:56px;font-size:var(--fs-base);}
+
+.nat-season-banner{position:relative;overflow:hidden;min-height:220px;display:flex;
+  align-items:center;justify-content:center;text-align:center;padding:34px 40px;}
+
+.nat-season-banner__img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 58%;display:block;}
+
+.nat-season-banner__veil{position:absolute;inset:0;
+  background:radial-gradient(46% 78% at 50% 52%, rgba(20,26,16,.46), rgba(20,26,16,0) 74%),
+             linear-gradient(180deg, rgba(20,26,16,.20), rgba(20,26,16,.30));}
+
+.nat-season-banner__body{position:relative;z-index:2;max-width:720px;color:#fff;}
+
+.nat-season-banner__title{font-family:var(--serif);font-weight:500;
+  line-height:1.16;letter-spacing:.005em;margin:0;
+  text-shadow:0 2px 6px rgba(12,17,14,.55),0 4px 26px rgba(12,17,14,.45);}
+
+.nat-season-banner__sub{font-size:var(--fs-md);line-height:26px;margin:10px 0 0;color:#fff;
+  text-shadow:0 1px 5px rgba(12,17,14,.6),0 2px 18px rgba(12,17,14,.4);}
+
+.nat-season-banner__title{font-size:var(--fs-2xl);line-height:1.14;}
+
+.nat-card__add{font-size:var(--fs-base);}
+
+.nat-cat-grid{box-sizing:border-box;width:var(--nat-col);max-width:none;
+  margin-left:auto;margin-right:auto;}
+
+/* La reference n'a pas de colonne de filtres : la grille occupe toute la
+   largeur utile et les filtres passent en pastilles au-dessus. */
+.nat-cat-grid{display:block;padding:44px 0 72px;}
+
+.nat-cat-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+
+.nat-cat-filters .nat-filter{display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 15px;border:1px solid var(--border);border-radius:999px;
+  font-size:var(--fs-sm);color:var(--brown-dark);
+  transition:border-color .15s,color .15s;}
+
+.nat-cat-filters .nat-filter:hover{border-color:var(--olive-light);color:var(--olive);}
+
+.nat-cat-filters .nat-filter.is-active{border-color:var(--olive);color:var(--olive);font-weight:700;}
+
+.nat-cat-count{font-size:var(--fs-sm);color:var(--brown);margin:0 0 20px;}
+
+.nat-card__media:hover .nat-card__img--2,
+.nat-rprod:hover .nat-rprod__media img{transform:none;}
+
+.nat-card__media:hover .nat-card__img--2{opacity:1;}
+
+/* Une seule page de liste pour tout le site (sections/main-collection) :
+   fil d'Ariane, bannière, puis la barre d'outils de la référence — tri dans
+   une pastille à gauche, « Filtrer » à droite — et la grille. */
+.nat-list__top{padding-top:18px;}
+
+.nat-list__crumbs{font-size:var(--fs-xs);color:#9a8b6c;margin:0 0 12px;}
+
+.nat-list__crumbs a{color:inherit;}
+
+.nat-list__crumbs span{color:var(--green-deep);}
+
+.nat-season-banner--plain{background:var(--pale);}
+
+.nat-season-banner--plain .nat-season-banner__body,
+.nat-season-banner--plain .nat-season-banner__title,
+.nat-season-banner--plain .nat-season-banner__sub{color:var(--green-deep);text-shadow:none;}
+
+.nat-cat-grid.nat-list{padding-top:26px;}
+
+.nat-list__bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;}
+
+.nat-list__left{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+
+.nat-list__count{font-size:var(--fs-sm);color:var(--brown);}
+
+.nat-cat-filters[hidden]{display:none;}
+
+.nat-list__empty{grid-column:1 / -1;color:var(--brown);}
+
+.nat-list__pages{margin-top:48px;text-align:center;}
+
+/* Tuile auto-promo : classe propre, .nat-promo étant la barre d'annonce. */
+.nat-gpromo{position:relative;display:block;overflow:hidden;min-height:320px;
+  background:var(--green-deep);color:#fff;text-decoration:none;}
+
+.nat-gpromo--wide{grid-column:span 2;}
+
+.nat-gpromo__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+
+.nat-gpromo__veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,26,16,.62) 0%,rgba(20,26,16,.12) 46%,rgba(20,26,16,.48) 100%);}
+
+.nat-gpromo--dark{background:var(--pale);color:var(--green-deep);}
+
+.nat-gpromo--dark .nat-gpromo__veil{display:none;}
+
+.nat-gpromo__body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  align-items:center;text-align:center;padding:28px 22px 22px;}
+
+.nat-gpromo__top{display:flex;flex-direction:column;gap:10px;}
+
+.nat-gpromo__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);line-height:1.15;}
+
+.nat-gpromo__text{font-size:var(--fs-sm);line-height:1.5;}
+
+.nat-gpromo__btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;
+  background:#fff;color:var(--green-deep);font-size:var(--fs-base);border-radius:4px;transition:background .15s;}
+
+.nat-gpromo:hover .nat-gpromo__btn{background:var(--pale);}
+
+.nat-gpromo--dark .nat-gpromo__btn{background:var(--green-deep);color:#fff;}
+
+/* Cases de comblement (snippets/grid-fill) : quand les produits ne
+   remplissent pas la derniere rangee, une tuile prend la place exacte des
+   cases vides. Une tuile est rendue pour chaque nombre de colonnes ; seule
+   celle de la largeur d'ecran en cours s'affiche (3 colonnes a partir de
+   769px, 2 en dessous — cf. .nat-grid--products). */
+.nat-gfill{display:none;grid-column:span var(--span, 1);min-height:300px;
+  flex-direction:column;align-items:center;justify-content:center;
+  background:var(--pale);color:var(--green-deep);}
+
+@media (min-width:769px){
+  .nat-gfill--c3{display:flex;}
+}
+
+@media (max-width:768px){
+  .nat-gfill--c2{display:flex;}
+}
+
+.nat-gfill__body{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;
+  align-items:center;gap:12px;width:100%;max-width:480px;padding:30px 22px;text-align:center;}
+
+.nat-gfill__eyebrow{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--olive-light);}
+
+.nat-gfill__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);line-height:1.15;
+  text-wrap:balance;}
+
+.nat-gfill--wide .nat-gfill__title{font-size:var(--fs-2xl);}
+
+.nat-gfill__text{font-size:var(--fs-sm);line-height:1.6;color:var(--brown-dark);}
+
+.nat-gfill__code{display:inline-block;margin:6px 0 0 4px;padding:5px 11px;border:1px dashed var(--olive);
+  background:#fff;color:var(--green-deep);font-weight:700;letter-spacing:.12em;line-height:1.2;}
+
+.nat-gfill__btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  padding:0 24px;margin-top:6px;border:1px solid var(--green-deep);border-radius:4px;
+  background:var(--green-deep);color:#fff;font-family:var(--sans);font-size:var(--fs-sm);font-weight:600;
+  cursor:pointer;transition:background .15s,border-color .15s;}
+
+.nat-gfill__btn:hover,
+.nat-gfill:hover a.nat-gfill__btn,
+a.nat-gfill:hover .nat-gfill__btn{background:var(--olive);border-color:var(--olive);}
+
+.nat-gfill__btn.is-done{background:var(--olive);border-color:var(--olive);}
+
+/* avec un visuel : texte clair sur voile sombre, comme les autres tuiles */
+.nat-gfill--img{background:var(--green-deep);color:#fff;}
+
+.nat-gfill--img .nat-gfill__eyebrow,
+.nat-gfill--img .nat-gfill__text{color:#fff;}
+
+.nat-gfill--img .nat-gpromo__veil{background:rgba(20,26,16,.52);}
+
+.nat-gfill--img .nat-gfill__code{background:transparent;border-color:#fff;color:#fff;}
+
+.nat-gfill--img .nat-gfill__btn{background:#fff;border-color:#fff;color:var(--green-deep);}
+
+.nat-gfill--img .nat-gfill__btn:hover,
+a.nat-gfill--img:hover .nat-gfill__btn{background:var(--pale);border-color:var(--pale);}
+
+/* Panneau sombre et photo à parts égales, sous la grille des pages de liste. */
+.nat-nlsq{padding:24px 0 72px;}
+
+.nat-nlsq__box{box-sizing:border-box;width:var(--nat-col);max-width:none;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;
+  min-height:420px;background:var(--green-deep);}
+
+.nat-nlsq__box--solo{grid-template-columns:1fr;}
+
+.nat-nlsq__panel{display:flex;flex-direction:column;justify-content:center;padding:56px 7%;color:#fff;}
+
+.nat-nlsq__title{font-family:var(--serif);font-weight:500;font-size:var(--fs-2xl);line-height:1.12;margin:0;color:#fff;}
+
+.nat-nlsq__lead{font-weight:700;font-size:var(--fs-base);margin:18px 0 0;}
+
+.nat-nlsq__text{font-size:var(--fs-base);line-height:1.6;margin:6px 0 0;opacity:.9;}
+
+.nat-nlsq__form{display:flex;margin-top:26px;max-width:440px;}
+
+.nat-nlsq__input{flex:1;min-width:0;height:48px;padding:0 16px;border:1px solid #fff;border-right:0;
+  background:transparent;color:#fff;font-family:var(--sans);font-size:var(--fs-sm);}
+
+.nat-nlsq__input::placeholder{color:rgba(255,255,255,.72);}
+
+.nat-nlsq__input:focus{outline:none;background:rgba(255,255,255,.08);}
+
+.nat-nlsq__btn{flex:none;height:48px;padding:0 24px;border:1px solid #fff;background:#fff;color:var(--green-deep);
+  font-family:var(--sans);font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;}
+
+.nat-nlsq__btn:hover{background:var(--pale);}
+
+.nat-nlsq__ok{margin:22px 0 0;font-weight:600;}
+
+.nat-nlsq__err{margin-top:18px;font-size:var(--fs-sm);color:#ffd9cf;}
+
+.nat-nlsq__legal{font-size:var(--fs-xs);opacity:.72;margin:14px 0 0;}
+
+.nat-nlsq__media{position:relative;min-height:320px;}
+
+.nat-nlsq__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+
+.nat-season-banner--plain{overflow:visible;}
+
+@media (max-width:900px){
+  .nat-nlsq__box{grid-template-columns:1fr;}
+  .nat-nlsq__panel{padding:44px 28px;}
+  .nat-nlsq__media{min-height:260px;}
+}
+
+@media (max-width:768px){
+  .nat-card__obj{height:24px;line-height:24px;margin-top:14px;}
+  .nat-card__name{line-height:24px;}
+  .nat-card__pr{margin-bottom:10px;}
+  .nat-card__add{height:46px;}
+  .nat-season-banner{min-height:150px;padding:24px 20px;}
+  .nat-gpromo{min-height:260px;}
+  .nat-gpromo--wide{grid-column:1 / -1;}
+  .nat-gpromo__title{font-size:var(--fs-lg);}
+}
+
+@media (max-width:560px){
+  .nat-nlsq__form{flex-direction:column;}
+  /* en colonne, flex:1 (base 0) écrasait le champ à la hauteur de son texte */
+  .nat-nlsq__input{flex:0 0 auto;width:100%;border-right:1px solid #fff;}
+  .nat-nlsq__btn{margin-top:8px;}
+  .nat-list__count{display:none;}
+}
+
+@media (max-width:768px){
+  /* Cartes produit : la note tient sur la largeur d'une demi-colonne. */
+  .nat-card__rating,
+  .nat-card__rating span{font-size:12px;}
+  /* Tuiles auto-promo : voile plus dense, le texte reste lisible sur le
+       visuel quand la tuile est etroite. */
+  .nat-gpromo__veil{background:linear-gradient(180deg,rgba(20,26,16,.72) 0%,rgba(20,26,16,.48) 55%,rgba(20,26,16,.62) 100%);}
+  .nat-gpromo__body{padding:22px 14px 14px;}
+  .nat-gpromo__text{font-size:12.5px;}
+  .nat-gfill__body{padding:24px 14px;gap:10px;}
+  .nat-gfill__title{font-size:var(--fs-lg);}
+  .nat-gfill--wide .nat-gfill__title{font-size:var(--fs-xl);}
+  .nat-gfill__btn{width:100%;padding:0 12px;}
+}
+
+/* Plus de grande banniere : un en-tete editorial — titre en grand, texte de
+   la collection a cote, puis la navigation entre collections — et une
+   grille de trois cartes plus grandes, sur fond lin, pour que chaque produit
+   ait de la presence. Les tuiles auto-promo et le carre d'inscription
+   restent tels quels. */
+.nat-chead{box-sizing:border-box;width:var(--nat-col);margin:0 auto;padding-top:20px;}
+
+.nat-chead .nat-list__crumbs{margin:0 0 clamp(26px, 3vw, 46px);}
+
+.nat-chead__main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:end;
+  gap:20px 64px;padding-bottom:clamp(22px, 2.2vw, 34px);border-bottom:1px solid var(--border);}
+
+.nat-chead__title{font-family:var(--serif);font-weight:400;font-size:clamp(42px, 4.6vw, 72px);
+  line-height:.98;letter-spacing:-.01em;color:var(--green-deep);margin:0;}
+
+.nat-chead__desc{font-size:var(--fs-base);line-height:1.7;color:var(--brown-dark);margin:0;}
+
+.nat-chead__count{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--olive-light);margin:12px 0 0;}
+
+.nat-cnav{display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:16px;}
+
+.nat-cnav__item{padding:5px 0;border-bottom:1px solid transparent;font-size:var(--fs-sm);
+  color:var(--brown);white-space:nowrap;transition:color .15s,border-color .15s;}
+
+.nat-cnav__item:hover{color:var(--green-deep);}
+
+.nat-cnav__item.is-active{color:var(--green-deep);font-weight:600;border-bottom-color:var(--green-deep);}
+
+.nat-cat-grid.nat-list{padding-top:clamp(22px, 2.4vw, 36px);}
+
+.nat-list .nat-list__bar{margin-bottom:clamp(22px, 2.4vw, 34px);}
+
+.nat-list .nat-pill{height:34px;padding:0;border:0;border-radius:0 !important;background:none;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep);}
+
+.nat-list .nat-pill:hover{background:none;color:var(--olive);}
+
+.nat-list .nat-pill--select select{padding:0 24px 0 0;border-radius:0 !important;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+
+.nat-list .nat-pill--select .nat-pill__icon{right:0;}
+
+.nat-list .nat-cat-filters{margin:-8px 0 28px;}
+
+.nat-list .nat-grid--products{gap:clamp(40px, 4vw, 64px) clamp(16px, 2vw, 30px);}
+
+.nat-list .nat-card__media{aspect-ratio:4/5;background:#F3F0EA;}
+
+/* le blanc des photos produit se fond dans le lin du fond */
+.nat-list .nat-card__img--1{mix-blend-mode:multiply;}
+
+.nat-list .nat-card__badge{top:14px;left:14px;padding:6px 10px;border-radius:0 !important;background:#fff;
+  color:var(--green-deep);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+
+.nat-list .nat-card__badge--promo{color:var(--terra);}
+
+.nat-list .nat-card__obj{height:auto;margin-top:18px;line-height:1.4;font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--olive-light);}
+
+.nat-list .nat-card__name{margin-top:6px;font-family:var(--serif);font-weight:500;
+  font-size:clamp(22px, 1.8vw, 27px);line-height:1.15;color:var(--green-deep);}
+
+.nat-list .nat-card__price{font-size:var(--fs-md);}
+
+.nat-list .nat-card__add{height:50px;border:1px solid var(--green-deep);background:transparent;
+  color:var(--green-deep);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+
+.nat-list .nat-card__add:hover{background:var(--green-deep);color:#fff;}
+
+@media (max-width:900px){
+  .nat-chead__main{grid-template-columns:1fr;align-items:start;}
+}
+
+@media (max-width:768px){
+  .nat-chead__title{font-size:40px;}
+  /* collections : une rangee qui defile au doigt */
+  .nat-cnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:22px;
+      margin-right:calc(-1 * var(--nat-side));padding-right:var(--nat-side);}
+  .nat-cnav::-webkit-scrollbar{display:none;}
+  .nat-list .nat-grid--products{gap:36px 14px;}
+  .nat-list .nat-card__obj{margin-top:12px;font-size:10px;letter-spacing:.1em;}
+  .nat-list .nat-card__name{font-size:19px;}
+  .nat-list .nat-card__price{font-size:var(--fs-base);}
+  .nat-list .nat-card__add{height:44px;font-size:11px;letter-spacing:.08em;}
+  .nat-list .nat-card__badge{top:8px;left:8px;padding:4px 7px;font-size:9.5px;}
+}
+
+.nat-chead__title,
+.nat-gfill__title,
+.nat-gpromo__title,
+.nat-list .nat-card__name,
+.nat-nlsq__title,
+.nat-season-banner__title{
+  font-weight:300;letter-spacing:-.01em;}
+
+/* noms de produits et d'articles : un cran plus appuyes, pour la lecture */
+.nat-list .nat-card__name{font-weight:400;letter-spacing:0;}
+
+.nat-list .nat-card__name{font-size:clamp(18px, 1.4vw, 21px);line-height:1.3;}
+
+.nat-chead__title{font-size:clamp(36px, 3.8vw, 58px);letter-spacing:-.02em;}
+
+@media (max-width:768px){
+  .nat-list .nat-card__name{font-size:17px;}
+  .nat-chead__title{font-size:34px;}
+}
+
+/* Tuiles auto-promo des grilles (« Trouvez votre cure », « Moins cher en
+   routine ») : une seule ecriture, celle du duo d'offres de l'accueil —
+   texte en bas a gauche sur un degrade, appel souligne en petites capitales
+   avec une fleche. Sans visuel, meme mise en page sur fond lin. */
+.nat-gpromo__veil,
+.nat-gfill--img .nat-gpromo__veil{
+  background:linear-gradient(0deg,rgba(16,21,13,.80) 0%,rgba(16,21,13,.46) 36%,rgba(16,21,13,.06) 64%,rgba(16,21,13,0) 76%);
+  transition:background-color .5s ease;}
+
+.nat-gpromo:hover .nat-gpromo__veil{background-color:rgba(16,21,13,.12);}
+
+.nat-gpromo__body,
+.nat-gfill__body{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;
+  justify-content:flex-end;align-items:flex-start;gap:0;max-width:none;width:auto;
+  padding:clamp(22px, 2.2vw, 34px);text-align:left;}
+
+.nat-gpromo__top{display:flex;flex-direction:column;gap:10px;max-width:440px;}
+
+.nat-gpromo__title,
+.nat-gfill__title,
+.nat-gfill--wide .nat-gfill__title{font-size:clamp(22px, 1.9vw, 30px);font-weight:300;line-height:1.15;}
+
+.nat-gpromo__text{font-size:var(--fs-sm);line-height:1.6;color:rgba(255,255,255,.86);}
+
+.nat-gfill{background:#F3F0EA;justify-content:flex-end;}
+
+.nat-gfill__eyebrow{margin-bottom:10px;}
+
+.nat-gfill__title{max-width:440px;}
+
+.nat-gfill__text{margin-top:10px;max-width:440px;color:var(--brown-dark);}
+
+.nat-gfill--img .nat-gfill__eyebrow{color:rgba(255,255,255,.8);}
+
+.nat-gfill--img .nat-gfill__text{color:rgba(255,255,255,.86);}
+
+.nat-gpromo__btn,
+.nat-gfill__btn,
+.nat-gfill--img .nat-gfill__btn,
+.nat-gpromo:hover .nat-gpromo__btn,
+.nat-gfill__btn:hover,
+.nat-gfill--img .nat-gfill__btn:hover,
+.nat-gfill__btn.is-done{
+  position:relative;display:inline-flex;align-items:center;gap:10px;width:auto;height:auto;min-height:0;
+  margin-top:18px;padding:0 0 7px;border:0;border-radius:0 !important;background:none;color:inherit;
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}
+
+.nat-gpromo__btn::before,
+.nat-gfill__btn::before{content:"→";order:1;transition:transform .45s ease;}
+
+.nat-gpromo__btn::after,
+.nat-gfill__btn::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;
+  background:currentColor;transform-origin:left;transform:scaleX(.55);transition:transform .45s ease;}
+
+.nat-gpromo:hover .nat-gpromo__btn::after,
+.nat-gfill:hover .nat-gfill__btn::after{transform:scaleX(1);}
+
+.nat-gpromo:hover .nat-gpromo__btn::before,
+.nat-gfill:hover .nat-gfill__btn::before{transform:translateX(4px);}
+
+.nat-gpromo--dark .nat-gpromo__btn{color:var(--green-deep);}
+
+/* Carre « -15 % sur votre premiere cure » : accroche en petites capitales
+   au-dessus du titre, titre en lettres fines, champ souligne d'un trait et
+   bouton en simple lien flechee. */
+.nat-nlsq__panel{padding:clamp(40px, 4.6vw, 72px) 7%;}
+
+.nat-nlsq__lead{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72);}
+
+.nat-nlsq__title{font-size:clamp(30px, 2.7vw, 42px);font-weight:300;line-height:1.12;}
+
+.nat-nlsq__text{max-width:440px;margin-top:14px;opacity:.82;}
+
+.nat-nlsq__form{max-width:440px;margin-top:34px;border-bottom:1px solid rgba(255,255,255,.7);}
+
+.nat-nlsq__input{height:50px;padding:0;border:0 !important;border-radius:0 !important;background:none;font-size:var(--fs-base);}
+
+.nat-nlsq__input:focus{background:none;}
+
+.nat-nlsq__btn,
+.nat-nlsq__btn:hover{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 0 0 16px;
+  border:0;border-radius:0 !important;background:none;color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;}
+
+.nat-nlsq__btn:hover{opacity:.75;}
+
+.nat-nlsq__legal{margin-top:16px;}
+
+@media (max-width:768px){
+  .nat-gpromo__body,
+  .nat-gfill__body{padding:18px 14px;}
+  .nat-gpromo__title,
+  .nat-gfill__title,
+  .nat-gfill--wide .nat-gfill__title{font-size:19px;}
+  .nat-gpromo__text,
+  .nat-gfill__text{font-size:12.5px;}
+  .nat-gpromo__btn,
+  .nat-gfill__btn,
+  .nat-gfill--img .nat-gfill__btn{margin-top:12px;font-size:10.5px;letter-spacing:.1em;}
+  .nat-gpromo__veil,
+  .nat-gfill--img .nat-gpromo__veil{
+      background:linear-gradient(0deg,rgba(16,21,13,.84) 0%,rgba(16,21,13,.55) 45%,rgba(16,21,13,.1) 75%,rgba(16,21,13,0) 88%);}
+}
+
+@media (max-width:560px){
+  .nat-nlsq__form{flex-direction:row;}
+  .nat-nlsq__input{flex:1 1 auto;width:auto;border-right:0 !important;}
+  .nat-nlsq__btn{margin-top:0;}
+}
+
+/* Tuiles auto-promo : message centre sur un voile plus uniforme, titre plus
+   grand, et un vrai bouton a contour blanc — l'offre se lit au premier coup
+   d'oeil. Sans visuel (fond lin), contour vert. */
+.nat-gpromo__veil,
+.nat-gfill--img .nat-gpromo__veil{
+  background:radial-gradient(70% 60% at 50% 55%,rgba(16,21,13,.58),rgba(16,21,13,.30) 70%),rgba(16,21,13,.18);}
+
+.nat-gpromo__body,
+.nat-gfill__body{justify-content:center;align-items:center;text-align:center;
+  padding:clamp(24px, 2.6vw, 40px);}
+
+.nat-gpromo__top{align-items:center;max-width:380px;}
+
+.nat-gpromo__title,
+.nat-gfill__title,
+.nat-gfill--wide .nat-gfill__title{font-size:clamp(26px, 2.2vw, 34px);
+  line-height:1.12;text-shadow:0 1px 14px rgba(12,17,14,.25);}
+
+.nat-gfill:not(.nat-gfill--img) .nat-gfill__title{text-shadow:none;}
+
+.nat-gpromo__text,
+.nat-gfill__text{max-width:380px;font-size:var(--fs-base);line-height:1.55;}
+
+.nat-gpromo__text,
+.nat-gfill--img .nat-gfill__text{color:#fff;}
+
+.nat-gfill__eyebrow{font-size:11.5px;letter-spacing:.18em;}
+
+.nat-gpromo__btn,
+.nat-gfill__btn,
+.nat-gfill--img .nat-gfill__btn,
+.nat-gpromo:hover .nat-gpromo__btn,
+.nat-gfill__btn:hover,
+.nat-gfill--img .nat-gfill__btn:hover,
+.nat-gfill__btn.is-done{
+  margin-top:24px;padding:14px 24px;border:1px solid currentColor;transition:background-color .3s ease,color .3s ease;}
+
+.nat-gpromo__btn::after,
+.nat-gfill__btn::after{display:none;}
+
+.nat-gpromo:hover .nat-gpromo__btn,
+.nat-gfill--img:hover .nat-gfill__btn{background:#fff;color:var(--green-deep);}
+
+.nat-gfill:not(.nat-gfill--img):hover .nat-gfill__btn{background:var(--green-deep);color:#fff;}
+
+@media (max-width:768px){
+  .nat-gpromo__body,
+  .nat-gfill__body{padding:18px 12px;}
+  .nat-gpromo__title,
+  .nat-gfill__title,
+  .nat-gfill--wide .nat-gfill__title{font-size:20px;}
+  .nat-gpromo__text,
+  .nat-gfill__text{font-size:12.5px;}
+  .nat-gpromo__btn,
+  .nat-gfill__btn,
+  .nat-gfill--img .nat-gfill__btn{margin-top:14px;padding:11px 12px;font-size:10px;letter-spacing:.08em;}
+}
+
+.nat-chead__title,
+.nat-gfill__title,
+.nat-gpromo__title,
+.nat-gfill--wide .nat-gfill__title,
+.nat-nlsq__title,
+.nat-season-banner__title{font-weight:400;}
+
+.nat-list .nat-card__name{font-weight:500;}
+
+.nat-chead__title{text-wrap:balance;}
+
+/* cartes produit : format d'origine (nom en vert), nom un cran plus appuye */
+.nat-card__name,
+.nat-list .nat-card__name{font-weight:600;}
+
+/* note Judge.me sur les cartes, uniquement quand il existe de vrais avis */
+.nat-card__stars{display:block;margin:0 0 4px;font-size:13px;color:var(--green-deep);letter-spacing:.04em;white-space:nowrap;}
+
+.nat-card__stars span{margin-left:6px;color:var(--brown);letter-spacing:0;}

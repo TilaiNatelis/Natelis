@@ -15,3 +15,30 @@ Rules:
 - Elle ne couvre que le code actuel du thème (`.graphifyignore` écarte les documents de cadrage anciens et les images).
 - Elle se met à jour toute seule : au démarrage de chaque session (`.claude/hooks/session-start.sh`, qui réinstalle Graphify si besoin) et à chaque message (`.claude/hooks/graph-update.sh`).
 - Avant chaque commit qui modifie le thème, lancer `graphify update .` et inclure `graphify-out/` dans le commit, pour que la carte du dépôt corresponde toujours à la dernière version envoyée sur le site.
+
+## Styles Navélie : un fichier par zone
+
+`assets/natelis.css` (base d'origine) puis, dans cet ordre (chargés par `layout/theme.liquid` et `layout/password.liquid`) :
+
+| Fichier | Contenu |
+|---|---|
+| `natelis-fondations.css` | variables, typographie, boutons, champs, grilles, règles communes |
+| `natelis-entete-pied.css` | barre d'annonce, offres, en-tête, menus, recherche prédictive, tiroir panier, réassurance, pied de page |
+| `natelis-accueil.css` | héros, Nos essentiels, offres, univers, bandeau d'avis, valeurs, rails, Suivez-nous |
+| `natelis-catalogue.css` | collections, recherche, filtres, cartes produit, auto-promo, newsletter, pages saison |
+| `natelis-fiche-produit.css` | galerie, achat, formats, rythme, orbite, provenance, avis, FAQ produit |
+| `natelis-panier.css` | page panier |
+| `natelis-diagnostic.css` | Ma cure |
+| `natelis-pages.css` | FAQ, contact, compte, journal, conseils, histoire, légal, suivi |
+| `natelis-attente.css` | page d'attente |
+
+Règles :
+- Pour une retouche, ouvrir uniquement le fichier de la zone concernée (et `natelis-fondations.css` si la règle est commune).
+- Ajouter une règle à la fin du fichier de sa zone ; ne pas recréer de fichier « overrides » qui empile des corrections.
+- Une même classe ne doit être stylée que dans le fichier de sa zone.
+
+## Vérifications à l'écran (économie de tokens)
+
+- Captures cadrées sur la zone modifiée (`clip` ou capture d'un élément), à 1x, plutôt que des pages entières.
+- Une capture pleine page seulement si la demande porte sur l'ensemble de la page.
+- Préférer une mesure chiffrée (position, taille, style calculé) quand elle suffit à vérifier.

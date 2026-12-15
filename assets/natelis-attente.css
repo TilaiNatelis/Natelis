@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Navélie — Page d'attente
+   Page protégée par mot de passe avant l'ouverture.
+   Chargé après natelis.css, dans l'ordre : fondations, entete-pied, accueil,
+   catalogue, fiche-produit, panier, diagnostic, pages, attente.
+   ========================================================================== */
+
+/* Panneau de texte et photo à parts égales, comme le carré d'inscription ;
+   décompte en quatre cases, formulaire d'une ligne, puis l'aperçu des
+   univers (mêmes tuiles que l'accueil) et la bande de réassurance. */
+.nat-soon{display:grid;grid-template-columns:1fr 1fr;min-height:min(100vh, 900px);background:#fff;}
+
+.nat-soon__panel{display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(40px, 5vw, 90px) clamp(24px, 6vw, 110px);}
+
+.nat-soon__logo img{display:block;height:clamp(38px, 3.2vw, 52px);width:auto;}
+
+.nat-soon__eyebrow{margin:clamp(28px, 3vw, 46px) 0 0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--olive-light);}
+
+.nat-soon__title{margin:12px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(34px, 3.4vw, 54px);
+  line-height:1.06;color:var(--green-deep);}
+
+.nat-soon__text{max-width:520px;margin:18px 0 0;font-size:var(--fs-md);line-height:1.65;color:var(--brown-dark);}
+
+.nat-soon__count{display:flex;gap:10px;margin:30px 0 0;}
+
+.nat-soon__count[hidden]{display:none;}
+
+.nat-soon__unit{min-width:84px;padding:14px 10px 11px;background:var(--pale);text-align:center;}
+
+.nat-soon__unit span{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(30px, 2.5vw, 42px);
+  line-height:1;color:var(--green-deep);font-variant-numeric:tabular-nums;}
+
+.nat-soon__unit small{display:block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--olive-light);}
+
+.nat-soon__done{margin:30px 0 0;font-family:var(--serif);font-size:var(--fs-xl);color:var(--green-deep);}
+
+.nat-soon__form{margin:30px 0 0;max-width:500px;}
+
+.nat-soon__row{display:flex;}
+
+.nat-soon__input{flex:1;min-width:0;height:52px;padding:0 18px;border:1px solid var(--green-deep);border-right:0;
+  border-radius:0!important;background:#fff;font-family:var(--sans);font-size:var(--fs-base);color:var(--green-deep);}
+
+.nat-soon__input:focus{outline:2px solid var(--olive);outline-offset:-2px;}
+
+.nat-soon__btn{flex:none;height:52px;padding:0 26px;border:1px solid var(--green-deep);background:var(--green-deep);
+  color:#fff;font-family:var(--sans);font-size:var(--fs-xs);font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;transition:background .15s;}
+
+.nat-soon__btn:hover{background:var(--olive);}
+
+.nat-soon__ok{margin:0;padding:14px 18px;background:var(--pale);font-weight:600;color:var(--green-deep);}
+
+.nat-soon__err{margin:10px 0 0;font-size:var(--fs-sm);color:var(--terra);}
+
+.nat-soon__legal{max-width:500px;margin:12px 0 0;font-size:var(--fs-xs);line-height:1.5;color:var(--brown);}
+
+.nat-soon__media{position:relative;min-height:420px;background:var(--pale);}
+
+.nat-soon__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+
+.nat-soon__cats{padding:var(--nat-space) 0;}
+
+.nat-soon__catstitle{margin:0 0 clamp(18px, 1.8vw, 30px);}
+
+.nat-soon__staff{padding:22px var(--nat-side) 28px;text-align:center;font-size:var(--fs-sm);color:var(--brown);}
+
+.nat-soon__staff summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+
+.nat-soon__staffrow{display:flex;justify-content:center;gap:8px;margin-top:12px;}
+
+.nat-soon__staffrow input{height:40px;padding:0 14px;border:1px solid var(--border);font-family:var(--sans);}
+
+.nat-soon__staffrow button{height:40px;padding:0 18px;border:1px solid var(--green-deep);background:#fff;
+  color:var(--green-deep);font-family:var(--sans);font-weight:600;cursor:pointer;}
+
+.nat-soon__copy{margin:14px 0 0;font-size:var(--fs-xs);}
+
+@media (max-width:900px){
+  .nat-soon{grid-template-columns:1fr;min-height:0;}
+  .nat-soon__media{order:-1;min-height:240px;}
+  .nat-soon__unit{flex:1;min-width:0;}
+}
+
+@media (max-width:560px){
+  .nat-soon__row{flex-direction:column;}
+  .nat-soon__input{flex:0 0 auto;width:100%;border-right:1px solid var(--green-deep);}
+  .nat-soon__btn{margin-top:8px;}
+}
+
+.nat-soon__done,
+.nat-soon__title,
+.nat-soon__unit span{
+  font-weight:300;letter-spacing:-.01em;}
+
+.nat-soon__title,
+.nat-soon__done,
+.nat-soon__unit span{font-weight:400;}
