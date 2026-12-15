@@ -334,7 +334,8 @@
   {%- comment -%} ---------- rythme de la cure : pleine largeur, juste avant la composition ---------- {%- endcomment -%}
   {%- render 'product-steps', steps_product: p,
         steps_title: section.settings.steps_title,
-        steps_fallback: section.settings.steps_default -%}
+        steps_fallback: section.settings.steps_default,
+        steps_section: section.id -%}
 
   {%- comment -%} ---------- ce que contient chaque prise : pleine largeur ---------- {%- endcomment -%}
   {%- render 'product-formula', f_product: p,

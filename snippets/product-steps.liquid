@@ -6,7 +6,7 @@
   Une étape par ligne :   titre | délai | phrase
   Le produit peut définir ses étapes via le métachamp custom.rythme ; sinon le
   rythme générique de la section (paramètre steps_fallback).
-  Paramètres : steps_product, steps_title, steps_fallback
+  Paramètres : steps_product, steps_title, steps_fallback, steps_section (id de la section, pour l'ancre d'achat)
 {%- endcomment -%}
 {%- assign st_raw = steps_product.metafields.custom.rythme | default: steps_fallback -%}
 {%- if st_raw != blank -%}
@@ -14,6 +14,12 @@
   {%- assign st_n = 0 -%}
   {%- for line in st_lines -%}{%- assign l = line | strip -%}{%- if l != blank -%}{%- assign st_n = st_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
   {%- assign st_id = 'NatCr-' | append: steps_product.id -%}
+  {%- comment -%} repères propres au produit, affichés à côté de chaque étape {%- endcomment -%}
+  {%- assign f_usage = steps_product.metafields.custom.usage.value -%}
+  {%- assign f_fmt = steps_product.metafields.custom.format.value | default: steps_product.variants.first.title -%}
+  {%- assign f_duree = steps_product.metafields.custom.duree.value -%}
+  {%- assign f_lot = '' -%}
+  {%- for v in steps_product.variants -%}{%- if v.title contains 'Lot' -%}{%- assign f_lot = v.metafields.custom.duree.value -%}{%- endif -%}{%- endfor -%}
   <section class="nat-cr" style="--n:{{ st_n }};" data-cr id="{{ st_id }}">
     <div class="nat-cr__top">
       <h2 class="nat-cr__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
@@ -58,10 +64,23 @@
               {%- endcase -%}
             </span>
             <div class="nat-cr__body">
-              <p class="nat-cr__count">{% if st_i < 9 %}0{% endif %}{{ st_i | plus: 1 }} / {% if st_n < 10 %}0{% endif %}{{ st_n }} · {{ parts[1] | strip }}</p>
+              <p class="nat-cr__big">{{ parts[1] | strip | default: parts[0] }}</p>
               <h3 class="nat-cr__name">{{ parts[0] | strip }}</h3>
               {%- if parts[2] != blank -%}<p class="nat-cr__text">{{ parts[2] | strip }}</p>{%- endif -%}
+              <p class="nat-cr__count">Étape {{ st_i | plus: 1 }} sur {{ st_n }}</p>
             </div>
+            {%- capture facts -%}
+              {%- if st_i == 0 and f_usage != blank -%}
+                <div class="nat-cr__fact"><span>Votre prise</span><p>{{ f_usage }}</p></div>
+              {%- elsif st_i == 1 -%}
+                <div class="nat-cr__fact"><span>Le bon réflexe</span><p>Une prise chaque jour, au même moment : la régularité compte plus que tout.</p></div>
+                {%- if f_fmt != blank and f_duree != blank -%}<div class="nat-cr__fact"><span>Votre flacon</span><p>{{ f_fmt }} · {{ f_duree }} de cure</p></div>{%- endif -%}
+              {%- elsif st_i == 2 -%}
+                {%- if f_duree != blank -%}<div class="nat-cr__fact"><span>Un flacon</span><p>{{ f_duree }} de cure</p></div>{%- endif -%}
+                {%- if f_lot != blank -%}<div class="nat-cr__fact"><span>Le lot de 3</span><p>{{ f_lot }} de cure, sans interruption</p><a href="#NatBuy-{{ steps_section }}" class="nat-cr__link">Choisir le lot de 3 →</a></div>{%- endif -%}
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if facts != blank -%}<div class="nat-cr__facts">{{ facts }}</div>{%- endif -%}
           </div>
           {%- assign st_i = st_i | plus: 1 -%}
         {%- endif -%}

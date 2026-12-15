@@ -60,6 +60,13 @@
   <a href="{{ product.url }}" class="nat-card__name">{{ product.title }}</a>
 
   <div class="nat-card__row">
+    {%- comment -%} note réelle Judge.me, affichée seulement s'il existe des avis {%- endcomment -%}
+    {%- assign jm_card = product.metafields.judgeme.review_widget_data.value -%}
+    {%- assign jm_n = jm_card.number_of_reviews | default: 0 | plus: 0 -%}
+    {%- if jm_n > 0 -%}
+      {%- assign jm_avg = jm_card.average_rating | plus: 0 -%}
+      <span class="nat-card__stars" aria-label="Note {{ jm_avg | round: 1 }} sur 5, {{ jm_n }} avis">★★★★★<span>{{ jm_avg | round: 1 | replace: '.', ',' }} · {{ jm_n }} avis</span></span>
+    {%- endif -%}
     <div class="nat-card__pr">
       <span class="nat-card__price">{{ cv.price | money }}{%- if on_sale -%}<s class="nat-card__compare">{{ cv.compare_at_price | money }}</s>{%- endif -%}</span>
     </div>

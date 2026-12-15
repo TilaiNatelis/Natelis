@@ -2252,9 +2252,9 @@ html,body{overflow-x:clip;}
 
 /* noms de produits : un cran plus appuyes et plus fonces (meme police) */
 .nat-np__title{font-weight:500;color:var(--nv-noir);}
-.nat-card__name,.nat-list .nat-card__name,.nat-pcard__title,.nat-feat__name,.nat-cure-item__name,.nat-cline__name{color:var(--nv-noir);}
-.nat-list .nat-card__name,.nat-pcard__title,.nat-feat__name,.nat-cure-item__name,.nat-cline__name{font-weight:600;}
-.nat-card__name{font-weight:700;}
+/* cartes produit : format d'origine (nom en vert), nom un cran plus appuye */
+.nat-card__name,.nat-list .nat-card__name{font-weight:600;}
+.nat-pcard__title,.nat-feat__name,.nat-cure-item__name,.nat-cline__name{font-weight:600;color:var(--nv-noir);}
 
 /* un petit espace entre le rythme et la composition */
 .nat-orb{margin-top:clamp(14px, 1.6vw, 28px);background:var(--nv-sapin);}
@@ -2297,10 +2297,10 @@ html,body{overflow-x:clip;}
 
 /* boutons « Ajouter au panier » : deux couleurs seulement, l'une sur
    l'autre (fond Vert Sapin, texte blanc) — plus de contour ni d'encadre */
-.nat-pdp__cta,.nat-np__cta,.nat-card__add,.nat-recall .nat-btn{background:var(--nv-sapin) !important;color:#fff !important;
+.nat-pdp__cta,.nat-np__cta,.nat-recall .nat-btn{background:var(--nv-sapin) !important;color:#fff !important;
   border:0 !important;box-shadow:none !important;border-radius:0 !important;}
-.nat-pdp__cta:hover,.nat-np__cta:hover,.nat-card__add:hover,.nat-recall .nat-btn:hover{background:var(--nv-garrigue) !important;color:#fff !important;}
-.nat-pdp__cta[disabled],.nat-card__add[disabled]{background:#B9BEB0 !important;}
+.nat-pdp__cta:hover,.nat-np__cta:hover,.nat-recall .nat-btn:hover{background:var(--nv-garrigue) !important;color:#fff !important;}
+.nat-pdp__cta[disabled]{background:#B9BEB0 !important;}
 .nat-recall__box{padding:0;background:none !important;border:0;box-shadow:none;}
 .nat-recall .nat-btn{padding:18px 44px;}
 .nat-recall__note{color:var(--brown);}
@@ -2385,5 +2385,30 @@ html,body{overflow-x:clip;}
   .nat-pv__foot{grid-template-columns:1fr;}
 }
 
-/* bandeau des professionnels (accueil) : titre au-dessus de la citation */
-.nat-press__title{margin:0 0 clamp(20px, 2vw, 30px);font-size:clamp(22px, 1.8vw, 30px);font-weight:400;line-height:1.15;color:#fff;}
+/* bandeau d'avis (accueil) : forme Horace, citation en Cormorant italique
+   sur une colonne plus large, sources en capitales a empattements */
+.nat-press{padding-top:clamp(36px, 3.2vw, 56px);padding-bottom:clamp(30px, 2.8vw, 48px);}
+.nat-press__title{display:none;}
+.nat-press__quotes{max-width:min(1060px, 100%);}
+.nat-press__quote p{font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-weight:500;
+  font-size:clamp(22px, 1.9vw, 31px);line-height:1.28;letter-spacing:0;}
+.nat-press__sources{width:min(100%, 1000px);margin-top:clamp(22px, 2vw, 32px);}
+.nat-press__name{font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;font-size:clamp(15px, 1.15vw, 20px);
+  letter-spacing:.07em;line-height:1.2;}
+/* note Judge.me sur les cartes, uniquement quand il existe de vrais avis */
+.nat-card__stars{display:block;margin:0 0 4px;font-size:13px;color:var(--green-deep);letter-spacing:.04em;white-space:nowrap;}
+.nat-card__stars span{margin-left:6px;color:var(--brown);letter-spacing:0;}
+
+/* --- 45. Rythme : panneau plus riche (delai en grand, reperes du produit) */
+.nat-cr__panel{grid-template-columns:auto minmax(0, 1.3fr) minmax(240px, 1fr);padding:clamp(28px, 3vw, 44px) 0 0;gap:clamp(20px, 3vw, 56px);}
+.nat-cr__big{margin:0;font-size:clamp(34px, 3.2vw, 52px);font-weight:300;line-height:1;letter-spacing:-.015em;color:var(--nv-garrigue);}
+.nat-cr__name{margin-top:14px;}
+.nat-cr__count{margin:18px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(46,58,34,.5);}
+.nat-cr__facts{display:flex;flex-direction:column;align-self:stretch;justify-content:center;padding:clamp(18px, 1.8vw, 28px);background:#EEF0EA;}
+.nat-cr__fact + .nat-cr__fact{margin-top:16px;padding-top:16px;border-top:1px solid rgba(46,58,34,.14);}
+.nat-cr__fact span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--nv-garrigue);}
+.nat-cr__fact p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--nv-noir);}
+.nat-cr__link{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--nv-sapin);border-bottom:1px solid currentColor;padding-bottom:2px;}
+.nat-cr__link:hover{color:var(--nv-garrigue);}
+@media (max-width:900px){ .nat-cr__panel{grid-template-columns:auto minmax(0, 1fr);} .nat-cr__facts{grid-column:1 / -1;} }
+@media (max-width:640px){ .nat-cr__panel{grid-template-columns:1fr;} }
