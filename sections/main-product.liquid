@@ -1043,7 +1043,7 @@
         var tall = ph >= pw, r = Math.min(pw, ph) / 2 * .94, half = Math.max(0, Math.max(pw, ph) / 2 * .97 - r);
         function inside(x, y){ var a = tall ? x : y, b = tall ? y : x, c = Math.max(-half, Math.min(half, b)); return Math.hypot(a, b - c) <= r; }
         el('circle', { 'class': 'nat-orb__ring', cx: cx, cy: cy, r: Math.max(pw, ph) / 2 + 16 });
-        var rx = pw / 2 + Math.max(130, Math.min(240, sr.width * .15));
+        var rx = pw / 2 + Math.max(140, Math.min(300, sr.width * .2));
         var ry = Math.min(sr.height / 2 - 48, Math.max(ph * .6, 180));
         var left = [], right = [];
         items.forEach(function(it, i){ (i % 2 ? right : left).push(it); });
