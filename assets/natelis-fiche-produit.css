@@ -904,7 +904,7 @@
 
 .nat-cr--pv .nat-cr__top{align-items:flex-end;}
 
-.nat-cr--pv .nat-pv__head{flex:1 1 auto;}
+.nat-cr--pv .nat-pv__head{flex:1 1 auto;margin:0;padding:0;border:0;}
 
 .nat-cr--pv .nat-cr__when{min-width:44px;text-align:center;}
 
