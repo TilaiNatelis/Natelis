@@ -20,6 +20,7 @@
       {%- assign off_link = block.settings.link | default: routes.all_products_collection_url -%}
       <a class="nat-offre" href="{{ off_link }}" style="background-image:url('{{ off_img }}');" {{ block.shopify_attributes }}>
         <div class="nat-offre__card">
+          {%- if block.settings.tag != blank -%}<span class="nat-offre__tag">{{ block.settings.tag }}</span>{%- endif -%}
           <h3 class="nat-offre__title">{{ block.settings.title }}</h3>
           {%- if block.settings.text != blank -%}
             <p class="nat-offre__text">{{ block.settings.text }}</p>
@@ -47,6 +48,7 @@
       "type": "offre", "name": "Offre",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Visuel" },
+        { "type": "text", "id": "tag", "label": "Pastille au-dessus du titre" },
         { "type": "text", "id": "title", "label": "Titre", "default": "Votre offre" },
         { "type": "textarea", "id": "text", "label": "Texte" },
         { "type": "text", "id": "code", "label": "Code promo (facultatif)" },

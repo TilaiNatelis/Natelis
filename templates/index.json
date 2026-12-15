@@ -74,10 +74,11 @@
           "settings": {
             "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
             "title": "Ma cure",
-            "text": "Composée pour vous, en 2 minutes.",
+            "text": "Cinq questions sur vos besoins, et la cure qui vous correspond.",
             "code": "",
             "cta": "",
-            "link": "/pages/diagnostic"
+            "link": "/pages/diagnostic",
+            "tag": "Diagnostic"
           }
         },
         "o2": {
@@ -85,10 +86,11 @@
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_5v9hbg5v9hbg5v9h.jpg",
             "title": "L'hiver",
-            "text": "Nos essentiels pour la saison froide.",
+            "text": "Vitamine D3, magnésium, vitamine C : nos essentiels pour la saison froide.",
             "code": "",
             "cta": "",
-            "link": "/collections/selection-hiver"
+            "link": "/collections/selection-hiver",
+            "tag": "Saison"
           }
         }
       },
@@ -244,9 +246,9 @@
         "image": "shopify://shop_images/DSCF2851.jpg",
         "alt": "Navélie dans un jardin méditerranéen",
         "link": "",
-        "kicker": "Instagram",
-        "title_light": "Rejoignez",
-        "title_bold": "la communauté Navélie",
+        "kicker": "Navélie sur Instagram",
+        "title_light": "Plus qu'une marque.",
+        "title_bold": "Une communauté en Provence.",
         "text": "Conseils de saison, coulisses de nos formules et nouveautés : suivez notre quotidien en Provence.",
         "cta": "Nous suivre",
         "heading_font_name": "",
