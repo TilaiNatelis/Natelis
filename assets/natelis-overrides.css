@@ -2412,3 +2412,5 @@ html,body{overflow-x:clip;}
 .nat-cr__link:hover{color:var(--nv-garrigue);}
 @media (max-width:900px){ .nat-cr__panel{grid-template-columns:auto minmax(0, 1fr);} .nat-cr__facts{grid-column:1 / -1;} }
 @media (max-width:640px){ .nat-cr__panel{grid-template-columns:1fr;} }
+.nat-press__quote p{text-wrap:balance;}
+@media (min-width:1024px){ .nat-press__name{white-space:nowrap;font-size:clamp(15px, 1.05vw, 18px);} }
