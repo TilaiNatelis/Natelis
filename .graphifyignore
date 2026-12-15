@@ -1,0 +1,11 @@
+# Carte Graphify : uniquement le code actuel du thème.
+# Documents de cadrage anciens (site d'automne, avant les refontes) : ils décriraient un site qui n'existe plus.
+THEME-README.md
+natelis-shopify-content.md
+# Images (favicons, logos, visuels) : aucune information de structure.
+assets/*.png
+assets/*.jpg
+assets/*.jpeg
+assets/*.webp
+assets/*.svg
+assets/*.gif
