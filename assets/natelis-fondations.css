@@ -315,7 +315,6 @@ body{overflow-x:clip;}
 
 .nat-bleed{box-sizing:border-box;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);}
 
-@keyframes nat-orb-spin{to{transform:rotate(360deg);}}
 
 :root{--nv-garrigue:#526F12;--nv-sapin:#2E3A22;--nv-sable:#D9C7A3;--nv-blanc:#FFFAEF;--nv-noir:#0C110E;}
 

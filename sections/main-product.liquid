@@ -355,27 +355,43 @@
   {%- endif -%}
 
   {%- comment -%}
-    ---------- provenance : bandeau large ----------
-    Le parcours du produit en étapes, de la matière première jusqu'à la
-    livraison. Chaque étape vient d'un métachamp du produit ou, à défaut, de
-    la valeur commune réglée dans la section ; une étape sans donnée n'est
-    pas affichée (rien n'est inventé). Dessous : le détail saisi dans
-    « Provenance — texte libre », les certifications et les particularités.
+    ---------- provenance : le voyage du produit ----------
+    Cinq étapes reliées par un tracé ; un repère glisse d'une étape à l'autre
+    et le panneau du dessous détaille l'étape choisie (flèches, clic, clavier,
+    glissé du doigt). Sous chaque étape, l'information courte ; dans le
+    panneau, le détail. Chaque donnée vient d'un métachamp du produit ou, à
+    défaut, de la valeur commune réglée dans la section ; une donnée absente
+    n'est pas remplacée (rien n'est inventé).
+      1. Matières premières : « Provenance — matières premières » (1re ligne =
+         information courte, lignes suivantes = détail) ou « — circuit » ;
+         détail : « Provenance — matières premières (détail) »
+      2. Formulation : valeur commune ; détail : « — formulation (détail) »
+      3. Mise en flacon : « — mise en flacon », sinon « — fabrication », sinon
+         la valeur commune ; détail : « — mise en flacon (détail) »
+      4. Stockage : « — stockage et expédition », sinon la valeur commune ;
+         détail : « — stockage (détail) »
+      5. Livraison : délai réglé dans la section ; détail commun
+    Dessous : « Provenance — texte libre », les certifications et les
+    particularités du produit.
   {%- endcomment -%}
-  {%- assign pv_origin = p.metafields.custom.provenance_origine.value | default: p.metafields.custom.provenance_circuit.value -%}
+  {%- assign pv_o_lines = p.metafields.custom.provenance_origine.value | newline_to_br | split: '<br />' -%}
+  {%- assign pv_origin = pv_o_lines.first | strip -%}
+  {%- if pv_origin == blank -%}{%- assign pv_origin = p.metafields.custom.provenance_circuit.value -%}{%- endif -%}
+  {%- capture pv_o_rest -%}{%- for l in pv_o_lines offset: 1 -%}{{ l | strip }}{% unless forloop.last %}
+{% endunless %}{%- endfor -%}{%- endcapture -%}
   {%- assign pv_form = section.settings.prov_formulation -%}
   {%- assign pv_fill = p.metafields.custom.provenance_conditionnement.value | default: p.metafields.custom.provenance_fabrication.value | default: section.settings.prov_fabrication -%}
   {%- assign pv_store = p.metafields.custom.provenance_stockage.value | default: section.settings.prov_stockage -%}
+  {%- assign pv_days = section.settings.ship_days | default: 3 -%}
+  {%- capture pv_ship -%}En {{ pv_days }} jours ouvrés{%- endcapture -%}
+  {%- assign pv_d1 = p.metafields.custom.provenance_origine_detail.value | default: pv_o_rest -%}
+  {%- assign pv_d2 = p.metafields.custom.provenance_formulation_detail.value | default: section.settings.prov_formulation_detail -%}
+  {%- assign pv_d3 = p.metafields.custom.provenance_conditionnement_detail.value | default: section.settings.prov_fabrication_detail -%}
+  {%- assign pv_d4 = p.metafields.custom.provenance_stockage_detail.value | default: section.settings.prov_stockage_detail -%}
+  {%- assign pv_d5 = section.settings.prov_livraison_detail -%}
   {%- assign pv_certif = p.metafields.custom.provenance_certifications.value -%}
   {%- assign pv_note = p.metafields.custom.provenance_texte.value -%}
-  {%- assign pv_days = section.settings.ship_days | default: 3 -%}
-  {%- comment -%}
-    Le voyage du produit : un tracé sinueux relie les cinq étapes, un point le
-    parcourt et allume chaque étape (script : [data-trip]). Sur chaque étape,
-    l'information courte ; une étape sans donnée montre seulement son nom
-    (aucune information inventée).
-  {%- endcomment -%}
-  {%- assign pv_origin_s = pv_origin | newline_to_br | split: '<br />' | first | strip | truncatewords: 9 -%}
+  {%- assign pv_id = 'NatPv-' | append: section.id -%}
   <section class="nat-pv nat-bleed" id="NatProvenance-{{ section.id }}">
     <div class="nat-pv__in">
       <div class="nat-pv__head">
@@ -385,15 +401,120 @@
         </div>
         <p class="nat-pv__prod">{{ p.title }}</p>
       </div>
-      <div class="nat-trip" data-trip>
-        <svg class="nat-trip__svg" aria-hidden="true"><path class="nat-trip__road"/><path class="nat-trip__done"/></svg>
-        <span class="nat-trip__car is-hidden" aria-hidden="true"></span>
-        <button type="button" class="nat-trip__stop" data-i="0" aria-label="Étape 1 : Matières premières"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8.6 9 6 4.5 6c0 4.4 3 7 7.5 7Z"/><path d="M12 15.5c0-4 2.7-6.5 7-6.5 0 4-2.7 6.5-7 6.5Z"/></svg><span class="nat-trip__label"><span class="nat-trip__num">01</span><span class="nat-trip__name">Matières premières</span>{%- if pv_origin_s != blank -%}<span class="nat-trip__val">{{ pv_origin_s }}</span>{%- endif -%}</span></button>
-        <button type="button" class="nat-trip__stop" data-i="1" aria-label="Étape 2 : Formulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 17.4A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.6L14 8.5V3"/><path d="M7.5 14h9"/></svg><span class="nat-trip__label"><span class="nat-trip__num">02</span><span class="nat-trip__name">Formulation</span>{%- if pv_form != blank -%}<span class="nat-trip__val">{{ pv_form }}</span>{%- endif -%}</span></button>
-        <button type="button" class="nat-trip__stop" data-i="2" aria-label="Étape 3 : Mise en flacon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M6.5 7h11v12.5a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5V7Z"/><path d="M6.5 12h11"/></svg><span class="nat-trip__label"><span class="nat-trip__num">03</span><span class="nat-trip__name">Mise en flacon</span>{%- if pv_fill != blank -%}<span class="nat-trip__val">{{ pv_fill }}</span>{%- endif -%}</span></button>
-        <button type="button" class="nat-trip__stop" data-i="3" aria-label="Étape 4 : Stockage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5V20H3V9.5Z"/><path d="M7 20v-6h10v6M7 17h10"/></svg><span class="nat-trip__label"><span class="nat-trip__num">04</span><span class="nat-trip__name">Stockage</span>{%- if pv_store != blank -%}<span class="nat-trip__val">{{ pv_store }}</span>{%- endif -%}</span></button>
-        <button type="button" class="nat-trip__stop" data-i="4" aria-label="Étape 5 : Livraison chez vous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="nat-trip__label"><span class="nat-trip__num">05</span><span class="nat-trip__name">Livraison chez vous</span><span class="nat-trip__val">En {{ pv_days }} jours ouvrés · offerte dès 49 €</span></span></button>
+
+      <div class="nat-pv__route" data-pv>
+        <div class="nat-pv__map" aria-hidden="true">
+          <svg class="nat-pv__svg">
+            <defs>
+              <linearGradient id="{{ pv_id }}-fade" class="nat-pv__fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+                <stop offset="0" stop-color="#2E3A22" stop-opacity="0"/>
+                <stop offset=".07" stop-color="#2E3A22" stop-opacity=".26"/>
+                <stop offset=".93" stop-color="#2E3A22" stop-opacity=".26"/>
+                <stop offset="1" stop-color="#2E3A22" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="nat-pv__drops"></g>
+            <path class="nat-pv__road" stroke="url(#{{ pv_id }}-fade)"/>
+            <path class="nat-pv__done"/>
+            <g class="nat-pv__nodes"></g>
+          </svg>
+          <span class="nat-pv__marker"><i></i></span>
+        </div>
+
+        <div class="nat-pv__tabs" role="tablist" aria-label="Les étapes du voyage">
+          <button type="button" class="nat-pv__tab is-active" role="tab" id="{{ pv_id }}-t0" aria-selected="true" aria-controls="{{ pv_id }}-p0" data-i="0">
+            <span class="nat-pv__tnum">01</span>
+            <span class="nat-pv__tname">Matières premières</span>
+            {%- if pv_origin != blank -%}<span class="nat-pv__tshort">{{ pv_origin }}</span>{%- endif -%}
+          </button>
+          <button type="button" class="nat-pv__tab" role="tab" id="{{ pv_id }}-t1" aria-selected="false" aria-controls="{{ pv_id }}-p1" data-i="1" tabindex="-1">
+            <span class="nat-pv__tnum">02</span>
+            <span class="nat-pv__tname">Formulation</span>
+            {%- if pv_form != blank -%}<span class="nat-pv__tshort">{{ pv_form }}</span>{%- endif -%}
+          </button>
+          <button type="button" class="nat-pv__tab" role="tab" id="{{ pv_id }}-t2" aria-selected="false" aria-controls="{{ pv_id }}-p2" data-i="2" tabindex="-1">
+            <span class="nat-pv__tnum">03</span>
+            <span class="nat-pv__tname">Mise en flacon</span>
+            {%- if pv_fill != blank -%}<span class="nat-pv__tshort">{{ pv_fill }}</span>{%- endif -%}
+          </button>
+          <button type="button" class="nat-pv__tab" role="tab" id="{{ pv_id }}-t3" aria-selected="false" aria-controls="{{ pv_id }}-p3" data-i="3" tabindex="-1">
+            <span class="nat-pv__tnum">04</span>
+            <span class="nat-pv__tname">Stockage</span>
+            {%- if pv_store != blank -%}<span class="nat-pv__tshort">{{ pv_store }}</span>{%- endif -%}
+          </button>
+          <button type="button" class="nat-pv__tab" role="tab" id="{{ pv_id }}-t4" aria-selected="false" aria-controls="{{ pv_id }}-p4" data-i="4" tabindex="-1">
+            <span class="nat-pv__tnum">05</span>
+            <span class="nat-pv__tname">Livraison chez vous</span>
+            {%- if pv_ship != blank -%}<span class="nat-pv__tshort">{{ pv_ship }}</span>{%- endif -%}
+          </button>
+        </div>
+
+        <div class="nat-pv__stage">
+          <div class="nat-pv__nav">
+            <p class="nat-pv__count" aria-hidden="true"><b>01</b><span>/ 05</span></p>
+            <div class="nat-pv__arrows">
+              <button type="button" class="nat-pv__arrow" data-pv-prev aria-label="Étape précédente" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button type="button" class="nat-pv__arrow" data-pv-next aria-label="Étape suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="nat-pv__panels">
+            <div class="nat-pv__panel is-active" role="tabpanel" id="{{ pv_id }}-p0" aria-labelledby="{{ pv_id }}-t0" aria-hidden="false">
+              <div class="nat-pv__lead">
+                <h3 class="nat-pv__name">Matières premières</h3>
+                {%- if pv_origin != blank -%}<p class="nat-pv__short">{{ pv_origin }}</p>{%- endif -%}
+              </div>
+              <div class="nat-pv__body">
+                <p class="nat-pv__what">L'origine des actifs qui composent la formule.</p>
+                {%- if pv_d1 != blank -%}<div class="nat-pv__detail">{{ pv_d1 | newline_to_br }}</div>{%- endif -%}
+              </div>
+            </div>
+            <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p1" aria-labelledby="{{ pv_id }}-t1" aria-hidden="true">
+              <div class="nat-pv__lead">
+                <h3 class="nat-pv__name">Formulation</h3>
+                {%- if pv_form != blank -%}<p class="nat-pv__short">{{ pv_form }}</p>{%- endif -%}
+              </div>
+              <div class="nat-pv__body">
+                <p class="nat-pv__what">Là où la formule est conçue et ses dosages définis.</p>
+                {%- if pv_d2 != blank -%}<div class="nat-pv__detail">{{ pv_d2 | newline_to_br }}</div>{%- endif -%}
+              </div>
+            </div>
+            <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p2" aria-labelledby="{{ pv_id }}-t2" aria-hidden="true">
+              <div class="nat-pv__lead">
+                <h3 class="nat-pv__name">Mise en flacon</h3>
+                {%- if pv_fill != blank -%}<p class="nat-pv__short">{{ pv_fill }}</p>{%- endif -%}
+              </div>
+              <div class="nat-pv__body">
+                <p class="nat-pv__what">L'étape où le produit est fabriqué, puis conditionné.</p>
+                {%- if pv_d3 != blank -%}<div class="nat-pv__detail">{{ pv_d3 | newline_to_br }}</div>{%- endif -%}
+              </div>
+            </div>
+            <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p3" aria-labelledby="{{ pv_id }}-t3" aria-hidden="true">
+              <div class="nat-pv__lead">
+                <h3 class="nat-pv__name">Stockage</h3>
+                {%- if pv_store != blank -%}<p class="nat-pv__short">{{ pv_store }}</p>{%- endif -%}
+              </div>
+              <div class="nat-pv__body">
+                <p class="nat-pv__what">Là où votre commande attend son départ.</p>
+                {%- if pv_d4 != blank -%}<div class="nat-pv__detail">{{ pv_d4 | newline_to_br }}</div>{%- endif -%}
+              </div>
+            </div>
+            <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p4" aria-labelledby="{{ pv_id }}-t4" aria-hidden="true">
+              <div class="nat-pv__lead">
+                <h3 class="nat-pv__name">Livraison chez vous</h3>
+                {%- if pv_ship != blank -%}<p class="nat-pv__short">{{ pv_ship }}</p>{%- endif -%}
+              </div>
+              <div class="nat-pv__body">
+                <p class="nat-pv__what">Le dernier trajet, jusqu'à votre porte.</p>
+                {%- if pv_d5 != blank -%}<div class="nat-pv__detail">{{ pv_d5 | newline_to_br }}</div>{%- endif -%}
+              <ul class="nat-pv__facts">
+                <li>Livraison offerte dès 49 €</li>
+              </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
       {%- if pv_note != blank or pv_certif != blank or lbl_html != blank -%}
         <div class="nat-pv__foot">
           {%- if pv_note != blank -%}<p class="nat-pv__note">{{ pv_note | newline_to_br }}</p>{%- endif -%}
@@ -760,187 +881,227 @@
       }
     });
 
-    // Provenance : le voyage du produit. Tracé sinueux calculé d'après la
-    // taille de la bande ; le point le parcourt d'étape en étape et boucle
-    // tant que le visiteur n'a pas cliqué une étape.
-    document.querySelectorAll('[data-trip]').forEach(function(trip){
-      var stops = Array.prototype.slice.call(trip.querySelectorAll('.nat-trip__stop'));
-      var svg = trip.querySelector('.nat-trip__svg'), road = trip.querySelector('.nat-trip__road');
-      var done = trip.querySelector('.nat-trip__done'), car = trip.querySelector('.nat-trip__car');
-      var n = stops.length, total = 0, at = [], cur = -1, pos = 0, anim = null, timer = null, touched = false, visible = false;
+    // Provenance : le voyage du produit. Le tracé relie les cinq étapes ; au
+    // changement d'étape, le repère glisse jusqu'à elle (animation courte,
+    // seulement à ce moment-là) et le panneau détaille l'étape. Flèches, clic,
+    // clavier, glissé du doigt ; défilement automatique tant que le visiteur
+    // n'a pas pris la main (arrêté au survol et hors de l'écran).
+    document.querySelectorAll('[data-pv]').forEach(function(pv){
+      var map = pv.querySelector('.nat-pv__map'), svg = pv.querySelector('.nat-pv__svg');
+      var road = pv.querySelector('.nat-pv__road'), done = pv.querySelector('.nat-pv__done'), fade = pv.querySelector('.nat-pv__fade');
+      var dropsG = pv.querySelector('.nat-pv__drops'), nodesG = pv.querySelector('.nat-pv__nodes'), marker = pv.querySelector('.nat-pv__marker');
+      var tabs = Array.prototype.slice.call(pv.querySelectorAll('.nat-pv__tab'));
+      var panels = Array.prototype.slice.call(pv.querySelectorAll('.nat-pv__panel'));
+      var prev = pv.querySelector('[data-pv-prev]'), next = pv.querySelector('[data-pv-next]'), num = pv.querySelector('.nat-pv__count b');
+      var NS = 'http://www.w3.org/2000/svg', n = tabs.length, YS = [.7, .36, .62, .3, .52];
+      var cur = 0, pos = 0, total = 0, at = [], nodes = [], drops = [], anim = null, timer = null;
+      var touched = false, visible = false, hover = false, shown = false;
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var mob = window.matchMedia('(max-width: 699px)');
-      if(n < 2) return;
-      function points(w, h){
-        return stops.map(function(s, i){
-          if(mob.matches) return { x: w * (i % 2 ? .3 : .12), y: h * (.07 + .86 * i / (n - 1)) };
-          var ys = [.68, .3, .7, .3, .64];
-          return { x: w * (.08 + .82 * i / (n - 1)), y: h * ys[i % ys.length] };
-        });
-      }
-      function build(P, w, h){
-        // entre deux étapes, un détour : le tracé serpente au lieu d'aller droit
-        var Q = [P[0]];
-        for(var i = 0; i < P.length - 1; i++){
-          var a = P[i], b = P[i + 1], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-          var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, k = (i % 2 ? 1 : -1) * Math.min(70, len * .2);
-          Q.push({ x: mx - dy / len * k, y: my + dx / len * k }); Q.push(b);
-        }
-        var d = 'M' + Q[0].x.toFixed(1) + ' ' + Q[0].y.toFixed(1);
-        for(var j = 0; j < Q.length - 1; j++){
-          var p0 = Q[j - 1] || Q[j], p1 = Q[j], p2 = Q[j + 1], p3 = Q[j + 2] || p2;
-          d += ' C' + (p1.x + (p2.x - p0.x) / 6).toFixed(1) + ' ' + (p1.y + (p2.y - p0.y) / 6).toFixed(1) + ' ' +
-               (p2.x - (p3.x - p1.x) / 6).toFixed(1) + ' ' + (p2.y - (p3.y - p1.y) / 6).toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
-        }
-        return d;
+      if(n < 2 || !map) return;
+      function f(v){ return v.toFixed(1); }
+      function seg(A, i){
+        var p0 = A[i - 1] || A[i], p1 = A[i], p2 = A[i + 1], p3 = A[i + 2] || A[i + 1];
+        return ' C' + f(p1.x + (p2.x - p0.x) / 6) + ' ' + f(p1.y + (p2.y - p0.y) / 6) + ' ' +
+               f(p2.x - (p3.x - p1.x) / 6) + ' ' + f(p2.y - (p3.y - p1.y) / 6) + ' ' + f(p2.x) + ' ' + f(p2.y);
       }
       function layout(){
-        var w = trip.clientWidth, h = trip.clientHeight, P = points(w, h);
+        var w = map.clientWidth, h = map.clientHeight, mr = map.getBoundingClientRect();
+        if(!w || !h) return;
+        var P = tabs.map(function(t, i){ var r = t.getBoundingClientRect(); return { x: r.left - mr.left + r.width / 2, y: h * YS[i % YS.length] }; });
+        // le chemin arrive du bord gauche et repart vers le bord droit
+        var A = [{ x: 0, y: h * .82 }].concat(P, [{ x: w, y: h * .4 }]);
+        var d = 'M' + f(A[0].x) + ' ' + f(A[0].y), dd = 'M' + f(P[0].x) + ' ' + f(P[0].y);
+        for(var i = 0; i < A.length - 1; i++){ var sg = seg(A, i); d += sg; if(i >= 1 && i <= n - 1) dd += sg; }
         svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-        var d = build(P, w, h);
-        road.setAttribute('d', d); done.setAttribute('d', d);
+        road.setAttribute('d', d); done.setAttribute('d', dd);
+        if(fade) fade.setAttribute('x2', w);
         total = done.getTotalLength();
-        done.style.strokeDasharray = total; 
-        // longueur du tracé à chaque étape (échantillonnage)
-        at = P.map(function(){ return 0; });
-        var best = P.map(function(){ return 1e9; });
-        for(var l = 0; l <= total; l += 2){
-          var q = done.getPointAtLength(l);
-          P.forEach(function(p, i){ var e = Math.hypot(q.x - p.x, q.y - p.y); if(e < best[i]){ best[i] = e; at[i] = l; } });
-        }
-        stops.forEach(function(s, i){
-          s.style.left = P[i].x + 'px'; s.style.top = P[i].y + 'px';
-          s.classList.remove('lab-up', 'lab-down', 'lab-left', 'lab-right');
-          s.classList.add(mob.matches ? 'lab-right' : (P[i].y < h / 2 ? 'lab-up' : 'lab-down'));
-          // téléphone : toutes les étiquettes alignées dans la colonne de droite, hors du tracé
-          s.style.setProperty('--lx', mob.matches ? (w * .46 - P[i].x + s.offsetWidth / 2) + 'px' : '');
+        at = [0];
+        var tmp = document.createElementNS(NS, 'path'), acc = 'M' + f(P[0].x) + ' ' + f(P[0].y);
+        svg.appendChild(tmp);
+        for(var k = 1; k < n; k++){ acc += seg(A, k); tmp.setAttribute('d', acc); at.push(tmp.getTotalLength()); }
+        svg.removeChild(tmp);
+        dropsG.innerHTML = ''; nodesG.innerHTML = ''; nodes = []; drops = [];
+        P.forEach(function(p, i){
+          var ln = document.createElementNS(NS, 'line');
+          ln.setAttribute('x1', f(p.x)); ln.setAttribute('x2', f(p.x)); ln.setAttribute('y1', f(p.y + 14)); ln.setAttribute('y2', h);
+          dropsG.appendChild(ln); drops.push(ln);
+          var c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', f(p.x)); c.setAttribute('cy', f(p.y)); c.setAttribute('r', 4.5);
+          nodesG.appendChild(c); nodes.push(c);
         });
-        if(cur >= 0) pos = at[cur];
-        paint();
+        var rl = road.getTotalLength();
+        road.style.transition = 'none';
+        road.style.strokeDasharray = rl + ' ' + rl;
+        road.style.strokeDashoffset = shown ? 0 : rl;
+        done.style.strokeDasharray = total + ' ' + (total + 2);
+        if(anim){ cancelAnimationFrame(anim); anim = null; }
+        pos = at[cur]; paint(); mark();
       }
       function paint(){
         done.style.strokeDashoffset = total - pos;
-        var q = done.getPointAtLength(pos);
-        car.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)';
-        stops.forEach(function(s, i){ s.classList.toggle('is-reached', at[i] <= pos + 1); s.classList.toggle('is-active', i === cur); });
+        var q = done.getPointAtLength(Math.max(0, Math.min(total, pos)));
+        marker.style.transform = 'translate3d(' + f(q.x) + 'px,' + f(q.y) + 'px,0)';
+        nodes.forEach(function(c, i){ c.classList.toggle('is-reached', at[i] <= pos + .5); });
       }
-      function goTo(k, cb){
+      function mark(){
+        tabs.forEach(function(t, k){ var on = k === cur; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+        panels.forEach(function(p, k){ var on = k === cur; p.classList.toggle('is-active', on); p.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+        drops.forEach(function(l, k){ l.classList.toggle('is-on', k === cur); });
+        if(num) num.textContent = (cur < 9 ? '0' : '') + (cur + 1);
+        if(prev) prev.disabled = cur === 0;
+        if(next) next.disabled = cur === n - 1;
+      }
+      function select(i){
+        i = Math.max(0, Math.min(n - 1, i));
+        if(i === cur && !anim) return;
+        var from = pos, to = at[i], t0 = null;
+        cur = i; mark();
         if(anim) cancelAnimationFrame(anim);
-        var from = pos, to = at[k], dur = still ? 0 : Math.min(2600, 700 + Math.abs(to - from) * 2.2), t0 = null;
-        cur = -1; car.classList.remove('is-hidden');
+        var dur = still ? 0 : Math.min(1700, 700 + Math.abs(to - from) * 1.1);
+        if(!dur){ pos = to; paint(); return; }
         function step(t){
           if(t0 === null) t0 = t;
-          var u = dur ? Math.min(1, (t - t0) / dur) : 1, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          var u = Math.min(1, (t - t0) / dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
           pos = from + (to - from) * e; paint();
-          if(u < 1) anim = requestAnimationFrame(step);
-          else { anim = null; cur = k; paint(); if(cb) cb(); }
+          anim = u < 1 ? requestAnimationFrame(step) : null;
         }
         anim = requestAnimationFrame(step);
       }
-      function auto(){
-        if(touched || !visible) return;
-        var next = cur + 1;
-        if(next >= n){
-          timer = setTimeout(function(){
-            car.classList.add('is-hidden');
-            timer = setTimeout(function(){ pos = 0; cur = -1; paint(); goTo(0, wait); }, 600);
-          }, 1800);
-          return;
-        }
-        goTo(next, wait);
-      }
-      function wait(){ clearTimeout(timer); timer = setTimeout(auto, 1900); }
-      stops.forEach(function(s, i){
-        s.addEventListener('click', function(){ touched = true; clearTimeout(timer); goTo(i); });
+      function user(i){ touched = true; clearTimeout(timer); timer = null; select(i); }
+      tabs.forEach(function(t, k){
+        t.addEventListener('click', function(){ user(k); });
+        t.addEventListener('keydown', function(e){
+          var j = e.key === 'ArrowRight' ? cur + 1 : e.key === 'ArrowLeft' ? cur - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+          if(j === null) return;
+          e.preventDefault(); user(j); tabs[cur].focus();
+        });
       });
-      layout();
-      var rt;
-      window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 120); });
-      if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-      if(still || !('IntersectionObserver' in window)){
-        trip.classList.add('is-static'); pos = total; cur = n - 1; paint(); car.classList.add('is-hidden'); return;
+      if(prev) prev.addEventListener('click', function(){ user(cur - 1); });
+      if(next) next.addEventListener('click', function(){ user(cur + 1); });
+      var sx = null, sy = 0;
+      pv.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      pv.addEventListener('touchend', function(e){
+        if(sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+        if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) user(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      pv.addEventListener('mouseenter', function(){ hover = true; });
+      pv.addEventListener('mouseleave', function(){ hover = false; });
+      function tick(){
+        timer = setTimeout(function(){
+          timer = null;
+          if(touched) return;
+          if(visible && !hover) select(cur + 1 < n ? cur + 1 : 0);
+          tick();
+        }, 6500);
       }
+      function reveal(){
+        if(shown) return;
+        shown = true;
+        if(still){ road.style.strokeDashoffset = 0; return; }
+        road.getBoundingClientRect();
+        road.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1)';
+        road.style.strokeDashoffset = 0;
+      }
+      layout();
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      var rt;
+      window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 150); });
+      if(!('IntersectionObserver' in window)){ reveal(); return; }
       new IntersectionObserver(function(es){
         es.forEach(function(e){
           visible = e.isIntersecting;
-          if(visible && !touched && !anim && !timer){ if(cur < 0) goTo(0, wait); else wait(); }
-          if(!visible){ clearTimeout(timer); timer = null; }
+          if(visible){ reveal(); if(!still && !touched && !timer) tick(); }
         });
-      }, { threshold: .35 }).observe(trip);
+      }, { threshold: .35 }).observe(pv);
     });
 
-    // Ce que contient chaque prise : la gélule au centre, les actifs placés en
-    // ellipse tout autour (ordinateur), reliés à la gélule par un trait ; ils
-    // dérivent doucement tant que la bande est visible. Survol : l'actif choisi
-    // ressort. Sur téléphone, grille sous la gélule.
+    // Ce que contient chaque prise : la gélule au centre, les actifs posés
+    // autour d'elle (ordinateur) et reliés à sa silhouette par un trait fin.
+    // Placement calculé une fois, puis à chaque redimensionnement : rien ne
+    // bouge en continu. Les traits se tracent une seule fois, à l'arrivée.
     document.querySelectorAll('[data-orb]').forEach(function(orb){
-      var stage = orb.querySelector('.nat-orb__stage');
-      var core = orb.querySelector('.nat-orb__core');
+      var stage = orb.querySelector('.nat-orb__stage'), img = orb.querySelector('.nat-orb__img');
       var svg = orb.querySelector('.nat-orb__lines');
       var items = Array.prototype.slice.call(orb.querySelectorAll('.nat-orb__item'));
-      var mq = window.matchMedia('(min-width: 900px)');
-      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var NS = 'http://www.w3.org/2000/svg';
-      var links = [], cx = 0, cy = 0, R = 0, raf = null, visible = false;
-      function el(tag, cls){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); return e; }
+      var mq = window.matchMedia('(min-width: 1024px)'), NS = 'http://www.w3.org/2000/svg';
+      var links = [];
+      if(!stage || !img || !svg) return;
+      function el(tag, at){ var e = document.createElementNS(NS, tag); for(var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
       function layout(){
         svg.innerHTML = ''; links = [];
-        items.forEach(function(it){ it.classList.remove('is-left', 'is-right', 'is-top', 'is-bottom'); it.style.left = it.style.top = ''; });
-        if(!mq.matches || items.length < 2){ orb.classList.remove('is-orbit'); return; }
+        orb.classList.remove('has-focus');
+        items.forEach(function(it){ it.classList.remove('is-left', 'is-right', 'is-on'); it.style.left = it.style.top = ''; });
+        if(!mq.matches || !items.length){ orb.classList.remove('is-orbit'); return; }
         orb.classList.add('is-orbit');
-        var sr = stage.getBoundingClientRect(), cr = core.getBoundingClientRect();
-        cx = cr.left - sr.left + cr.width / 2; cy = cr.top - sr.top + cr.height / 2; R = core.offsetWidth / 2;
-        var rx = Math.min(sr.width / 2 - 200, R + Math.max(170, sr.width * .17));
-        var ry = Math.min(sr.height / 2 - 95, R + 80);
-        var n = items.length;
-        items.forEach(function(it, i){
-          var a = (-90 + 360 * (i + .5) / n) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
-          var side = c > .3 ? 'is-right' : (c < -.3 ? 'is-left' : (sn < 0 ? 'is-top' : 'is-bottom'));
-          it.classList.add(side);
-          var ln = el('line'), halo = el('circle', 'nat-orb__halo'), end = el('circle', 'nat-orb__end');
-          halo.setAttribute('r', 3); end.setAttribute('r', 3);
-          halo.style.animationDelay = (i * .4) + 's';
-          svg.appendChild(ln); svg.appendChild(halo); svg.appendChild(end);
-          links.push({ it: it, ln: ln, halo: halo, end: end, a: a, x: cx + rx * c, y: cy + ry * sn, ph: i * 1.9 });
+        var sr = stage.getBoundingClientRect(), ir = img.getBoundingClientRect();
+        var nw = img.naturalWidth || +img.getAttribute('width') || 1, nh = img.naturalHeight || +img.getAttribute('height') || 1;
+        var sc = Math.min(ir.width / nw, ir.height / nh), pw = nw * sc, ph = nh * sc;
+        var cx = ir.left - sr.left + ir.width / 2, cy = ir.top - sr.top + ir.height / 2;
+        // silhouette de la gélule : une forme oblongue aux extrémités arrondies
+        var tall = ph >= pw, r = Math.min(pw, ph) / 2 * .94, half = Math.max(0, Math.max(pw, ph) / 2 * .97 - r);
+        function inside(x, y){ var a = tall ? x : y, b = tall ? y : x, c = Math.max(-half, Math.min(half, b)); return Math.hypot(a, b - c) <= r; }
+        el('circle', { 'class': 'nat-orb__ring', cx: cx, cy: cy, r: Math.max(pw, ph) / 2 + 16 });
+        var rx = pw / 2 + Math.max(130, Math.min(240, sr.width * .15));
+        var ry = Math.min(sr.height / 2 - 48, Math.max(ph * .6, 180));
+        var left = [], right = [];
+        items.forEach(function(it, i){ (i % 2 ? right : left).push(it); });
+        var same = left.length === right.length;
+        [[left, -1], [right, 1]].forEach(function(g){
+          var list = g[0], side = g[1], k = list.length;
+          var amp = k < 2 ? 0 : Math.min(56, 16 + 20 * (k - 1));
+          list.forEach(function(it, j){
+            var phi = k < 2 ? 0 : -amp + 2 * amp * j / (k - 1);
+            if(same && k <= 2) phi += side * 10;
+            var t = phi * Math.PI / 180, mx = cx + side * rx * Math.cos(t), my = cy + ry * Math.sin(t);
+            var dx = mx - cx, dy = my - cy, lo = 0, hi = 1;
+            for(var s = 0; s < 22; s++){ var m = (lo + hi) / 2; if(inside(dx * m, dy * m)) lo = m; else hi = m; }
+            var ax = cx + dx * lo, ay = cy + dy * lo;
+            var ux = mx - ax, uy = my - ay, len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
+            var cut = 3.5 / Math.max(Math.abs(ux), Math.abs(uy), .01);
+            var ex = mx - ux * cut, ey = my - uy * cut;
+            var d = (.35 + links.length * .12).toFixed(2) + 's';
+            var ln = el('line', { 'class': 'is-link', x1: ax.toFixed(1), y1: ay.toFixed(1), x2: ex.toFixed(1), y2: ey.toFixed(1) });
+            ln.style.setProperty('--len', Math.ceil(Math.hypot(ex - ax, ey - ay)));
+            var halo = el('circle', { 'class': 'nat-orb__halo is-link', cx: ax.toFixed(1), cy: ay.toFixed(1), r: 6 });
+            var dot = el('circle', { 'class': 'nat-orb__dot is-link', cx: ax.toFixed(1), cy: ay.toFixed(1), r: 2.4 });
+            var sq = el('rect', { 'class': 'is-link', x: Math.round(mx) - 3.5, y: Math.round(my) - 3.5, width: 7, height: 7 });
+            [ln, halo, dot, sq].forEach(function(e){ e.style.setProperty('--d', d); });
+            it.classList.add(side < 0 ? 'is-left' : 'is-right');
+            it.style.left = (mx + side * 16).toFixed(1) + 'px';
+            it.style.top = my.toFixed(1) + 'px';
+            links.push({ it: it, parts: [ln, halo, dot, sq] });
+          });
         });
-        draw(performance.now());
       }
-      function draw(t){
-        var amp = still ? 0 : 7;
-        var ex = R * .34, ey = R * .46;
-        links.forEach(function(L){
-          var x = L.x + amp * Math.sin(t * .00042 + L.ph), y = L.y + amp * Math.cos(t * .00033 + L.ph * 1.3);
-          L.it.style.left = x + 'px'; L.it.style.top = y + 'px';
-          var x2 = cx + ex * Math.cos(L.a), y2 = cy + ey * Math.sin(L.a) + amp * Math.sin(t * .0009);
-          L.ln.setAttribute('x1', x); L.ln.setAttribute('y1', y); L.ln.setAttribute('x2', x2); L.ln.setAttribute('y2', y2);
-          L.end.setAttribute('cx', x2); L.end.setAttribute('cy', y2);
-          L.halo.setAttribute('cx', x2); L.halo.setAttribute('cy', y2);
-        });
-      }
-      function loop(t){ draw(t); raf = visible ? requestAnimationFrame(loop) : null; }
-      items.forEach(function(it, i){
+      items.forEach(function(it){
         it.addEventListener('mouseenter', function(){
+          var L = links.filter(function(l){ return l.it === it; })[0];
+          if(!L) return;
           orb.classList.add('has-focus'); it.classList.add('is-on');
-          if(links[i]) links[i].ln.classList.add('is-on');
+          L.parts.forEach(function(p){ p.classList.add('is-on'); });
         });
         it.addEventListener('mouseleave', function(){
           orb.classList.remove('has-focus'); it.classList.remove('is-on');
-          if(links[i]) links[i].ln.classList.remove('is-on');
+          links.forEach(function(l){ l.parts.forEach(function(p){ p.classList.remove('is-on'); }); });
         });
       });
       layout();
-      var t;
-      window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(layout, 120); });
-      window.addEventListener('load', layout);
+      if(!img.complete) img.addEventListener('load', layout);
       if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-      if('IntersectionObserver' in window && !still){
+      var rt;
+      window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 150); });
+      if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         orb.classList.add('is-armed');
-        new IntersectionObserver(function(es){
+        var io = new IntersectionObserver(function(es){
           es.forEach(function(e){
-            visible = e.isIntersecting;
-            if(visible){ orb.classList.add('is-in'); if(!raf && links.length) raf = requestAnimationFrame(loop); }
+            if(!e.isIntersecting) return;
+            orb.classList.add('is-in'); io.disconnect();
+            setTimeout(function(){ orb.classList.remove('is-armed'); }, 3400);
           });
-        }, { threshold: .15 }).observe(orb);
+        }, { threshold: .3 });
+        io.observe(orb);
       }
     });
 
@@ -990,11 +1151,15 @@
       { "type": "text", "id": "formula_sub", "label": "Sous-titre", "default": "Formulé pour être assimilé, pas seulement avalé." },
       { "type": "image_picker", "id": "formula_image", "label": "Gélule au centre (commune)", "info": "Image détourée sur fond transparent. Chaque produit peut avoir la sienne dans le métachamp « Gélule (image détourée) ». À défaut, une gélule dessinée." },
       { "type": "url", "id": "formula_link", "label": "Lien « Voir tous les ingrédients »" },
-      { "type": "header", "content": "Provenance", "info": "Bandeau fin avant les avis. Chaque produit peut préciser ses étapes dans ses métachamps « Provenance — matières premières », « — mise en flacon » et « — stockage et expédition » ; à défaut, les valeurs communes ci-dessous. Une étape vide n'est pas affichée." },
+      { "type": "header", "content": "Provenance", "info": "Le voyage du produit en cinq étapes, avant les avis. Information courte sous chaque étape, détail dans le panneau qui s'ouvre au clic. Chaque produit peut préciser ses étapes dans ses métachamps « Provenance — … » (et « … (détail) ») ; sinon, les valeurs communes ci-dessous. Une donnée vide n'est pas affichée." },
       { "type": "text", "id": "prov_title", "label": "Titre", "default": "Provenance" },
       { "type": "text", "id": "prov_formulation", "label": "Formulation (commune)", "default": "En Provence" },
       { "type": "text", "id": "prov_fabrication", "label": "Fabrication et mise en flacon (commune)", "default": "En France" },
       { "type": "text", "id": "prov_stockage", "label": "Stockage et expédition (commune)", "info": "Par exemple : « Entrepôt à Aix-en-Provence, expédition sous 24 h ». Laissez vide tant que ce n'est pas défini." },
+      { "type": "textarea", "id": "prov_formulation_detail", "label": "Formulation — détail (commun)", "info": "Affiché dans le panneau de l'étape. Laissez vide tant que ce n'est pas défini." },
+      { "type": "textarea", "id": "prov_fabrication_detail", "label": "Mise en flacon — détail (commun)" },
+      { "type": "textarea", "id": "prov_stockage_detail", "label": "Stockage — détail (commun)" },
+      { "type": "textarea", "id": "prov_livraison_detail", "label": "Livraison — détail (commun)" },
       { "type": "header", "content": "Livraison" },
       { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
       { "type": "header", "content": "Avis clients" },

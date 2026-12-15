@@ -1,23 +1,27 @@
 {%- comment -%}
-  « Ce que contient chaque prise » — plein écran. La gélule au centre (image
-  détourée du métachamp produit « gelule », sinon une gélule dessinée) et ses
-  actifs qui gravitent autour, reliés à la gélule par un trait fin (placés et
-  animés en JavaScript).
+  « Ce que contient chaque prise » — plein écran, très épuré. Au centre, une
+  image de la gélule détourée (fond transparent) ; ses actifs sont posés
+  tout autour et reliés à sa silhouette par un trait fin (placement calculé
+  une fois par le script, puis à chaque redimensionnement : rien ne bouge en
+  continu ; les traits se tracent une seule fois, à l'arrivée sur la bande).
+
+  Image de la gélule, dans l'ordre : métachamp produit « Gélule (image
+  détourée) » (custom.gelule), sinon l'image commune réglée dans la section,
+  sinon la gélule par défaut du thème (assets/navelie-gelule.webp).
 
   Les actifs viennent du métachamp « formule » (custom.formule), une ligne par
   actif :   nom | dose | apport de référence
   Une ligne qui commence par « — » (« — soit 1 500 UI ») complète l'actif du
   dessus. S'il y a moins de quatre actifs, les arguments courts du métachamp
-  « formule_points » (séparés par des barres) complètent l'orbite. Six
-  étiquettes au plus. La bande ne s'affiche pas si le métachamp est vide : on
-  ne fabrique jamais de composition par défaut.
+  « formule_points » (séparés par des barres) complètent. Six étiquettes au
+  plus. La bande ne s'affiche pas si le métachamp est vide : on ne fabrique
+  jamais de composition par défaut.
 
   Paramètres : f_product, f_title, f_sub, f_image, f_dose, f_link
 {%- endcomment -%}
 {%- assign f_raw = f_product.metafields.custom.formule -%}
 {%- if f_raw != blank -%}
   {%- assign f_lines = f_raw | strip | newline_to_br | split: '<br />' -%}
-  {%- comment -%} la gélule au centre : image détourée (fond transparent) du métachamp « gelule », sinon une gélule dessinée {%- endcomment -%}
   {%- assign f_pill = f_product.metafields.custom.gelule.value | default: f_image -%}
 
   {%- comment -%} étiquettes : actifs (avec leur ligne « — » éventuelle), puis arguments courts {%- endcomment -%}
@@ -38,7 +42,7 @@
       {%- if n_items >= 6 -%}{%- break -%}{%- endif -%}
       {%- if open -%}</div></div>{%- endif -%}
       {%- assign n_items = n_items | plus: 1 -%}
-      <div class="nat-orb__item" style="--k:{{ n_items }};"><span class="nat-orb__frame" aria-hidden="true"></span><div class="nat-orb__txt">
+      <div class="nat-orb__item" style="--k:{{ n_items }};"><div class="nat-orb__txt">
         {%- if c_dose != blank -%}<span class="nat-orb__dose">{{ c_dose }}</span>{%- endif -%}
         <span class="nat-orb__name">{{ c_name }}</span>
         {%- if c_ar != blank -%}<span class="nat-orb__ar">{{ c_ar }}</span>{%- endif -%}
@@ -53,7 +57,7 @@
         {%- if pt_t == blank -%}{%- continue -%}{%- endif -%}
         {%- if n_items >= 6 -%}{%- break -%}{%- endif -%}
         {%- assign n_items = n_items | plus: 1 -%}
-        <div class="nat-orb__item nat-orb__item--pt" style="--k:{{ n_items }};"><span class="nat-orb__frame" aria-hidden="true"></span><div class="nat-orb__txt"><span class="nat-orb__name">{{ pt_t }}</span></div></div>
+        <div class="nat-orb__item nat-orb__item--pt" style="--k:{{ n_items }};"><div class="nat-orb__txt"><span class="nat-orb__name">{{ pt_t }}</span></div></div>
       {%- endfor -%}
     {%- endif -%}
   {%- endcapture -%}
@@ -68,16 +72,11 @@
     <div class="nat-orb__stage">
       <svg class="nat-orb__lines" aria-hidden="true"></svg>
       <div class="nat-orb__core">
-        <span class="nat-orb__glow" aria-hidden="true"></span>
-        <span class="nat-orb__ring nat-orb__ring--1" aria-hidden="true"><i></i></span>
-        <span class="nat-orb__ring nat-orb__ring--2" aria-hidden="true"><i></i></span>
-        <div class="nat-orb__pill">
-          {%- if f_pill != blank -%}
-            <img src="{{ f_pill | image_url: width: 900 }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="900" height="900">
-          {%- else -%}
-            <span class="nat-orb__capsule" aria-hidden="true"><i></i><i></i></span>
-          {%- endif -%}
-        </div>
+        {%- if f_pill != blank -%}
+          <img class="nat-orb__img" src="{{ f_pill | image_url: width: 900 }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="{{ f_pill.width }}" height="{{ f_pill.height }}">
+        {%- else -%}
+          <img class="nat-orb__img" src="{{ 'navelie-gelule.webp' | asset_url }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="267" height="678">
+        {%- endif -%}
       </div>
       <div class="nat-orb__items">{{ orb_items }}</div>
     </div>
