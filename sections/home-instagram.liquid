@@ -8,12 +8,12 @@
 {%- if section.settings.image != blank -%}
   {%- assign ig_img = section.settings.image | image_url: width: 2400 -%}
 {%- else -%}
-  {%- assign ig_img = 'prov-calanque.jpg' | asset_url -%}
+  {%- assign ig_img = 'navelie-instagram.webp' | asset_url -%}
 {%- endif -%}
 {%- assign ig_tag = 'div' -%}
 {%- if section.settings.link != blank -%}{%- assign ig_tag = 'a' -%}{%- endif -%}
 <{{ ig_tag }} class="nat-ig"{% if section.settings.link != blank %} href="{{ section.settings.link }}" target="_blank" rel="noopener"{% endif %}>
-  <img class="nat-ig__img" src="{{ ig_img }}" alt="{{ section.settings.alt | escape }}" loading="lazy" width="2400" height="1200">
+  <img class="nat-ig__img" src="{{ ig_img }}" alt="{{ section.settings.alt | escape }}" loading="lazy" width="1904" height="368">
   <span class="nat-ig__veil" aria-hidden="true"></span>
   <span class="nat-ig__card">
     {%- if section.settings.kicker != blank -%}<span class="nat-ig__kicker">{{ section.settings.kicker }}</span>{%- endif -%}

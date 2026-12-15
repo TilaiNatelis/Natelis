@@ -462,9 +462,9 @@
     "semantic_hash": "6ea59c7de249fb1da4bb2f58d888b026"
   },
   "templates/index.json": {
-    "mtime": 1797348318.430913,
-    "seen": 1797348324.1675081,
-    "ast_hash": "bf294927cb5fd44358d4d6380a1a1b7a",
+    "mtime": 1797354008.6821258,
+    "seen": 1797354015.2169166,
+    "ast_hash": "cbac86a178ec9cb3bffc265eadc544d3",
     "semantic_hash": ""
   },
   "templates/list-collections.liquid": {
@@ -588,9 +588,9 @@
     "semantic_hash": ""
   },
   "assets/natelis-accueil.css": {
-    "mtime": 1797353554.213168,
-    "seen": 1797353555.8889074,
-    "ast_hash": "ba085b060be4b08430f347b3cf7f2dd6",
+    "mtime": 1797354008.6804183,
+    "seen": 1797354015.216842,
+    "ast_hash": "e026c8e8815e261463936aee39690b0b",
     "semantic_hash": ""
   },
   "assets/natelis-attente.css": {
@@ -642,9 +642,9 @@
     "semantic_hash": ""
   },
   "sections/home-instagram.liquid": {
-    "mtime": 1797348318.4317887,
-    "seen": 1797348324.1674514,
-    "ast_hash": "871dccde4b14fda6b85a9e32e7c9fe42",
+    "mtime": 1797354008.6810055,
+    "seen": 1797354015.2168643,
+    "ast_hash": "300a6577767c1e53107721110b9a6073",
     "semantic_hash": ""
   }
 }
