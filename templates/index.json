@@ -73,10 +73,10 @@
           "type": "offre",
           "settings": {
             "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
-            "title": "Votre cure en 2 minutes",
-            "text": "Cinq questions sur vos besoins : nous composons la cure qui vous correspond.",
+            "title": "Ma cure",
+            "text": "Composée pour vous, en 2 minutes.",
             "code": "",
-            "cta": "Créer ma cure",
+            "cta": "",
             "link": "/pages/diagnostic"
           }
         },
@@ -84,10 +84,10 @@
           "type": "offre",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_5v9hbg5v9hbg5v9h.jpg",
-            "title": "Notre sélection d'hiver",
-            "text": "Vitamine D3, magnésium, vitamine C : nos essentiels pour traverser l'hiver.",
+            "title": "L'hiver",
+            "text": "Nos essentiels pour la saison froide.",
             "code": "",
-            "cta": "Voir la sélection",
+            "cta": "",
             "link": "/collections/selection-hiver"
           }
         }
@@ -238,74 +238,19 @@
         "link": ""
       }
     },
-    "social": {
-      "type": "home-social",
-      "blocks": {
-        "p1": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/DSCF2854_4749ce2a-7b47-4735-bf43-4109f30888aa.jpg",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p2": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/Complements_Navelie_en_mouvement_1.png",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p3": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/DSCF2792_cd9e8819-d425-422d-a059-ded7bacedc14.jpg",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p4": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/DSCF2577.jpg",
-            "alt": "",
-            "link": ""
-          }
-        },
-        "p5": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/DSCF2851.jpg",
-            "alt": "Oméga 3 Navélie dans un jardin méditerranéen",
-            "link": ""
-          }
-        },
-        "p6": {
-          "type": "post",
-          "settings": {
-            "image": "shopify://shop_images/logo_navelie_8.png",
-            "alt": "Magnésium Navélie",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6"
-      ],
+    "instagram": {
+      "type": "home-instagram",
       "settings": {
+        "image": "shopify://shop_images/DSCF2851.jpg",
+        "alt": "Navélie dans un jardin méditerranéen",
+        "link": "",
+        "kicker": "Instagram",
+        "title_light": "Rejoignez",
+        "title_bold": "la communauté Navélie",
+        "text": "Conseils de saison, coulisses de nos formules et nouveautés : suivez notre quotidien en Provence.",
+        "cta": "Nous suivre",
         "heading_font_name": "",
-        "body_font_name": "",
-        "eyebrow": "",
-        "title": "Suivez-nous",
-        "bg": "dark",
-        "handle": "",
-        "link": ""
+        "body_font_name": ""
       }
     }
   },
@@ -315,6 +260,6 @@
     "offres",
     "univers",
     "qualite",
-    "social"
+    "instagram"
   ]
 }

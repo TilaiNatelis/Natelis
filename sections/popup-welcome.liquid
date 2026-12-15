@@ -6,23 +6,22 @@
     {%- if pop_img != blank -%}{%- assign pop_src = pop_img | image_url: width: 900 -%}{%- else -%}{%- assign pop_src = 'prov-lavande.jpg' | asset_url -%}{%- endif -%}
     <div class="nat-pop__img" style="background-image:url('{{ pop_src }}');"></div>
     <div class="nat-pop__body">
-      <div class="nat-eyebrow">{{ section.settings.eyebrow }}</div>
-      <h2 class="nat-serif" style="font-size:34px;line-height:1.1;margin:10px 0 0;color:var(--green-deep);">{{ section.settings.title }}</h2>
-      <p style="font-size:14.5px;line-height:1.6;color:var(--brown);margin:12px 0 0;">{{ section.settings.text }}</p>
+      <h2 class="nat-pop__title">{{ section.settings.title }}</h2>
+      <p class="nat-pop__text">{{ section.settings.text }}</p>
       {%- if section.settings.code != blank -%}
-        <div class="nat-pop__code">{{ section.settings.code }}</div>
+        <p class="nat-pop__code">Code <strong>{{ section.settings.code }}</strong></p>
       {%- endif -%}
-      {%- form 'customer' -%}
+      {%- form 'customer', class: 'nat-pop__formwrap' -%}
         <input type="hidden" name="contact[tags]" value="newsletter, popup-bienvenue">
         <div class="nat-pop__form">
-          <input type="email" name="contact[email]" placeholder="Votre adresse e-mail" required>
-          <button type="submit" class="nat-btn">{{ section.settings.cta }}</button>
+          <input type="email" name="contact[email]" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" required>
+          <button type="submit" class="nat-pop__btn">{{ section.settings.cta }}</button>
         </div>
         {%- if form.posted_successfully? -%}
-          <p style="font-size:14px;font-weight:600;color:var(--green-deep);margin-top:10px;">Merci ! Votre code de bienvenue : <strong>{{ section.settings.code | default: 'BIENVENUE' }}</strong></p>
+          <p class="nat-pop__ok">Merci ! Votre code de bienvenue : <strong>{{ section.settings.code | default: 'BIENVENUE' }}</strong></p>
         {%- endif -%}
       {%- endform -%}
-      <button type="button" class="nat-pop__decline" id="NatPopDecline" style="background:none;border:none;color:#9a8b6c;font-size:12.5px;margin-top:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:var(--sans);">Non merci, peut-être plus tard</button>
+      <button type="button" class="nat-pop__decline" id="NatPopDecline">Non merci, peut-être plus tard</button>
     </div>
   </div>
 </div>
@@ -53,8 +52,7 @@
   "settings": [
     { "type": "checkbox", "id": "enable", "label": "Activer la pop-up", "default": true },
     { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Offre de bienvenue" },
-    { "type": "text", "id": "title", "label": "Titre", "default": "—15% sur votre première cure" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "—15% sur votre première cure" },
     { "type": "textarea", "id": "text", "label": "Texte", "default": "Inscrivez-vous à la lettre Navélie et profitez de —15% sur votre première commande, plus nos rituels de saison." },
     { "type": "text", "id": "code", "label": "Code promo affiché", "default": "BIENVENUE", "info": "Doit correspondre à un code de réduction actif (Réductions)." },
     { "type": "text", "id": "cta", "label": "Bouton", "default": "J'en profite" },

@@ -892,3 +892,34 @@
 @media (max-width:640px){
   .nat-cr__panel{grid-template-columns:1fr;}
 }
+
+/* le rythme de votre cure : plus large que la colonne, centre sur l'ecran */
+.nat-cr{--cr-w:min(1600px, calc(100vw - 2 * clamp(16px, 2.6vw, 48px)));
+  width:var(--cr-w);max-width:none;margin-left:calc(50% - var(--cr-w) / 2);margin-right:0;}
+
+.nat-cr__tabname{font-size:16px;}
+
+/* provenance : meme frise navigable que le rythme, dans le bandeau blanc */
+.nat-cr.nat-cr--pv{--cr-w:100%;width:100%;margin:0;}
+
+.nat-cr--pv .nat-cr__top{align-items:flex-end;}
+
+.nat-cr--pv .nat-pv__head{flex:1 1 auto;}
+
+.nat-cr--pv .nat-cr__when{min-width:44px;text-align:center;}
+
+.nat-cr--pv .nat-cr__panel{grid-template-columns:auto minmax(0, 1fr);padding-left:clamp(0px, 6vw, 120px);padding-right:clamp(0px, 6vw, 120px);}
+
+.nat-cr--pv .nat-cr__name{margin:0;}
+
+.nat-cr--pv .nat-cr__big{margin:10px 0 0;font-size:clamp(24px, 2.2vw, 36px);line-height:1.15;}
+
+.nat-cr--pv .nat-cr__text{margin-top:8px;}
+
+.nat-cr--pv + .nat-pv__foot{margin-top:clamp(32px, 3.4vw, 52px);}
+
+@media (max-width:640px){
+  .nat-cr--pv .nat-cr__tabname{font-size:12px;}
+  .nat-cr--pv .nat-cr__when{min-width:0;}
+  .nat-cr--pv .nat-cr__panel{grid-template-columns:1fr;padding-left:0;padding-right:0;}
+}

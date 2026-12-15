@@ -17,7 +17,7 @@
         "type": "announcement-bar",
         "settings": {
           "delay": 5,
-          "panel_title": "Les offres du moment"
+          "panel_title": ""
         }
       },
       "header": {
@@ -33,7 +33,7 @@
         "type": "footer",
         "settings": {
           "logo": "shopify://shop_images/logo_navelie_6.png",
-          "logo_height": 42,
+          "logo_height": 58,
           "join_title": "Rejoignez-nous",
           "description": "Nos conseils de saison, nos nouveautés et −15% sur votre première cure.",
           "placeholder": "E-mail",
@@ -48,10 +48,9 @@
         "type": "popup-welcome",
         "settings": {
           "enable": false,
-          "eyebrow": "Offre de bienvenue",
           "title": "-15% sur votre première cure",
           "text": "Inscrivez-vous à la lettre Navélie et profitez de -15% sur votre première commande.",
-          "code": "AUTOMNE",
+          "code": "BIENVENUE",
           "cta": "J'en profite",
           "delay": 1200,
           "frequency": 1

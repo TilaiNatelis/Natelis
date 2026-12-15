@@ -369,33 +369,96 @@
   {%- assign pv_certif = p.metafields.custom.provenance_certifications.value -%}
   {%- assign pv_note = p.metafields.custom.provenance_texte.value -%}
   {%- assign pv_days = section.settings.ship_days | default: 3 -%}
-  {%- capture pv_steps -%}
-    {%- if pv_origin != blank -%}
-      <li class="nat-pv__step"><span class="nat-pv__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8.6 9 6 4.5 6c0 4.4 3 7 7.5 7Z"/><path d="M12 15.5c0-4 2.7-6.5 7-6.5 0 4-2.7 6.5-7 6.5Z"/></svg></span>
-        <p class="nat-pv__label">Matières premières</p><p class="nat-pv__val">{{ pv_origin | newline_to_br }}</p></li>
-    {%- endif -%}
-    {%- if pv_form != blank -%}
-      <li class="nat-pv__step"><span class="nat-pv__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 17.4A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.6L14 8.5V3"/><path d="M7.5 14h9"/></svg></span>
-        <p class="nat-pv__label">Formulation</p><p class="nat-pv__val">{{ pv_form }}</p></li>
-    {%- endif -%}
-    {%- if pv_fill != blank -%}
-      <li class="nat-pv__step"><span class="nat-pv__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M6.5 7h11v12.5a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5V7Z"/><path d="M6.5 12h11"/></svg></span>
-        <p class="nat-pv__label">Fabrication et mise en flacon</p><p class="nat-pv__val">{{ pv_fill }}</p></li>
-    {%- endif -%}
-    {%- if pv_store != blank -%}
-      <li class="nat-pv__step"><span class="nat-pv__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5V20H3V9.5Z"/><path d="M7 20v-6h10v6M7 17h10"/></svg></span>
-        <p class="nat-pv__label">Stockage et expédition</p><p class="nat-pv__val">{{ pv_store }}</p></li>
-    {%- endif -%}
-    <li class="nat-pv__step"><span class="nat-pv__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
-      <p class="nat-pv__label">Livraison</p><p class="nat-pv__val">Chez vous en {{ pv_days }} jours ouvrés</p><p class="nat-pv__sub">Offerte dès 49 €</p></li>
-  {%- endcapture -%}
+  {%- comment -%}
+    Frise navigable (même mécanique que « Le rythme de votre cure » : data-cr).
+    Les cinq étapes sont toujours affichées ; une étape sans donnée montre
+    seulement son nom (aucune information inventée).
+  {%- endcomment -%}
+  {%- assign pv_id = 'NatPv-' | append: section.id -%}
   <section class="nat-pv nat-bleed" id="NatProvenance-{{ section.id }}">
     <div class="nat-pv__in">
-      <div class="nat-pv__head">
-        <h2 class="nat-pv__title">{{ section.settings.prov_title | default: 'Provenance' }}</h2>
-        <p class="nat-pv__prod">{{ p.title }}</p>
+      <div class="nat-cr nat-cr--pv" style="--n:5;" data-cr id="{{ pv_id }}">
+        <div class="nat-cr__top">
+          <div class="nat-pv__head">
+            <h2 class="nat-pv__title">{{ section.settings.prov_title | default: 'Provenance' }}</h2>
+            <p class="nat-pv__prod">{{ p.title }}</p>
+          </div>
+          <div class="nat-cr__arrows">
+            <button type="button" class="nat-cr__arrow" data-cr-prev aria-label="Étape précédente"><span aria-hidden="true">←</span></button>
+            <button type="button" class="nat-cr__arrow" data-cr-next aria-label="Étape suivante"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="nat-cr__frise" role="tablist" aria-label="Le parcours du produit">
+          <span class="nat-cr__rail" aria-hidden="true"><span class="nat-cr__fill"></span></span>
+        <button type="button" class="nat-cr__tab is-active" role="tab" id="{{ pv_id }}-t0" aria-selected="true" aria-controls="{{ pv_id }}-p0" data-i="0">
+          <span class="nat-cr__when">01</span>
+          <span class="nat-cr__node" aria-hidden="true"></span>
+          <span class="nat-cr__tabname">Matières premières</span>
+        </button>
+        <button type="button" class="nat-cr__tab" role="tab" id="{{ pv_id }}-t1" aria-selected="false" aria-controls="{{ pv_id }}-p1" data-i="1" tabindex="-1">
+          <span class="nat-cr__when">02</span>
+          <span class="nat-cr__node" aria-hidden="true"></span>
+          <span class="nat-cr__tabname">Formulation</span>
+        </button>
+        <button type="button" class="nat-cr__tab" role="tab" id="{{ pv_id }}-t2" aria-selected="false" aria-controls="{{ pv_id }}-p2" data-i="2" tabindex="-1">
+          <span class="nat-cr__when">03</span>
+          <span class="nat-cr__node" aria-hidden="true"></span>
+          <span class="nat-cr__tabname">Mise en flacon</span>
+        </button>
+        <button type="button" class="nat-cr__tab" role="tab" id="{{ pv_id }}-t3" aria-selected="false" aria-controls="{{ pv_id }}-p3" data-i="3" tabindex="-1">
+          <span class="nat-cr__when">04</span>
+          <span class="nat-cr__node" aria-hidden="true"></span>
+          <span class="nat-cr__tabname">Stockage</span>
+        </button>
+        <button type="button" class="nat-cr__tab" role="tab" id="{{ pv_id }}-t4" aria-selected="false" aria-controls="{{ pv_id }}-p4" data-i="4" tabindex="-1">
+          <span class="nat-cr__when">05</span>
+          <span class="nat-cr__node" aria-hidden="true"></span>
+          <span class="nat-cr__tabname">Livraison chez vous</span>
+        </button>
+        </div>
+        <div class="nat-cr__panels">
+        <div class="nat-cr__panel is-active" role="tabpanel" id="{{ pv_id }}-p0" aria-labelledby="{{ pv_id }}-t0">
+          <span class="nat-cr__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8.6 9 6 4.5 6c0 4.4 3 7 7.5 7Z"/><path d="M12 15.5c0-4 2.7-6.5 7-6.5 0 4-2.7 6.5-7 6.5Z"/></svg></span>
+          <div class="nat-cr__body">
+            <h3 class="nat-cr__name">Matières premières</h3>
+            {%- if pv_origin != blank -%}<p class="nat-cr__big">{{ pv_origin | newline_to_br }}</p>{%- endif -%}
+            <p class="nat-cr__count">Étape 1 sur 5</p>
+          </div>
+        </div>
+        <div class="nat-cr__panel" role="tabpanel" id="{{ pv_id }}-p1" aria-labelledby="{{ pv_id }}-t1" hidden>
+          <span class="nat-cr__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 17.4A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.6L14 8.5V3"/><path d="M7.5 14h9"/></svg></span>
+          <div class="nat-cr__body">
+            <h3 class="nat-cr__name">Formulation</h3>
+            {%- if pv_form != blank -%}<p class="nat-cr__big">{{ pv_form }}</p>{%- endif -%}
+            <p class="nat-cr__count">Étape 2 sur 5</p>
+          </div>
+        </div>
+        <div class="nat-cr__panel" role="tabpanel" id="{{ pv_id }}-p2" aria-labelledby="{{ pv_id }}-t2" hidden>
+          <span class="nat-cr__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M6.5 7h11v12.5a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5V7Z"/><path d="M6.5 12h11"/></svg></span>
+          <div class="nat-cr__body">
+            <h3 class="nat-cr__name">Mise en flacon</h3>
+            {%- if pv_fill != blank -%}<p class="nat-cr__big">{{ pv_fill }}</p>{%- endif -%}
+            <p class="nat-cr__count">Étape 3 sur 5</p>
+          </div>
+        </div>
+        <div class="nat-cr__panel" role="tabpanel" id="{{ pv_id }}-p3" aria-labelledby="{{ pv_id }}-t3" hidden>
+          <span class="nat-cr__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5V20H3V9.5Z"/><path d="M7 20v-6h10v6M7 17h10"/></svg></span>
+          <div class="nat-cr__body">
+            <h3 class="nat-cr__name">Stockage</h3>
+            {%- if pv_store != blank -%}<p class="nat-cr__big">{{ pv_store }}</p>{%- endif -%}
+            <p class="nat-cr__count">Étape 4 sur 5</p>
+          </div>
+        </div>
+        <div class="nat-cr__panel" role="tabpanel" id="{{ pv_id }}-p4" aria-labelledby="{{ pv_id }}-t4" hidden>
+          <span class="nat-cr__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+          <div class="nat-cr__body">
+            <h3 class="nat-cr__name">Livraison chez vous</h3>
+            <p class="nat-cr__big">En {{ pv_days }} jours ouvrés</p><p class="nat-cr__text">Offerte dès 49 €.</p>
+            <p class="nat-cr__count">Étape 5 sur 5</p>
+          </div>
+        </div>
+        </div>
       </div>
-      <ol class="nat-pv__steps">{{ pv_steps }}</ol>
       {%- if pv_note != blank or pv_certif != blank or lbl_html != blank -%}
         <div class="nat-pv__foot">
           {%- if pv_note != blank -%}<p class="nat-pv__note">{{ pv_note | newline_to_br }}</p>{%- endif -%}

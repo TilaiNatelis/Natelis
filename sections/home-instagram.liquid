@@ -1,0 +1,47 @@
+{% render 'section-fonts', section: section %}
+{%- comment -%}
+  Bloc Instagram : photo pleine largeur, texte posé à gauche par-dessus
+  (petite ligne en capitales, titre sur deux lignes — la première légère,
+  la seconde appuyée —, un court paragraphe et un bouton contour arrondi).
+  Toute la photo renvoie vers la page Instagram (réglage « Lien Instagram »).
+{%- endcomment -%}
+{%- if section.settings.image != blank -%}
+  {%- assign ig_img = section.settings.image | image_url: width: 2400 -%}
+{%- else -%}
+  {%- assign ig_img = 'prov-calanque.jpg' | asset_url -%}
+{%- endif -%}
+{%- assign ig_tag = 'div' -%}
+{%- if section.settings.link != blank -%}{%- assign ig_tag = 'a' -%}{%- endif -%}
+<{{ ig_tag }} class="nat-ig"{% if section.settings.link != blank %} href="{{ section.settings.link }}" target="_blank" rel="noopener"{% endif %}>
+  <img class="nat-ig__img" src="{{ ig_img }}" alt="{{ section.settings.alt | escape }}" loading="lazy" width="2400" height="1200">
+  <span class="nat-ig__veil" aria-hidden="true"></span>
+  <span class="nat-ig__card">
+    {%- if section.settings.kicker != blank -%}<span class="nat-ig__kicker">{{ section.settings.kicker }}</span>{%- endif -%}
+    <span class="nat-ig__title">
+      {%- if section.settings.title_light != blank -%}<span class="nat-ig__light">{{ section.settings.title_light }}</span>{%- endif -%}
+      {%- if section.settings.title_bold != blank -%}<span class="nat-ig__bold">{{ section.settings.title_bold }}</span>{%- endif -%}
+    </span>
+    {%- if section.settings.text != blank -%}<span class="nat-ig__text">{{ section.settings.text }}</span>{%- endif -%}
+    {%- if section.settings.cta != blank -%}<span class="nat-ig__btn">{{ section.settings.cta }}</span>{%- endif -%}
+  </span>
+</{{ ig_tag }}>
+
+{% schema %}
+{
+  "name": "Bloc Instagram",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (pleine largeur)" },
+    { "type": "text", "id": "alt", "label": "Description de la photo" },
+    { "type": "url", "id": "link", "label": "Lien Instagram", "info": "Adresse de votre page, par exemple https://www.instagram.com/votrecompte" },
+    { "type": "text", "id": "kicker", "label": "Petite ligne en capitales", "default": "Instagram" },
+    { "type": "text", "id": "title_light", "label": "Titre — ligne légère", "default": "Rejoignez" },
+    { "type": "text", "id": "title_bold", "label": "Titre — ligne appuyée", "default": "la communauté Navélie" },
+    { "type": "textarea", "id": "text", "label": "Paragraphe", "default": "Conseils de saison, coulisses de nos formules et nouveautés : suivez notre quotidien en Provence." },
+    { "type": "text", "id": "cta", "label": "Bouton", "default": "Nous suivre" },
+    { "type": "header", "content": "Polices (cette section)" },
+    { "type": "select", "id": "heading_font_name", "label": "Police des titres", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Cormorant Garamond","label":"Cormorant Garamond"},{"value":"Playfair Display","label":"Playfair Display"},{"value":"Montserrat","label":"Montserrat"},{"value":"Mulish","label":"Mulish"}] },
+    { "type": "select", "id": "body_font_name", "label": "Police du texte", "default": "", "options": [{"value":"","label":"Par défaut (global)"},{"value":"Mulish","label":"Mulish"},{"value":"Montserrat","label":"Montserrat"},{"value":"Inter","label":"Inter"}] }
+  ],
+  "presets": [{ "name": "Bloc Instagram" }]
+}
+{% endschema %}

@@ -439,3 +439,29 @@ button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;f
 /* champs a angles droits : natelis.css arrondit input[type=email] etc. en
    !important (specificite 0,1,1) — on repond avec deux classes */
 .nat-ft .nat-ft__input{border-radius:0 !important;}
+
+/* Panneau des offres : sans titre, chaque offre encadrée de vert */
+.nat-offers__grid{gap:16px;}
+.nat-offers__card,.nat-offers__card + .nat-offers__card{padding:22px 28px;border:1.5px solid var(--nv-garrigue, #526F12);border-left:1.5px solid var(--nv-garrigue, #526F12);border-radius:0;}
+@media (max-width:768px){
+  .nat-offers__card,.nat-offers__card + .nat-offers__card{padding:16px 18px;border-top:1.5px solid var(--nv-garrigue, #526F12);}
+}
+
+/* Pop-up de bienvenue : style actuel du site (angles droits, police du site, code encadré de vert) */
+.nat-pop{border-radius:0;}
+.nat-pop__title{margin:0;font-size:clamp(26px, 2.2vw, 32px);font-weight:500;line-height:1.12;color:var(--nv-noir, #0C110E);}
+.nat-pop__text{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--brown-dark);}
+.nat-pop__code{display:inline-block;margin:16px 0 0;padding:9px 16px;border:1.5px solid var(--nv-garrigue, #526F12);border-radius:0;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--nv-sapin, #2E3A22);}
+.nat-pop__code strong{font-weight:800;letter-spacing:.14em;}
+.nat-pop__form{gap:0;margin-top:18px;}
+.nat-pop__form input{border-radius:0 !important;border:1px solid rgba(46,58,34,.3);padding:14px 16px;}
+.nat-pop__btn{flex:none;padding:0 22px;border:0;border-radius:0;background:var(--nv-sapin, #2E3A22);color:#fff;font:inherit;font-size:13px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;cursor:pointer;}
+.nat-pop__btn:hover{background:var(--nv-garrigue, #526F12);}
+.nat-pop__ok{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--nv-sapin, #2E3A22);}
+.nat-pop__decline{margin-top:14px;padding:0;border:0;background:none;font:inherit;font-size:12.5px;color:#9a8b6c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+@media (max-width:760px){ .nat-pop__form{flex-direction:column;gap:8px;} .nat-pop__btn{height:48px;} }
+
+/* Pied de page : logo plus grand */
+.nat-ft__logo{height:clamp(52px, 4.4vw, 66px) !important;}

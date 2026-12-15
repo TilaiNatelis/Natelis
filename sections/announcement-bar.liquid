@@ -28,7 +28,7 @@
 <div class="nat-offers" id="{{ panel_id }}" hidden>
   <div class="nat-offers__inner">
     <div class="nat-offers__head">
-      <p class="nat-offers__title">{{ section.settings.panel_title | default: 'Les offres du moment' }}</p>
+      {%- if section.settings.panel_title != blank -%}<p class="nat-offers__title">{{ section.settings.panel_title }}</p>{%- else -%}<span></span>{%- endif -%}
       <button type="button" class="nat-offers__close" aria-label="Fermer">&times;</button>
     </div>
     <div class="nat-offers__grid">
@@ -103,7 +103,7 @@
   "max_blocks": 5,
   "settings": [
     { "type": "range", "id": "delay", "label": "Durée d'affichage de chaque message", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 5 },
-    { "type": "text", "id": "panel_title", "label": "Titre du panneau", "default": "Les offres du moment", "info": "Le bandeau est cliquable : il déroule ce panneau avec toutes les offres." }
+    { "type": "text", "id": "panel_title", "label": "Titre du panneau (facultatif)", "info": "Le bandeau est cliquable : il déroule ce panneau avec toutes les offres. Laissez vide pour ne pas afficher de titre." }
   ],
   "blocks": [
     {
