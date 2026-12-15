@@ -773,7 +773,7 @@
       if(n < 2) return;
       function points(w, h){
         return stops.map(function(s, i){
-          if(mob.matches) return { x: w * (i % 2 ? .7 : .22), y: h * (.07 + .86 * i / (n - 1)) };
+          if(mob.matches) return { x: w * (i % 2 ? .3 : .12), y: h * (.07 + .86 * i / (n - 1)) };
           var ys = [.68, .3, .7, .3, .64];
           return { x: w * (.08 + .82 * i / (n - 1)), y: h * ys[i % ys.length] };
         });
@@ -811,7 +811,9 @@
         stops.forEach(function(s, i){
           s.style.left = P[i].x + 'px'; s.style.top = P[i].y + 'px';
           s.classList.remove('lab-up', 'lab-down', 'lab-left', 'lab-right');
-          s.classList.add(mob.matches ? (P[i].x < w / 2 ? 'lab-right' : 'lab-left') : (P[i].y < h / 2 ? 'lab-up' : 'lab-down'));
+          s.classList.add(mob.matches ? 'lab-right' : (P[i].y < h / 2 ? 'lab-up' : 'lab-down'));
+          // téléphone : toutes les étiquettes alignées dans la colonne de droite, hors du tracé
+          s.style.setProperty('--lx', mob.matches ? (w * .46 - P[i].x + s.offsetWidth / 2) + 'px' : '');
         });
         if(cur >= 0) pos = at[cur];
         paint();

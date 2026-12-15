@@ -928,7 +928,7 @@
   .nat-trip__stop{width:56px;height:56px;margin:-28px 0 0 -28px;}
   .nat-trip__stop > svg{width:24px;height:24px;}
   .nat-trip__stop .nat-trip__label{top:50%;bottom:auto;left:auto;max-width:44vw;transform:translateY(-50%);}
-  .nat-trip__stop.lab-right .nat-trip__label{left:calc(100% + 14px);align-items:flex-start;text-align:left;}
+  .nat-trip__stop.lab-right .nat-trip__label{left:var(--lx, calc(100% + 14px));max-width:52vw;align-items:flex-start;text-align:left;}
   .nat-trip__stop.lab-left .nat-trip__label{right:calc(100% + 14px);align-items:flex-end;text-align:right;}
   .nat-trip__stop.is-active .nat-trip__label{transform:translateY(-50%) scale(.877);}
   .nat-trip__name{font-size:15px;}
