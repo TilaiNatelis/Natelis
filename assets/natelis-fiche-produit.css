@@ -384,7 +384,8 @@
 
 .nat-orb__lines .nat-orb__halo{fill:none;stroke:rgba(46,58,34,.32);stroke-width:1;transition:opacity .3s ease;}
 
-.nat-orb__core{position:relative;z-index:1;grid-column:2;grid-row:1;margin:0;}
+/* pas de z-index ici : l'image doit se fondre (multiply) sur les traits du dessous */
+.nat-orb__core{position:relative;grid-column:2;grid-row:1;margin:0;}
 
 .nat-orb__img{display:block;width:auto;height:clamp(360px, 38vw, 540px);max-width:min(40vw, 520px);object-fit:contain;mix-blend-mode:multiply;}
 
