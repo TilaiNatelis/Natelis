@@ -525,29 +525,32 @@
   .nat-qual__caption{font-size:16px;margin-top:14px;}
 }
 
-/* Duo d'offres : message centre sur un voile plus uniforme, appel en bouton
-   a contour — meme ecriture que les tuiles des grilles. */
+/* Duo d'offres (forme de l'inspiration) : pastille, titre court et gras en
+   bas a gauche, sous-titre dessous, pas de bouton ; au survol la photo
+   s'assombrit comme les tuiles « Ce dont votre corps a besoin ». */
 .nat-offre,
 .nat-offre:first-child,
-.nat-offre:last-child{align-items:center;justify-content:center;text-align:center;
-  padding:clamp(28px, 3.6vw, 60px);}
+.nat-offre:last-child{align-items:flex-end;justify-content:flex-start;text-align:left;
+  padding:clamp(28px, 3.2vw, 52px);}
 
-.nat-offre::before{background:radial-gradient(72% 62% at 50% 52%, rgba(16,21,13,.56), rgba(16,21,13,.26) 72%), rgba(16,21,13,.14);}
+.nat-offre::before{background:linear-gradient(0deg, rgba(12,17,14,.62) 0%, rgba(12,17,14,.3) 30%, rgba(12,17,14,0) 58%);}
 
-.nat-offre:hover::before{background-color:rgba(16,21,13,.24);}
+.nat-offre::after{content:"";position:absolute;inset:0;z-index:0;background:rgba(12,17,14,0);transition:background-color .4s ease;}
 
-.nat-offre__card{display:flex;flex-direction:column;align-items:center;max-width:540px;margin:0 auto;text-align:center;}
+.nat-offre:hover::after,
+.nat-offre:focus-visible::after{background:rgba(12,17,14,.22);}
 
-.nat-offre__title{font-size:clamp(30px, 2.8vw, 46px);font-weight:400;line-height:1.06;letter-spacing:-.01em;
-  text-shadow:0 2px 18px rgba(12,17,14,.3);}
+.nat-offre__card{display:flex;flex-direction:column;align-items:flex-start;max-width:none;margin:0;text-align:left;}
 
-.nat-offre__text{max-width:440px;margin-top:14px;font-size:clamp(15px, 1.1vw, 17px);font-weight:400;color:#fff;}
+.nat-offre__tag{display:inline-block;margin-bottom:10px;padding:4px 11px;border:1px solid rgba(255,255,255,.8);border-radius:999px;
+  font-size:11px;font-weight:600;line-height:1.2;color:#fff;}
 
-.nat-offre__btn,
-.nat-offre__btn:hover{margin-top:26px;padding:15px 26px;border:1.5px solid #fff;font-weight:700;
-  transition:background-color .35s ease,color .35s ease;}
+.nat-offre__title{font-family:var(--sans);font-size:clamp(30px, 2.3vw, 42px);font-weight:700;line-height:1.05;letter-spacing:-.025em;
+  text-shadow:none;}
 
-.nat-offre__btn::after{display:none;}
+.nat-offre__text{max-width:340px;margin-top:12px;font-size:14.5px;font-weight:400;line-height:1.55;color:rgba(255,255,255,.92);}
+
+.nat-offre__btn{display:none;}
 
 .nat-offre:hover .nat-offre__btn{background:#fff;color:var(--green-deep);}
 
@@ -620,7 +623,6 @@
 /* Titres 300 -> 400, noms de produits et d'articles 400 -> 500. Les textes
    courants (400) et les petites capitales (700) restent ceux d'origine. */
 .nat-band__title,
-.nat-offre__title,
 .nat-qual__title,
 .nat-rail__title,
 .nat-univ__title,
@@ -686,28 +688,6 @@
   .nat-press__name{white-space:nowrap;font-size:clamp(15px, 1.05vw, 18px);}
 }
 
-/* Duo d'offres, version courte : titre bref et appuye en bas a gauche,
-   sous-titre dessous, pas de bouton ; au survol la photo s'assombrit
-   comme les tuiles « Ce dont votre corps a besoin ». */
-.nat-offre::after{content:"";position:absolute;inset:0;z-index:0;background:rgba(12,17,14,0);transition:background-color .4s ease;}
-
-.nat-offre:hover::after,
-.nat-offre:focus-visible::after{background:rgba(12,17,14,.22);}
-
-.nat-offre:hover::before{background-color:transparent;}
-
-.nat-offre__card{max-width:none;}
-
-.nat-offre__title{font-size:clamp(40px, 4.4vw, 76px);font-weight:600;line-height:.98;letter-spacing:-.02em;color:#fff;}
-
-.nat-offre__text{margin-top:clamp(10px, 1vw, 16px);font-size:clamp(15px, 1.1vw, 18px);font-weight:500;line-height:1.4;color:rgba(255,255,255,.92);}
-
-.nat-offre__btn{display:none;}
-
-@media (max-width:768px){
-  .nat-offre__title{font-size:40px;}
-}
-
 /* Bloc Instagram : photo pleine largeur, texte a gauche par-dessus */
 .nat-ig{position:relative;display:flex;align-items:center;width:100%;min-height:clamp(420px, 42vw, 680px);
   margin-top:var(--nat-space);overflow:hidden;color:#fff;text-decoration:none;}
@@ -748,18 +728,10 @@ a.nat-ig:focus-visible{outline:2px solid var(--nv-garrigue);outline-offset:-4px;
   .nat-ig__card{padding:32px var(--nat-side);}
 }
 
-/* offres : forme de l'inspiration (pastille, titre gras moyen, sous-titre court) */
-.nat-offre__tag{display:inline-block;margin-bottom:10px;padding:4px 11px;border:1px solid rgba(255,255,255,.8);border-radius:999px;
-  font-size:11px;font-weight:600;line-height:1.2;color:#fff;}
-
-.nat-offre__title{font-family:var(--sans, inherit);font-size:clamp(30px, 2.3vw, 42px);font-weight:700;line-height:1.05;letter-spacing:-.025em;}
-
-.nat-offre__text{max-width:340px;margin-top:12px;font-size:14.5px;font-weight:400;line-height:1.55;}
-
 /* Instagram : forme de l'inspiration EASE */
 .nat-ig__veil{background:linear-gradient(90deg, rgba(12,17,14,.45) 0%, rgba(12,17,14,.18) 40%, rgba(12,17,14,0) 65%);}
 
-.nat-ig__card{max-width:520px;}
+.nat-ig__card{box-sizing:content-box;max-width:500px;}
 
 .nat-ig__kicker{font-size:11px;font-weight:700;letter-spacing:.14em;}
 
