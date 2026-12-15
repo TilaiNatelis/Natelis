@@ -1019,6 +1019,28 @@
       var links = [];
       if(!stage || !img || !svg || !items.length) return;
       function el(tag, at){ var e = document.createElementNS(NS, tag); for(var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
+      // où se trouve l'objet dans son image : repère fourni (image du thème),
+      // sinon mesuré une fois sur les pixels (fond blanc ou transparent)
+      var bb = null;
+      function frame(){
+        var given = img.getAttribute('data-pill');
+        if(given) return given.split(' ').map(parseFloat);
+        if(bb) return bb;
+        var fb = [.06, .04, .94, .96];
+        if(!img.complete || !img.naturalWidth) return fb;
+        try{
+          var w = 96, h = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+          var d = g.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+          for(var y = 0; y < h; y++) for(var x = 0; x < w; x++){
+            var i = (y * w + x) * 4;
+            if(d[i + 3] > 40 && Math.min(d[i], d[i + 1], d[i + 2]) < 226){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+          }
+          bb = (x1 - x0 > 4 && y1 - y0 > 4) ? [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h] : fb;
+        }catch(e){ bb = fb; }
+        return bb;
+      }
       function layout(){
         svg.innerHTML = ''; links = [];
         orb.classList.remove('has-focus');
@@ -1027,7 +1049,7 @@
         if(!ir.width || !ir.height) return;
         // silhouette : la gélule dans son image (repère fourni pour l'image du
         // thème ; sinon l'image recadrée au plus près), aux extrémités arrondies
-        var f = (img.getAttribute('data-pill') || '0.06 0.04 0.94 0.96').split(' ').map(parseFloat);
+        var f = frame();
         var x0 = ir.left - sr.left + ir.width * f[0], y0 = ir.top - sr.top + ir.height * f[1];
         var pw = ir.width * (f[2] - f[0]), ph = ir.height * (f[3] - f[1]);
         var cx = x0 + pw / 2, cy = y0 + ph / 2;

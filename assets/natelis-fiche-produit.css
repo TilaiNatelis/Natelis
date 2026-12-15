@@ -389,7 +389,8 @@
 
 .nat-orb__img{display:block;width:auto;height:clamp(360px, 38vw, 540px);max-width:min(40vw, 520px);object-fit:contain;mix-blend-mode:multiply;}
 
-.nat-orb__img--photo{height:clamp(300px, 30vw, 440px);}
+/* photo produit (en attendant l'image de la gelule) : son fond presque blanc s'efface */
+.nat-orb__img--photo{height:clamp(300px, 30vw, 440px);filter:brightness(1.04) contrast(1.02);}
 
 .nat-orb__col{position:relative;z-index:1;grid-row:1;display:flex;flex-direction:column;gap:clamp(24px, 2.4vw, 34px);min-width:0;}
 
