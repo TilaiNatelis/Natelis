@@ -77,6 +77,8 @@
                 {%- if f_fmt != blank and f_duree != blank -%}<div class="nat-cr__fact"><span>Votre flacon</span><p>{{ f_fmt }} · {{ f_duree }} de cure</p></div>{%- endif -%}
               {%- elsif st_i == 2 -%}
                 {%- if f_duree != blank -%}<div class="nat-cr__fact"><span>Un flacon</span><p>{{ f_duree }} de cure</p></div>{%- endif -%}
+                <div class="nat-cr__fact"><span>Le bon moment</span><p>Pensez à commander la suite avant la fin du flacon, pour ne pas interrompre la cure.</p></div>
+              {%- elsif st_i == 3 -%}
                 {%- if f_lot != blank -%}<div class="nat-cr__fact"><span>Le lot de 3</span><p>{{ f_lot }} de cure, sans interruption</p><a href="#NatBuy-{{ steps_section }}" class="nat-cr__link">Choisir le lot de 3 →</a></div>{%- endif -%}
               {%- endif -%}
             {%- endcapture -%}
