@@ -168,9 +168,9 @@
     "semantic_hash": "cc47f5d7f51c21ccb3d1b26fd7738d88"
   },
   "sections/main-product.liquid": {
-    "mtime": 1797356839.4676056,
-    "seen": 1797356840.194058,
-    "ast_hash": "f784891c7cfe7d078d7de7d56380f892",
+    "mtime": 1797359791.323207,
+    "seen": 1797359807.233553,
+    "ast_hash": "1537baa71152cd73776977b1d8fbc2a4",
     "semantic_hash": ""
   },
   "sections/main-story.liquid": {
@@ -336,21 +336,21 @@
     "semantic_hash": "b3c9520e19c394a93f0cefffcc2d7ca9"
   },
   "snippets/product-formula.liquid": {
-    "mtime": 1797356467.688987,
-    "seen": 1797356619.9120595,
-    "ast_hash": "ae173576b10d04f3c2d2ccb37ca5e7dc",
+    "mtime": 1797357716.0162597,
+    "seen": 1797359505.7233207,
+    "ast_hash": "c554ed22cd7f5404fa91deb285749391",
     "semantic_hash": ""
   },
   "snippets/product-science.liquid": {
-    "mtime": 1797087498.5598204,
-    "seen": 1797343895.3357356,
-    "ast_hash": "9539e4864f3b1c79d87166f265ce6a4c",
-    "semantic_hash": "9539e4864f3b1c79d87166f265ce6a4c"
+    "mtime": 1797359798.2909296,
+    "seen": 1797359807.2335796,
+    "ast_hash": "6e8a2ddf7f2663fd647e317afc7285e7",
+    "semantic_hash": ""
   },
   "snippets/product-steps.liquid": {
-    "mtime": 1797354464.0238476,
-    "seen": 1797354658.2648482,
-    "ast_hash": "955c88ba04bdd7cf46f51b5203194931",
+    "mtime": 1797359798.2889497,
+    "seen": 1797359807.2335806,
+    "ast_hash": "14d2e2b353df12c0422a53f8235fdcde",
     "semantic_hash": ""
   },
   "snippets/promo-slot.liquid": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "assets/natelis-fiche-produit.css": {
-    "mtime": 1797356693.027826,
-    "seen": 1797356840.1940176,
-    "ast_hash": "dbe02aedc22aa20a9e60174b77173083",
+    "mtime": 1797359806.1446745,
+    "seen": 1797359807.2334838,
+    "ast_hash": "50904cced2323748d4f51ca5fdffe2f4",
     "semantic_hash": ""
   },
   "assets/natelis-fondations.css": {

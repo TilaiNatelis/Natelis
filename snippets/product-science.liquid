@@ -10,8 +10,8 @@
 {%- assign sci_raw = sci_product.metafields.custom.etudes -%}
 {%- if sci_raw != blank -%}
   {%- assign sci_lines = sci_raw | newline_to_br | split: '<br />' -%}
-  <section class="nat-sci">
-    <h2 class="nat-h2">{{ sci_title | default: 'Ce que disent les études' }}</h2>
+  <section class="nat-sci nat-zb">
+    <h2 class="nat-zb__title nat-sci__title">{{ sci_title | default: 'Ce que disent les études' }}</h2>
     {%- for line in sci_lines -%}
       {%- assign l = line | strip -%}
       {%- if l != blank -%}

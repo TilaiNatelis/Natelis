@@ -1,89 +1,159 @@
 {%- comment -%}
-  « Ce que contient chaque prise » — plein écran, très épuré. Au centre, une
-  image de la gélule détourée (fond transparent) ; ses actifs sont posés
-  tout autour et reliés à sa silhouette par un trait fin (placement calculé
-  une fois par le script, puis à chaque redimensionnement : rien ne bouge en
-  continu ; les traits se tracent une seule fois, à l'arrivée sur la bande).
+  « Ce que contient chaque prise » — la gélule au centre, tout ce qu'elle
+  contient autour d'elle, relié à sa silhouette par un trait fin.
 
-  Image de la gélule, dans l'ordre : métachamp produit « Gélule (image
-  détourée) » (custom.gelule), sinon l'image commune réglée dans la section,
-  sinon la gélule par défaut du thème (assets/navelie-gelule.webp).
+  - À gauche, les actifs : dose, part des valeurs nutritionnelles de
+    référence et équivalences (« soit 1 500 UI », « dont EPA… »), depuis le
+    métachamp « formule » (custom.formule), une ligne par actif :
+        nom | dose | apport de référence
+    une ligne qui commence par « — » complète l'actif du dessus.
+  - À droite, les autres constituants (enveloppe, support, agent de charge…),
+    depuis le métachamp « Composition — autres constituants »
+    (custom.formule_constituants), une ligne par constituant : nom | rôle.
+    Quand il y a plus de six actifs ou plus de six constituants, les actifs
+    se partagent les deux côtés et les constituants passent sous le schéma.
+  - Dessous : la liste complète des ingrédients (custom.ingredients) et les
+    allergènes (custom.allergens), tels que saisis sur le produit.
 
-  Les actifs viennent du métachamp « formule » (custom.formule), une ligne par
-  actif :   nom | dose | apport de référence
-  Une ligne qui commence par « — » (« — soit 1 500 UI ») complète l'actif du
-  dessus. S'il y a moins de quatre actifs, les arguments courts du métachamp
-  « formule_points » (séparés par des barres) complètent. Six étiquettes au
-  plus. La bande ne s'affiche pas si le métachamp est vide : on ne fabrique
-  jamais de composition par défaut.
+  Les colonnes sont posées par la mise en page (grille) ; le script ne fait
+  que tracer les traits, une fois puis à chaque redimensionnement (rien ne
+  bouge en continu). La bande ne s'affiche pas sans formule : on ne fabrique
+  jamais de composition.
+
+  Image au centre, dans l'ordre : métachamp produit « Gélule (image
+  détourée) » (custom.gelule), sinon l'image commune de la section, sinon la
+  gélule du thème pour un produit en gélules ou capsules, sinon la photo
+  principale du produit. Une image sur fond blanc ou transparent, recadrée au
+  plus près de la gélule, donne le meilleur rendu.
 
   Paramètres : f_product, f_title, f_sub, f_image, f_dose, f_link
 {%- endcomment -%}
-{%- assign f_raw = f_product.metafields.custom.formule -%}
+{%- assign f_raw = f_product.metafields.custom.formule.value | strip -%}
 {%- if f_raw != blank -%}
-  {%- assign f_lines = f_raw | strip | newline_to_br | split: '<br />' -%}
-  {%- assign f_pill = f_product.metafields.custom.gelule.value | default: f_image -%}
+  {%- assign f_lines = f_raw | newline_to_br | split: '<br />' -%}
+  {%- assign f_cons = f_product.metafields.custom.formule_constituants.value | strip | newline_to_br | split: '<br />' -%}
+  {%- assign f_ingr = f_product.metafields.custom.ingredients.value -%}
+  {%- assign f_allerg = f_product.metafields.custom.allergens.value -%}
+  {%- assign f_per = f_product.metafields.custom.formule_dose.value | default: f_dose | default: 'Par prise' | strip -%}
+  {%- assign f_per_dc = f_per | downcase -%}
 
-  {%- comment -%} étiquettes : actifs (avec leur ligne « — » éventuelle), puis arguments courts {%- endcomment -%}
-  {%- capture orb_items -%}
-    {%- assign n_items = 0 -%}
-    {%- assign open = false -%}
-    {%- for line in f_lines -%}
-      {%- assign cells = line | strip_html | strip | split: '|' -%}
-      {%- if cells.size == 0 or cells[0] == blank -%}{%- continue -%}{%- endif -%}
-      {%- assign c_name = cells[0] | strip -%}
-      {%- assign c_dose = cells[1] | strip -%}
-      {%- assign c_ar = cells[2] | strip -%}
-      {%- assign c_first = c_name | slice: 0 -%}
-      {%- if c_first == '—' -%}
-        {%- if open -%}<span class="nat-orb__more">{{ c_name }} {{ c_dose }}{% if c_ar != blank %} · {{ c_ar }}{% endif %}</span>{%- endif -%}
-        {%- continue -%}
+  {%- comment -%} comptes : actifs (lignes sans « — ») et constituants {%- endcomment -%}
+  {%- assign n_a = 0 -%}
+  {%- for line in f_lines -%}
+    {%- assign c0 = line | strip_html | split: '|' | first | strip -%}
+    {%- if c0 == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign ch = c0 | slice: 0 -%}
+    {%- unless ch == '—' -%}{%- assign n_a = n_a | plus: 1 -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- assign n_c = 0 -%}
+  {%- for line in f_cons -%}
+    {%- assign c0 = line | strip_html | split: '|' | first | strip -%}
+    {%- if c0 != blank -%}{%- assign n_c = n_c | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign f_split = false -%}
+  {%- if n_c > 0 and n_a <= 6 and n_c <= 6 -%}{%- assign f_split = true -%}{%- endif -%}
+
+  {%- comment -%} actifs {%- endcomment -%}
+  {%- assign col_l = '' -%}{%- assign col_r = '' -%}{%- assign cur = '' -%}{%- assign cur_side = 'l' -%}{%- assign k = 0 -%}
+  {%- for line in f_lines -%}
+    {%- assign cells = line | strip_html | strip | split: '|' -%}
+    {%- assign c_name = cells[0] | strip -%}
+    {%- if c_name == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign c_dose = cells[1] | strip -%}
+    {%- assign c_ar = cells[2] | strip -%}
+    {%- assign c_first = c_name | slice: 0 -%}
+    {%- if c_first == '—' -%}
+      {%- if cur != '' -%}
+        {%- assign c_sub = c_name | remove_first: '—' | strip -%}
+        {%- capture cur -%}{{ cur }}<span class="nat-orb__meta">{{ c_sub }} {{ c_dose }}{% if c_ar != blank %} · {{ c_ar }}{% endif %}</span>{%- endcapture -%}
       {%- endif -%}
-      {%- if n_items >= 6 -%}{%- break -%}{%- endif -%}
-      {%- if open -%}</div></div>{%- endif -%}
-      {%- assign n_items = n_items | plus: 1 -%}
-      <div class="nat-orb__item" style="--k:{{ n_items }};"><div class="nat-orb__txt">
-        {%- if c_dose != blank -%}<span class="nat-orb__dose">{{ c_dose }}</span>{%- endif -%}
-        <span class="nat-orb__name">{{ c_name }}</span>
-        {%- if c_ar != blank -%}<span class="nat-orb__ar">{{ c_ar }}</span>{%- endif -%}
-      {%- assign open = true -%}
-    {%- endfor -%}
-    {%- if open -%}</div></div>{%- endif -%}
-    {%- assign f_points = f_product.metafields.custom.formule_points -%}
-    {%- if n_items < 4 and f_points != blank -%}
-      {%- assign pts = f_points | split: '|' -%}
-      {%- for pt in pts -%}
-        {%- assign pt_t = pt | strip -%}
-        {%- if pt_t == blank -%}{%- continue -%}{%- endif -%}
-        {%- if n_items >= 6 -%}{%- break -%}{%- endif -%}
-        {%- assign n_items = n_items | plus: 1 -%}
-        <div class="nat-orb__item nat-orb__item--pt" style="--k:{{ n_items }};"><div class="nat-orb__txt"><span class="nat-orb__name">{{ pt_t }}</span></div></div>
-      {%- endfor -%}
+      {%- continue -%}
     {%- endif -%}
-  {%- endcapture -%}
+    {%- if cur != '' -%}
+      {%- if cur_side == 'l' -%}{%- capture col_l -%}{{ col_l }}{{ cur }}</div>{%- endcapture -%}{%- else -%}{%- capture col_r -%}{{ col_r }}{{ cur }}</div>{%- endcapture -%}{%- endif -%}
+    {%- endif -%}
+    {%- assign k = k | plus: 1 -%}
+    {%- assign cur_side = 'l' -%}
+    {%- unless f_split -%}{%- assign m = k | modulo: 2 -%}{%- if m == 0 -%}{%- assign cur_side = 'r' -%}{%- endif -%}{%- endunless -%}
+    {%- capture cur -%}<div class="nat-orb__item nat-orb__item--a" style="--k:{{ k }};">{% if c_dose != blank %}<span class="nat-orb__dose">{{ c_dose }}</span>{% endif %}<span class="nat-orb__name">{{ c_name }}</span>{% if c_ar != blank %}<span class="nat-orb__vnr">{{ c_ar }}</span>{% endif %}{%- endcapture -%}
+  {%- endfor -%}
+  {%- if cur != '' -%}
+    {%- if cur_side == 'l' -%}{%- capture col_l -%}{{ col_l }}{{ cur }}</div>{%- endcapture -%}{%- else -%}{%- capture col_r -%}{{ col_r }}{{ cur }}</div>{%- endcapture -%}{%- endif -%}
+  {%- endif -%}
 
-  <section class="nat-orb nat-bleed" data-orb>
-    <div class="nat-orb__head">
-      <h2 class="nat-orb__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
-      {%- if f_sub != blank -%}<p class="nat-orb__sub">{{ f_sub }}</p>{%- endif -%}
-      <p class="nat-orb__per">{{ f_product.metafields.custom.formule_dose | default: f_dose | default: 'Par prise' | strip }}</p>
+  {%- comment -%} autres constituants : autour de la gélule, ou sous le schéma s'ils sont trop nombreux {%- endcomment -%}
+  {%- assign cons_list = '' -%}
+  {%- for line in f_cons -%}
+    {%- assign cc = line | strip_html | split: '|' -%}
+    {%- assign c_n = cc[0] | strip -%}
+    {%- if c_n == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign c_r = cc[1] | strip -%}
+    {%- if f_split -%}
+      {%- assign k = k | plus: 1 -%}
+      {%- capture col_r -%}{{ col_r }}<div class="nat-orb__item nat-orb__item--c" style="--k:{{ k }};"><span class="nat-orb__name">{{ c_n }}</span>{% if c_r != blank %}<span class="nat-orb__meta">{{ c_r }}</span>{% endif %}</div>{%- endcapture -%}
+    {%- else -%}
+      {%- capture cons_list -%}{{ cons_list }}<li><span>{{ c_n }}</span>{% if c_r != blank %}<em>{{ c_r }}</em>{% endif %}</li>{%- endcapture -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <section class="nat-orb nat-zb" data-orb>
+    <div class="nat-zb__head">
+      <div>
+        <h2 class="nat-zb__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
+        {%- if f_sub != blank -%}<p class="nat-zb__sub">{{ f_sub }}</p>{%- endif -%}
+      </div>
+      <p class="nat-zb__meta">{{ f_per }}</p>
     </div>
 
-    <div class="nat-orb__stage">
+    <div class="nat-orb__stage{% if f_split %} is-split{% endif %}">
       <svg class="nat-orb__lines" aria-hidden="true"></svg>
-      <div class="nat-orb__core">
+      <div class="nat-orb__col nat-orb__col--l">
+        {%- if f_split -%}<p class="nat-orb__colhead">{% if n_a > 1 %}Les actifs{% else %}L'actif{% endif %}</p>{%- endif -%}
+        {{ col_l }}
+      </div>
+      <figure class="nat-orb__core">
+        {%- assign f_pill = f_product.metafields.custom.gelule.value | default: f_image -%}
         {%- if f_pill != blank -%}
-          <img class="nat-orb__img" src="{{ f_pill | image_url: width: 900 }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="{{ f_pill.width }}" height="{{ f_pill.height }}">
-        {%- else -%}
-          <img class="nat-orb__img" src="{{ 'navelie-gelule.webp' | asset_url }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="267" height="678">
+          <img class="nat-orb__img" src="{{ f_pill | image_url: width: 1100 }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="{{ f_pill.width | default: f_pill.preview_image.width | default: 600 }}" height="{{ f_pill.height | default: f_pill.preview_image.height | default: 1200 }}">
+        {%- elsif f_per_dc contains 'gélule' or f_per_dc contains 'capsule' -%}
+          <img class="nat-orb__img" src="{{ 'navelie-gelule.webp' | asset_url }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="564" height="1200" data-pill="0.213 0.137 0.787 0.863">
+        {%- elsif f_product.featured_image != blank -%}
+          <img class="nat-orb__img nat-orb__img--photo" src="{{ f_product.featured_image | image_url: width: 1000 }}" alt="{{ f_product.featured_image.alt | default: f_product.title | escape }}" loading="lazy" width="{{ f_product.featured_image.width }}" height="{{ f_product.featured_image.height }}">
+        {%- endif -%}
+      </figure>
+      <div class="nat-orb__col nat-orb__col--r">
+        {%- if f_split -%}<p class="nat-orb__colhead">{% if n_c > 1 %}Les autres constituants{% else %}L'autre constituant{% endif %}</p>{%- endif -%}
+        {{ col_r }}
+      </div>
+    </div>
+
+    {%- if f_ingr != blank or f_allerg != blank or cons_list != '' -%}
+      <div class="nat-orb__facts{% if cons_list != '' %} has-cons{% endif %}">
+        {%- if f_ingr != blank -%}
+          <div class="nat-orb__fact nat-orb__fact--ingr">
+            <h3 class="nat-orb__fhead">Liste complète des ingrédients</h3>
+            <p class="nat-orb__ftext">{{ f_ingr | newline_to_br }}</p>
+          </div>
+        {%- endif -%}
+        {%- if cons_list != '' -%}
+          <div class="nat-orb__fact">
+            <h3 class="nat-orb__fhead">Les autres constituants</h3>
+            <ul class="nat-orb__flist">{{ cons_list }}</ul>
+          </div>
+        {%- endif -%}
+        {%- if f_allerg != blank -%}
+          <div class="nat-orb__fact">
+            <h3 class="nat-orb__fhead">Allergènes</h3>
+            <p class="nat-orb__ftext">{{ f_allerg }}</p>
+          </div>
         {%- endif -%}
       </div>
-      <div class="nat-orb__items">{{ orb_items }}</div>
-    </div>
-
-    <div class="nat-orb__foot">
-      <span>VNR : valeurs nutritionnelles de référence</span>
-      {%- if f_link != blank -%}<a class="nat-orb__all" href="{{ f_link }}">Voir tous les ingrédients →</a>{%- endif -%}
-    </div>
+    {%- endif -%}
+    {%- if f_raw contains 'VNR' or f_link != blank -%}
+      <div class="nat-orb__note">
+        {%- if f_raw contains 'VNR' -%}<span>VNR : valeurs nutritionnelles de référence.</span>{%- endif -%}
+        {%- if f_link != blank -%}<a class="nat-orb__all" href="{{ f_link }}">Voir tous les ingrédients →</a>{%- endif -%}
+      </div>
+    {%- endif -%}
   </section>
 {%- endif -%}

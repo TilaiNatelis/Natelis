@@ -20,9 +20,9 @@
   {%- assign f_duree = steps_product.metafields.custom.duree.value -%}
   {%- assign f_lot = '' -%}
   {%- for v in steps_product.variants -%}{%- if v.title contains 'Lot' -%}{%- assign f_lot = v.metafields.custom.duree.value -%}{%- endif -%}{%- endfor -%}
-  <section class="nat-cr" style="--n:{{ st_n }};" data-cr id="{{ st_id }}">
+  <section class="nat-cr nat-zb" style="--n:{{ st_n }};" data-cr id="{{ st_id }}">
     <div class="nat-cr__top">
-      <h2 class="nat-cr__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
+      <h2 class="nat-cr__title nat-zb__title">{{ steps_title | default: 'Le rythme de votre cure' }}</h2>
       <div class="nat-cr__arrows">
         <button type="button" class="nat-cr__arrow" data-cr-prev aria-label="Étape précédente"><span aria-hidden="true">←</span></button>
         <button type="button" class="nat-cr__arrow" data-cr-next aria-label="Étape suivante"><span aria-hidden="true">→</span></button>

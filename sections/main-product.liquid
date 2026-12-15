@@ -392,14 +392,13 @@
   {%- assign pv_certif = p.metafields.custom.provenance_certifications.value -%}
   {%- assign pv_note = p.metafields.custom.provenance_texte.value -%}
   {%- assign pv_id = 'NatPv-' | append: section.id -%}
-  <section class="nat-pv nat-bleed" id="NatProvenance-{{ section.id }}">
+  <section class="nat-pv nat-zb" id="NatProvenance-{{ section.id }}">
     <div class="nat-pv__in">
-      <div class="nat-pv__head">
+      <div class="nat-zb__head">
         <div>
-          <h2 class="nat-pv__title">{{ section.settings.prov_title | default: 'Provenance' }}</h2>
-          <p class="nat-pv__sub">Le voyage de votre flacon, de ses matières premières jusqu'à chez vous.</p>
+          <h2 class="nat-zb__title">{{ section.settings.prov_title | default: 'Provenance' }}</h2>
+          <p class="nat-zb__sub">Le voyage de votre flacon, de ses matières premières jusqu'à chez vous. Cliquez sur une étape pour la découvrir.</p>
         </div>
-        <p class="nat-pv__prod">{{ p.title }}</p>
       </div>
 
       <div class="nat-pv__route" data-pv>
@@ -408,8 +407,8 @@
             <defs>
               <linearGradient id="{{ pv_id }}-fade" class="nat-pv__fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
                 <stop offset="0" stop-color="#2E3A22" stop-opacity="0"/>
-                <stop offset=".07" stop-color="#2E3A22" stop-opacity=".26"/>
-                <stop offset=".93" stop-color="#2E3A22" stop-opacity=".26"/>
+                <stop offset=".07" stop-color="#2E3A22" stop-opacity=".38"/>
+                <stop offset=".93" stop-color="#2E3A22" stop-opacity=".38"/>
                 <stop offset="1" stop-color="#2E3A22" stop-opacity="0"/>
               </linearGradient>
             </defs>
@@ -466,6 +465,7 @@
               <div class="nat-pv__body">
                 <p class="nat-pv__what">L'origine des actifs qui composent la formule.</p>
                 {%- if pv_d1 != blank -%}<div class="nat-pv__detail">{{ pv_d1 | newline_to_br }}</div>{%- endif -%}
+                <button type="button" class="nat-pv__go" data-pv-go="1">Étape suivante : Formulation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
             <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p1" aria-labelledby="{{ pv_id }}-t1" aria-hidden="true">
@@ -476,6 +476,7 @@
               <div class="nat-pv__body">
                 <p class="nat-pv__what">Là où la formule est conçue et ses dosages définis.</p>
                 {%- if pv_d2 != blank -%}<div class="nat-pv__detail">{{ pv_d2 | newline_to_br }}</div>{%- endif -%}
+                <button type="button" class="nat-pv__go" data-pv-go="2">Étape suivante : Mise en flacon<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
             <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p2" aria-labelledby="{{ pv_id }}-t2" aria-hidden="true">
@@ -486,6 +487,7 @@
               <div class="nat-pv__body">
                 <p class="nat-pv__what">L'étape où le produit est fabriqué, puis conditionné.</p>
                 {%- if pv_d3 != blank -%}<div class="nat-pv__detail">{{ pv_d3 | newline_to_br }}</div>{%- endif -%}
+                <button type="button" class="nat-pv__go" data-pv-go="3">Étape suivante : Stockage<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
             <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p3" aria-labelledby="{{ pv_id }}-t3" aria-hidden="true">
@@ -496,6 +498,7 @@
               <div class="nat-pv__body">
                 <p class="nat-pv__what">Là où votre commande attend son départ.</p>
                 {%- if pv_d4 != blank -%}<div class="nat-pv__detail">{{ pv_d4 | newline_to_br }}</div>{%- endif -%}
+                <button type="button" class="nat-pv__go" data-pv-go="4">Étape suivante : Livraison chez vous<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
             <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p4" aria-labelledby="{{ pv_id }}-t4" aria-hidden="true">
@@ -506,9 +509,8 @@
               <div class="nat-pv__body">
                 <p class="nat-pv__what">Le dernier trajet, jusqu'à votre porte.</p>
                 {%- if pv_d5 != blank -%}<div class="nat-pv__detail">{{ pv_d5 | newline_to_br }}</div>{%- endif -%}
-              <ul class="nat-pv__facts">
-                <li>Livraison offerte dès 49 €</li>
-              </ul>
+                <ul class="nat-pv__facts"><li>Livraison offerte dès 49 €</li></ul>
+                <button type="button" class="nat-pv__go" data-pv-go="0">Revoir le voyage depuis le début<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
           </div>
@@ -534,9 +536,9 @@
     complet de Judge.me se déplie au clic sur « Écrire un avis » (il faut
     que l'intégration Judge.me soit activée dans le thème).
   {%- endcomment -%}
-  <section class="nat-rv" id="NatReviews-{{ section.id }}">
-    <div class="nat-rv__head">
-      <h2 class="nat-h2">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
+  <section class="nat-rv nat-zb" id="NatReviews-{{ section.id }}">
+    <div class="nat-rv__head nat-zb__head">
+      <h2 class="nat-zb__title">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
     </div>
     <div class="nat-rv__grid">
       <div class="nat-rv__summary">
@@ -584,25 +586,21 @@
   </section>
 
   {%- comment -%}
-    ---------- vos questions : pleine largeur ----------
-    Visuel à gauche jusqu'au bord de l'écran, questions à droite. Le contenu
-    vient du métachamp « faq » du produit ; à défaut, les questions générales.
+    ---------- vos questions ----------
+    Titre à gauche, questions à droite, comme les autres blocs de la fiche.
+    Le contenu vient du métachamp « faq » du produit ; à défaut, les questions
+    générales (les deux dernières se déplient avec « Voir toutes les questions »).
   {%- endcomment -%}
   {%- assign pfaq = p.metafields.custom.faq -%}
-  {%- if section.settings.faq_image != blank -%}
-    {%- assign faq_src = section.settings.faq_image | image_url: width: 1600 -%}
-  {%- elsif p.images.size > 3 -%}
-    {%- assign faq_src = p.images[3] | image_url: width: 1600 -%}
-  {%- elsif p.images.size > 2 -%}
-    {%- assign faq_src = p.images[2] | image_url: width: 1600 -%}
-  {%- elsif p.featured_image != blank -%}
-    {%- assign faq_src = p.featured_image | image_url: width: 1600 -%}
-  {%- endif -%}
-  <section class="nat-pfaq nat-bleed">
-    <div class="nat-pfaq__media"{% if faq_src %} style="background-image:url('{{ faq_src }}');"{% endif %}></div>
-    <div class="nat-pfaq__body">
-      <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
-      <div class="nat-pfaq__acc">
+  <section class="nat-pfaq nat-zb">
+    <div class="nat-pfaq__grid">
+      <div class="nat-pfaq__side">
+        <h2 class="nat-zb__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
+        <p class="nat-zb__sub">Ce que l'on nous demande le plus souvent.</p>
+        <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Toutes nos questions fréquentes →</a>
+      </div>
+      <div>
+        <div class="nat-pfaq__acc">
         {%- if pfaq != blank -%}
           <div class="nat-pfaq__rte">{{ pfaq }}</div>
         {%- else -%}
@@ -617,19 +615,19 @@
           <details class="nat-pfaq__item is-extra" hidden><summary>À qui s'adressent-ils ?</summary><div class="nat-pfaq__answer">
             <p>À toute personne adulte souhaitant soutenir son bien-être. Déconseillé aux femmes enceintes ou allaitantes sans avis médical ; en cas de traitement, demandez conseil à un professionnel de santé.</p></div></details>
         {%- endif -%}
+        </div>
+        {%- if pfaq == blank -%}<button type="button" class="nat-pfaq__more" data-faq-more>Voir toutes les questions</button>{%- endif -%}
       </div>
-      {%- if pfaq == blank -%}<button type="button" class="nat-pfaq__more" data-faq-more>Voir toutes les questions</button>{%- endif -%}
-      <a class="nat-pfaq__all"{% if pfaq == blank %} hidden{% endif %} href="{{ section.settings.faq_url | default: '/pages/faq' }}">Toutes nos questions fréquentes →</a>
     </div>
   </section>
 
   {%- if recommendations.performed and recommendations.products_count > 0 -%}
-    <div style="margin-top:70px;">
-      <h2 class="nat-serif" style="font-size:32px;margin:0 0 26px;">Vous aimerez aussi</h2>
+    <section class="nat-rel nat-zb">
+      <div class="nat-zb__head"><h2 class="nat-zb__title">Vous aimerez aussi</h2></div>
       <div class="nat-grid-4">
         {%- for rec in recommendations.products limit: 4 -%}{%- render 'product-card', product: rec -%}{%- endfor -%}
       </div>
-    </div>
+    </section>
   {%- endif -%}
 </div>
 
@@ -881,11 +879,11 @@
       }
     });
 
-    // Provenance : le voyage du produit. Le tracé relie les cinq étapes ; au
-    // changement d'étape, le repère glisse jusqu'à elle (animation courte,
-    // seulement à ce moment-là) et le panneau détaille l'étape. Flèches, clic,
-    // clavier, glissé du doigt ; défilement automatique tant que le visiteur
-    // n'a pas pris la main (arrêté au survol et hors de l'écran).
+    // Provenance : le voyage du produit. Le tracé relie les cinq étapes. Le
+    // visiteur avance à son rythme : clic sur une étape (son point, son
+    // numéro ou son nom), flèches, « Étape suivante », clavier ou glissé du
+    // doigt ; le repère glisse alors jusqu'à l'étape (animation courte, à ce
+    // moment-là seulement) et le panneau du dessous la détaille.
     document.querySelectorAll('[data-pv]').forEach(function(pv){
       var map = pv.querySelector('.nat-pv__map'), svg = pv.querySelector('.nat-pv__svg');
       var road = pv.querySelector('.nat-pv__road'), done = pv.querySelector('.nat-pv__done'), fade = pv.querySelector('.nat-pv__fade');
@@ -894,8 +892,7 @@
       var panels = Array.prototype.slice.call(pv.querySelectorAll('.nat-pv__panel'));
       var prev = pv.querySelector('[data-pv-prev]'), next = pv.querySelector('[data-pv-next]'), num = pv.querySelector('.nat-pv__count b');
       var NS = 'http://www.w3.org/2000/svg', n = tabs.length, YS = [.7, .36, .62, .3, .52];
-      var cur = 0, pos = 0, total = 0, at = [], nodes = [], drops = [], anim = null, timer = null;
-      var touched = false, visible = false, hover = false, shown = false;
+      var cur = 0, pos = 0, total = 0, at = [], nodes = [], drops = [], anim = null, shown = false;
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if(n < 2 || !map) return;
       function f(v){ return v.toFixed(1); }
@@ -922,12 +919,12 @@
         for(var k = 1; k < n; k++){ acc += seg(A, k); tmp.setAttribute('d', acc); at.push(tmp.getTotalLength()); }
         svg.removeChild(tmp);
         dropsG.innerHTML = ''; nodesG.innerHTML = ''; nodes = []; drops = [];
-        P.forEach(function(p, i){
+        P.forEach(function(p){
           var ln = document.createElementNS(NS, 'line');
           ln.setAttribute('x1', f(p.x)); ln.setAttribute('x2', f(p.x)); ln.setAttribute('y1', f(p.y + 14)); ln.setAttribute('y2', h);
           dropsG.appendChild(ln); drops.push(ln);
           var c = document.createElementNS(NS, 'circle');
-          c.setAttribute('cx', f(p.x)); c.setAttribute('cy', f(p.y)); c.setAttribute('r', 4.5);
+          c.setAttribute('cx', f(p.x)); c.setAttribute('cy', f(p.y)); c.setAttribute('r', 5);
           nodesG.appendChild(c); nodes.push(c);
         });
         var rl = road.getTotalLength();
@@ -968,34 +965,28 @@
         }
         anim = requestAnimationFrame(step);
       }
-      function user(i){ touched = true; clearTimeout(timer); timer = null; select(i); }
       tabs.forEach(function(t, k){
-        t.addEventListener('click', function(){ user(k); });
+        t.addEventListener('click', function(){ select(k); });
+        t.addEventListener('mouseenter', function(){ if(nodes[k]) nodes[k].classList.add('is-hover'); });
+        t.addEventListener('mouseleave', function(){ if(nodes[k]) nodes[k].classList.remove('is-hover'); });
         t.addEventListener('keydown', function(e){
           var j = e.key === 'ArrowRight' ? cur + 1 : e.key === 'ArrowLeft' ? cur - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
           if(j === null) return;
-          e.preventDefault(); user(j); tabs[cur].focus();
+          e.preventDefault(); select(j); tabs[cur].focus();
         });
       });
-      if(prev) prev.addEventListener('click', function(){ user(cur - 1); });
-      if(next) next.addEventListener('click', function(){ user(cur + 1); });
+      if(prev) prev.addEventListener('click', function(){ select(cur - 1); });
+      if(next) next.addEventListener('click', function(){ select(cur + 1); });
+      pv.querySelectorAll('[data-pv-go]').forEach(function(b){
+        b.addEventListener('click', function(){ select(+b.getAttribute('data-pv-go')); });
+      });
       var sx = null, sy = 0;
       pv.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
       pv.addEventListener('touchend', function(e){
         if(sx === null) return;
         var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-        if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) user(cur + (dx < 0 ? 1 : -1));
+        if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) select(cur + (dx < 0 ? 1 : -1));
       }, { passive: true });
-      pv.addEventListener('mouseenter', function(){ hover = true; });
-      pv.addEventListener('mouseleave', function(){ hover = false; });
-      function tick(){
-        timer = setTimeout(function(){
-          timer = null;
-          if(touched) return;
-          if(visible && !hover) select(cur + 1 < n ? cur + 1 : 0);
-          tick();
-        }, 6500);
-      }
       function reveal(){
         if(shown) return;
         shown = true;
@@ -1009,69 +1000,66 @@
       var rt;
       window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 150); });
       if(!('IntersectionObserver' in window)){ reveal(); return; }
-      new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          visible = e.isIntersecting;
-          if(visible){ reveal(); if(!still && !touched && !timer) tick(); }
-        });
-      }, { threshold: .35 }).observe(pv);
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ reveal(); io.disconnect(); } });
+      }, { threshold: .3 });
+      io.observe(pv);
     });
 
-    // Ce que contient chaque prise : la gélule au centre, les actifs posés
-    // autour d'elle (ordinateur) et reliés à sa silhouette par un trait fin.
-    // Placement calculé une fois, puis à chaque redimensionnement : rien ne
-    // bouge en continu. Les traits se tracent une seule fois, à l'arrivée.
+    // Ce que contient chaque prise : les colonnes sont posées par la grille ;
+    // ici, on trace seulement les traits qui relient chaque élément à la
+    // silhouette de la gélule (ordinateur). Calcul unique, puis à chaque
+    // redimensionnement : rien ne bouge en continu. Les traits se tracent une
+    // seule fois, à l'arrivée sur la bande.
     document.querySelectorAll('[data-orb]').forEach(function(orb){
       var stage = orb.querySelector('.nat-orb__stage'), img = orb.querySelector('.nat-orb__img');
       var svg = orb.querySelector('.nat-orb__lines');
       var items = Array.prototype.slice.call(orb.querySelectorAll('.nat-orb__item'));
       var mq = window.matchMedia('(min-width: 1024px)'), NS = 'http://www.w3.org/2000/svg';
       var links = [];
-      if(!stage || !img || !svg) return;
+      if(!stage || !img || !svg || !items.length) return;
       function el(tag, at){ var e = document.createElementNS(NS, tag); for(var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
       function layout(){
         svg.innerHTML = ''; links = [];
         orb.classList.remove('has-focus');
-        items.forEach(function(it){ it.classList.remove('is-left', 'is-right', 'is-on'); it.style.left = it.style.top = ''; });
-        if(!mq.matches || !items.length){ orb.classList.remove('is-orbit'); return; }
-        orb.classList.add('is-orbit');
+        if(!mq.matches) return;
         var sr = stage.getBoundingClientRect(), ir = img.getBoundingClientRect();
-        var nw = img.naturalWidth || +img.getAttribute('width') || 1, nh = img.naturalHeight || +img.getAttribute('height') || 1;
-        var sc = Math.min(ir.width / nw, ir.height / nh), pw = nw * sc, ph = nh * sc;
-        var cx = ir.left - sr.left + ir.width / 2, cy = ir.top - sr.top + ir.height / 2;
-        // silhouette de la gélule : une forme oblongue aux extrémités arrondies
-        var tall = ph >= pw, r = Math.min(pw, ph) / 2 * .94, half = Math.max(0, Math.max(pw, ph) / 2 * .97 - r);
-        function inside(x, y){ var a = tall ? x : y, b = tall ? y : x, c = Math.max(-half, Math.min(half, b)); return Math.hypot(a, b - c) <= r; }
-        el('circle', { 'class': 'nat-orb__ring', cx: cx, cy: cy, r: Math.max(pw, ph) / 2 + 16 });
-        var rx = pw / 2 + Math.max(140, Math.min(300, sr.width * .2));
-        var ry = Math.min(sr.height / 2 - 48, Math.max(ph * .6, 180));
-        var left = [], right = [];
-        items.forEach(function(it, i){ (i % 2 ? right : left).push(it); });
-        var same = left.length === right.length;
-        [[left, -1], [right, 1]].forEach(function(g){
-          var list = g[0], side = g[1], k = list.length;
-          var amp = k < 2 ? 0 : Math.min(56, 16 + 20 * (k - 1));
-          list.forEach(function(it, j){
-            var phi = k < 2 ? 0 : -amp + 2 * amp * j / (k - 1);
-            if(same && k <= 2) phi += side * 10;
-            var t = phi * Math.PI / 180, mx = cx + side * rx * Math.cos(t), my = cy + ry * Math.sin(t);
-            var dx = mx - cx, dy = my - cy, lo = 0, hi = 1;
-            for(var s = 0; s < 22; s++){ var m = (lo + hi) / 2; if(inside(dx * m, dy * m)) lo = m; else hi = m; }
-            var ax = cx + dx * lo, ay = cy + dy * lo;
-            var ux = mx - ax, uy = my - ay, len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
-            var cut = 3.5 / Math.max(Math.abs(ux), Math.abs(uy), .01);
-            var ex = mx - ux * cut, ey = my - uy * cut;
-            var d = (.35 + links.length * .12).toFixed(2) + 's';
-            var ln = el('line', { 'class': 'is-link', x1: ax.toFixed(1), y1: ay.toFixed(1), x2: ex.toFixed(1), y2: ey.toFixed(1) });
-            ln.style.setProperty('--len', Math.ceil(Math.hypot(ex - ax, ey - ay)));
-            var halo = el('circle', { 'class': 'nat-orb__halo is-link', cx: ax.toFixed(1), cy: ay.toFixed(1), r: 6 });
-            var dot = el('circle', { 'class': 'nat-orb__dot is-link', cx: ax.toFixed(1), cy: ay.toFixed(1), r: 2.4 });
-            var sq = el('rect', { 'class': 'is-link', x: Math.round(mx) - 3.5, y: Math.round(my) - 3.5, width: 7, height: 7 });
+        if(!ir.width || !ir.height) return;
+        // silhouette : la gélule dans son image (repère fourni pour l'image du
+        // thème ; sinon l'image recadrée au plus près), aux extrémités arrondies
+        var f = (img.getAttribute('data-pill') || '0.06 0.04 0.94 0.96').split(' ').map(parseFloat);
+        var x0 = ir.left - sr.left + ir.width * f[0], y0 = ir.top - sr.top + ir.height * f[1];
+        var pw = ir.width * (f[2] - f[0]), ph = ir.height * (f[3] - f[1]);
+        var cx = x0 + pw / 2, cy = y0 + ph / 2;
+        var tall = ph >= pw, r = Math.min(pw, ph) / 2, half = Math.max(0, Math.max(pw, ph) / 2 - r);
+        function edge(off){
+          // demi-largeur de la silhouette à une hauteur donnée (gélule debout)
+          var a = Math.abs(off);
+          if(!tall) return Math.sqrt(Math.max(0, r * r - Math.min(r, a) * Math.min(r, a))) + half;
+          if(a <= half) return r;
+          var t = Math.min(r, a - half); return Math.sqrt(Math.max(0, r * r - t * t));
+        }
+        var lim = (tall ? ph / 2 : pw / 2) - r * .45;
+        [[-1, '.nat-orb__col--l'], [1, '.nat-orb__col--r']].forEach(function(g){
+          var side = g[0], list = Array.prototype.slice.call(orb.querySelectorAll(g[1] + ' .nat-orb__item'));
+          if(!list.length) return;
+          var pts = list.map(function(it){
+            var first = it.firstElementChild || it, fr = first.getBoundingClientRect(), r2 = it.getBoundingClientRect();
+            return { it: it, y: fr.top - sr.top + fr.height / 2, x: side < 0 ? r2.right - sr.left + 16 : r2.left - sr.left - 16 };
+          });
+          var maxOff = pts.reduce(function(m, p){ return Math.max(m, Math.abs(p.y - cy)); }, 0);
+          var sc = maxOff > lim ? lim / maxOff : 1;
+          pts.forEach(function(p){
+            var off = (p.y - cy) * sc, ay = cy + off, ax = cx + side * edge(off);
+            var d = (.3 + links.length * .09).toFixed(2) + 's';
+            var x1 = p.x - side * 3.5;
+            var ln = el('line', { 'class': 'is-link', x1: x1.toFixed(1), y1: p.y.toFixed(1), x2: ax.toFixed(1), y2: ay.toFixed(1) });
+            ln.style.setProperty('--len', Math.ceil(Math.hypot(ax - x1, ay - p.y)));
+            var halo = el('circle', { 'class': 'nat-orb__halo is-link', cx: ax.toFixed(1), cy: ay.toFixed(1), r: 6.5 });
+            var dot = el('circle', { 'class': 'nat-orb__dot is-link', cx: ax.toFixed(1), cy: ay.toFixed(1), r: 2.6 });
+            var sq = el('rect', { 'class': 'is-link', x: Math.round(p.x) - 3.5, y: Math.round(p.y) - 3.5, width: 7, height: 7 });
             [ln, halo, dot, sq].forEach(function(e){ e.style.setProperty('--d', d); });
-            it.classList.add(side < 0 ? 'is-left' : 'is-right');
-            it.style.left = (mx + side * 16).toFixed(1) + 'px';
-            it.style.top = my.toFixed(1) + 'px';
-            links.push({ it: it, parts: [ln, halo, dot, sq] });
+            links.push({ it: p.it, parts: [ln, halo, dot, sq] });
           });
         });
       }
@@ -1098,9 +1086,9 @@
           es.forEach(function(e){
             if(!e.isIntersecting) return;
             orb.classList.add('is-in'); io.disconnect();
-            setTimeout(function(){ orb.classList.remove('is-armed'); }, 3400);
+            setTimeout(function(){ orb.classList.remove('is-armed'); }, 3200);
           });
-        }, { threshold: .3 });
+        }, { threshold: .25 });
         io.observe(orb);
       }
     });
@@ -1167,7 +1155,6 @@
       { "type": "image_picker", "id": "reviews_image", "label": "Visuel à côté des avis", "info": "À défaut, le troisième visuel du produit est utilisé." },
       { "type": "header", "content": "Vos questions" },
       { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions, nos réponses" },
-      { "type": "image_picker", "id": "faq_image", "label": "Visuel", "info": "À défaut, le quatrième visuel du produit est utilisé." },
       { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" }
   ] }
 {% endschema %}
