@@ -775,7 +775,7 @@
         return stops.map(function(s, i){
           if(mob.matches) return { x: w * (i % 2 ? .7 : .22), y: h * (.07 + .86 * i / (n - 1)) };
           var ys = [.68, .3, .7, .3, .64];
-          return { x: w * (.07 + .86 * i / (n - 1)), y: h * ys[i % ys.length] };
+          return { x: w * (.08 + .82 * i / (n - 1)), y: h * ys[i % ys.length] };
         });
       }
       function build(P, w, h){
@@ -889,7 +889,7 @@
         var sr = stage.getBoundingClientRect(), cr = core.getBoundingClientRect();
         cx = cr.left - sr.left + cr.width / 2; cy = cr.top - sr.top + cr.height / 2; R = core.offsetWidth / 2;
         var rx = Math.min(sr.width / 2 - 200, R + Math.max(170, sr.width * .17));
-        var ry = Math.min(sr.height / 2 - 50, R + 90);
+        var ry = Math.min(sr.height / 2 - 95, R + 80);
         var n = items.length;
         items.forEach(function(it, i){
           var a = (-90 + 360 * (i + .5) / n) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
