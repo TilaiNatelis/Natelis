@@ -1121,3 +1121,6 @@
   .nat-pfaq__pill{height:clamp(170px, 44vw, 260px);}
   .nat-pfaq__body{padding:44px 20px 52px;}
 }
+
+/* bienfaits : allégations regroupées par nutriment, condition d'usage en petit */
+.nat-np__cond{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;opacity:.78;}

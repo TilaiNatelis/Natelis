@@ -164,8 +164,48 @@
             {%- if benefits -%}
               <div class="nat-np__col">
                 <h2 class="nat-np__label">Bienfaits</h2>
-                <ul class="nat-np__list">
-                  {%- for bnf in benefits limit: 3 -%}<li>{{ bnf }}</li>{%- endfor -%}
+                {%- comment -%}
+                  Allégations regroupées par nutriment : « La vitamine D contribue »
+                  une seule fois, puis les effets à la suite. Une condition d'usage
+                  (« Effet obtenu avec… ») reste attachée à son allégation.
+                {%- endcomment -%}
+                {%- assign b_subjects = '' -%}
+                {%- for bnf in benefits -%}
+                  {%- assign b_verb = ' contribue ' -%}{%- if bnf contains ' contribuent ' -%}{%- assign b_verb = ' contribuent ' -%}{%- endif -%}
+                  {%- if bnf contains b_verb -%}
+                    {%- assign b_s = bnf | split: b_verb | first | strip -%}
+                    {%- assign b_key = '§' | append: b_s | append: '§' -%}
+                    {%- unless b_subjects contains b_key -%}{%- assign b_subjects = b_subjects | append: b_key -%}{%- endunless -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                <ul class="nat-np__list nat-np__list--claims">
+                  {%- assign b_list = b_subjects | split: '§' -%}
+                  {%- assign b_shown = 0 -%}
+                  {%- for b_s in b_list -%}
+                    {%- if b_s != blank and b_shown < 3 -%}
+                      {%- assign b_shown = b_shown | plus: 1 -%}
+                      {%- assign b_fins = '' -%}{%- assign b_conds = '' -%}{%- assign b_vb = 'contribue' -%}{%- assign b_n = 0 -%}
+                      {%- for bnf in benefits -%}
+                        {%- assign b_verb = ' contribue ' -%}{%- if bnf contains ' contribuent ' -%}{%- assign b_verb = ' contribuent ' -%}{%- endif -%}
+                        {%- assign b_this = bnf | split: b_verb | first | strip -%}
+                        {%- if b_this == b_s and bnf contains b_verb -%}
+                          {%- assign b_vb = b_verb | strip -%}
+                          {%- assign b_rest = bnf | remove_first: b_this | remove_first: b_verb | strip -%}
+                          {%- assign b_fin = b_rest | split: '. ' | first | strip | remove: '.' -%}
+                          {%- assign b_cond = b_rest | remove_first: b_fin | remove_first: '.' | strip -%}
+                          {%- if b_fins != '' -%}{%- assign b_fins = b_fins | append: '¤' -%}{%- endif -%}
+                          {%- assign b_fins = b_fins | append: b_fin -%}
+                          {%- if b_cond != blank -%}{%- assign b_conds = b_conds | append: ' ' | append: b_cond -%}{%- endif -%}
+                          {%- assign b_n = b_n | plus: 1 -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                      {%- assign b_parts = b_fins | split: '¤' -%}
+                      <li><strong>{{ b_s }}</strong> {{ b_vb }} {% for f in b_parts %}{{ f }}{% unless forloop.last %}{% if forloop.rindex == 2 %} et {% else %}, {% endif %}{% endunless %}{% endfor %}.{% if b_conds != blank %}<span class="nat-np__cond">{{ b_conds | strip }}</span>{% endif %}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- for bnf in benefits -%}
+                    {%- unless bnf contains ' contribue ' or bnf contains ' contribuent ' -%}{%- if b_shown < 3 -%}<li>{{ bnf }}</li>{%- assign b_shown = b_shown | plus: 1 -%}{%- endif -%}{%- endunless -%}
+                  {%- endfor -%}
                 </ul>
               </div>
             {%- endif -%}
@@ -379,7 +419,7 @@
   {%- if pv_origin == blank -%}{%- assign pv_origin = p.metafields.custom.provenance_circuit.value -%}{%- endif -%}
   {%- capture pv_o_rest -%}{%- for l in pv_o_lines offset: 1 -%}{{ l | strip }}{% unless forloop.last %}
 {% endunless %}{%- endfor -%}{%- endcapture -%}
-  {%- assign pv_form = section.settings.prov_formulation -%}
+  {%- assign pv_form = p.metafields.custom.provenance_formulation.value | default: section.settings.prov_formulation -%}
   {%- assign pv_fill = p.metafields.custom.provenance_conditionnement.value | default: p.metafields.custom.provenance_fabrication.value | default: section.settings.prov_fabrication -%}
   {%- assign pv_store = p.metafields.custom.provenance_stockage.value | default: section.settings.prov_stockage -%}
   {%- assign pv_days = section.settings.ship_days | default: 3 -%}
@@ -616,24 +656,31 @@
       </div>
       <div class="nat-pfaq__body">
         <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions. Nos réponses d’experts.' }}</h2>
+        {%- comment -%}
+          Questions du produit (métachamp « faq », une question par ligne :
+          « Question ? | Réponse »), puis les questions communes à tous les
+          produits (réglage « Questions communes »). Les trois premières sont
+          visibles, les suivantes se déplient avec « Voir toutes les questions ».
+        {%- endcomment -%}
+        {%- capture faq_lines -%}{{ pfaq.value }}
+{{ section.settings.faq_common }}{%- endcapture -%}
+        {%- assign faq_lines = faq_lines | newline_to_br | split: '<br />' -%}
+        {%- assign faq_n = 0 -%}
         <div class="nat-pfaq__acc">
-        {%- if pfaq != blank -%}
-          <div class="nat-pfaq__rte">{{ pfaq }}</div>
-        {%- else -%}
-          <details class="nat-pfaq__item" open><summary>Comment prendre ce complément ?</summary><div class="nat-pfaq__answer">
-            <p>{% if usage != blank %}{{ usage }}{% else %}Reportez-vous à la rubrique « Conseils d'utilisation » de la fiche, avec un grand verre d'eau.{% endif %}</p></div></details>
-          <details class="nat-pfaq__item"><summary>En combien de temps voit-on les premiers effets ?</summary><div class="nat-pfaq__answer">
-            <p>Les bienfaits s'installent progressivement : comptez en général 2 à 4 semaines de prise régulière. Les ressentis varient d'une personne à l'autre.</p></div></details>
-          <details class="nat-pfaq__item"><summary>Peut-on l'associer à d'autres compléments ?</summary><div class="nat-pfaq__answer">
-            <p>Oui : un actif principal et un ou deux de soutien suffisent. Notre outil « Ma cure » compose pour vous une routine équilibrée.</p></div></details>
-          <details class="nat-pfaq__item is-extra" hidden><summary>Où sont fabriqués vos compléments ?</summary><div class="nat-pfaq__answer">
-            <p>Nos formules sont développées et fabriquées en France, à partir d'actifs d'origine naturelle et sans additifs controversés.</p></div></details>
-          <details class="nat-pfaq__item is-extra" hidden><summary>À qui s'adressent-ils ?</summary><div class="nat-pfaq__answer">
-            <p>À toute personne adulte souhaitant soutenir son bien-être. Déconseillé aux femmes enceintes ou allaitantes sans avis médical ; en cas de traitement, demandez conseil à un professionnel de santé.</p></div></details>
-        {%- endif -%}
+          {%- for fl in faq_lines -%}
+            {%- if fl contains '|' -%}
+              {%- assign fq = fl | split: '|' | first | strip -%}
+              {%- assign fa = fl | remove_first: fq | remove_first: '|' | strip -%}
+              {%- if fq != blank and fa != blank -%}
+                <details class="nat-pfaq__item{% if faq_n > 2 %} is-extra{% endif %}"{% if faq_n == 0 %} open{% endif %}{% if faq_n > 2 %} hidden{% endif %}><summary>{{ fq }}</summary><div class="nat-pfaq__answer"><p>{{ fa }}</p></div></details>
+                {%- assign faq_n = faq_n | plus: 1 -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if faq_n == 0 and pfaq != blank -%}<div class="nat-pfaq__rte">{{ pfaq }}</div>{%- endif -%}
         </div>
-        {%- if pfaq == blank -%}<button type="button" class="nat-pfaq__more" data-faq-more>Voir toutes les questions</button>{%- endif -%}
-        <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}"{% if pfaq == blank %} hidden{% endif %}>Toutes nos questions fréquentes</a>
+        {%- if faq_n > 3 -%}<button type="button" class="nat-pfaq__more" data-faq-more>Voir toutes les questions</button>{%- endif -%}
+        <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}"{% if faq_n > 3 %} hidden{% endif %}>Toutes nos questions fréquentes</a>
       </div>
     </div>
   </section>
@@ -1205,6 +1252,7 @@
       { "type": "header", "content": "Vos questions" },
       { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions. Nos réponses d’experts." },
       { "type": "image_picker", "id": "faq_image", "label": "Questions — image de gauche", "info": "Photo pleine hauteur à gauche des questions (fond sombre conseillé, environ 1600 × 1000 px, sujet au centre). Sans image, la gélule Navélie s'affiche sur fond vert profond." },
+      { "type": "textarea", "id": "faq_common", "label": "Questions communes à tous les produits", "info": "Une question par ligne : Question ? | Réponse. Elles s'ajoutent après les questions propres au produit.", "default": "Où sont fabriqués vos compléments ? | En France, par deux laboratoires partenaires : l'un à Reventin-Vaugris, en Isère, l'autre à Montpellier, près de la Méditerranée, présent dans le sud de la France depuis 1986.\nQue signifie « % VNR » ? | VNR signifie « valeurs nutritionnelles de référence ». Le pourcentage indique la part des apports quotidiens de référence qu'apporte la dose journalière, pour chaque vitamine et chaque minéral.\nPuis-je prendre plusieurs compléments en même temps ? | Vérifiez qu'un même nutriment n'est pas apporté par plusieurs produits, respectez la dose journalière de chacun et, en cas de doute, demandez conseil à un professionnel de santé.\nComment conserver mes compléments ? | Bien refermés, à l'abri de la chaleur, de l'humidité et de la lumière, et hors de portée des jeunes enfants. La conservation propre à chaque produit figure sur sa fiche.\nD'où sont expédiées vos commandes ? | Tous nos produits sont stockés à Coudoux, en Provence, et vos commandes partent de là." },
       { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" }
   ] }
 {% endschema %}

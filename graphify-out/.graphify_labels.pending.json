@@ -7,7 +7,7 @@
   "9": "password-launch.liquid",
   "15": "home-instagram.liquid",
   "17": "search.liquid",
-  "18": "newsletter-square.liquid",
+  "18": "natelis-diagnostic.css",
   "19": "product-formula.liquid",
   "20": "popup-welcome.liquid",
   "21": "theme.liquid",
@@ -32,6 +32,5 @@
   "56": "account.liquid",
   "57": "main-article.liquid",
   "58": ".nat-rte",
-  "59": ".nat-eyebrow",
-  "60": ".is-active"
+  "59": ".nat-eyebrow"
 }
