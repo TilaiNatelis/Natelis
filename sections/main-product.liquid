@@ -184,7 +184,7 @@
                   {%- for b_s in b_list -%}
                     {%- if b_s != blank and b_shown < 3 -%}
                       {%- assign b_shown = b_shown | plus: 1 -%}
-                      {%- assign b_fins = '' -%}{%- assign b_conds = '' -%}{%- assign b_vb = 'contribue' -%}{%- assign b_n = 0 -%}
+                      {%- assign b_fins = '' -%}{%- assign b_conds = '' -%}{%- assign b_vb = 'contribue' -%}{%- assign b_n = 0 -%}{%- assign b_nc = 0 -%}
                       {%- for bnf in benefits -%}
                         {%- assign b_verb = ' contribue ' -%}{%- if bnf contains ' contribuent ' -%}{%- assign b_verb = ' contribuent ' -%}{%- endif -%}
                         {%- assign b_this = bnf | split: b_verb | first | strip -%}
@@ -195,12 +195,26 @@
                           {%- assign b_cond = b_rest | remove_first: b_fin | remove_first: '.' | strip -%}
                           {%- if b_fins != '' -%}{%- assign b_fins = b_fins | append: '¤' -%}{%- endif -%}
                           {%- assign b_fins = b_fins | append: b_fin -%}
-                          {%- if b_cond != blank -%}{%- assign b_conds = b_conds | append: ' ' | append: b_cond -%}{%- endif -%}
+                          {%- if b_cond != blank -%}
+                            {%- unless b_conds contains b_cond -%}{%- assign b_conds = b_conds | append: '¤' | append: b_cond -%}{%- assign b_nc = b_nc | plus: 1 -%}{%- endunless -%}
+                          {%- endif -%}
                           {%- assign b_n = b_n | plus: 1 -%}
                         {%- endif -%}
                       {%- endfor -%}
                       {%- assign b_parts = b_fins | split: '¤' -%}
-                      <li><strong>{{ b_s }}</strong> {{ b_vb }} {% for f in b_parts %}{{ f }}{% unless forloop.last %}{% if forloop.rindex == 2 %} et {% else %}, {% endif %}{% endunless %}{% endfor %}.{% if b_conds != blank %}<span class="nat-np__cond">{{ b_conds | strip }}</span>{% endif %}</li>
+                      {%- if b_nc > 1 -%}
+                        {%- comment -%} conditions différentes : une ligne par allégation, chacune avec la sienne {%- endcomment -%}
+                        {%- for bnf in benefits -%}
+                          {%- assign b_this = bnf | split: ' contribu' | first | strip -%}
+                          {%- if b_this == b_s -%}
+                            {%- assign b_main = bnf | split: '. ' | first | remove: '.' -%}
+                            {%- assign b_c = bnf | remove_first: b_main | remove_first: '.' | strip -%}
+                            <li>{{ b_main }}.{% if b_c != blank %}<span class="nat-np__cond">{{ b_c }}</span>{% endif %}</li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- else -%}
+                        <li><strong>{{ b_s }}</strong> {{ b_vb }} {% for f in b_parts %}{{ f }}{% unless forloop.last %}{% if forloop.rindex == 2 %} et {% else %}, {% endif %}{% endunless %}{% endfor %}.{% if b_conds != blank %}<span class="nat-np__cond">{{ b_conds | remove_first: '¤' }}</span>{% endif %}</li>
+                      {%- endif -%}
                     {%- endif -%}
                   {%- endfor -%}
                   {%- for bnf in benefits -%}
