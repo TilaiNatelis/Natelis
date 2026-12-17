@@ -604,17 +604,18 @@
   {%- assign pfaq = p.metafields.custom.faq -%}
   <section class="nat-pfaq nat-zb">
     <div class="nat-pfaq__grid">
-      <div class="nat-pfaq__side">
+      <div class="nat-pfaq__media{% if section.settings.faq_image == blank %} nat-pfaq__media--pill{% endif %}">
         {%- if section.settings.faq_image != blank -%}
-          <img class="nat-pfaq__img" src="{{ section.settings.faq_image | image_url: width: 480 }}" alt="{{ section.settings.faq_image.alt | escape }}" loading="lazy" width="240" height="240">
-        {%- elsif request.design_mode -%}
-          <div class="nat-pfaq__img nat-pfaq__img--empty">Emplacement pour une petite image (réglage « Questions — petite image »)</div>
+          <img class="nat-pfaq__img" src="{{ section.settings.faq_image | image_url: width: 1600 }}"
+            srcset="{{ section.settings.faq_image | image_url: width: 800 }} 800w, {{ section.settings.faq_image | image_url: width: 1200 }} 1200w, {{ section.settings.faq_image | image_url: width: 1600 }} 1600w"
+            sizes="(max-width: 900px) 100vw, 46vw" alt="{{ section.settings.faq_image.alt | escape }}" loading="lazy" width="1600" height="1000">
+        {%- else -%}
+          <span class="nat-pfaq__dish" aria-hidden="true"></span>
+          <img class="nat-pfaq__pill" src="{{ 'navelie-gelule-detouree.webp' | asset_url }}" alt="" loading="lazy" width="344" height="892">
         {%- endif -%}
-        <h2 class="nat-zb__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
-        <p class="nat-zb__sub">Ce que l'on nous demande le plus souvent.</p>
-        <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Toutes nos questions fréquentes →</a>
       </div>
-      <div>
+      <div class="nat-pfaq__body">
+        <h2 class="nat-pfaq__title">{{ section.settings.faq_title | default: 'Vos questions. Nos réponses d’experts.' }}</h2>
         <div class="nat-pfaq__acc">
         {%- if pfaq != blank -%}
           <div class="nat-pfaq__rte">{{ pfaq }}</div>
@@ -632,6 +633,7 @@
         {%- endif -%}
         </div>
         {%- if pfaq == blank -%}<button type="button" class="nat-pfaq__more" data-faq-more>Voir toutes les questions</button>{%- endif -%}
+        <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}"{% if pfaq == blank %} hidden{% endif %}>Toutes nos questions fréquentes</a>
       </div>
     </div>
   </section>
@@ -1201,8 +1203,8 @@
       { "type": "text", "id": "reviews_title", "label": "Titre du bloc avis", "default": "Les avis de nos clients" },
       { "type": "image_picker", "id": "reviews_image", "label": "Visuel à côté des avis", "info": "À défaut, le troisième visuel du produit est utilisé." },
       { "type": "header", "content": "Vos questions" },
-      { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions, nos réponses" },
-      { "type": "image_picker", "id": "faq_image", "label": "Questions — petite image", "info": "Affichée au-dessus du titre « Vos questions, nos réponses ». Format carré conseillé." },
+      { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions. Nos réponses d’experts." },
+      { "type": "image_picker", "id": "faq_image", "label": "Questions — image de gauche", "info": "Photo pleine hauteur à gauche des questions (fond sombre conseillé, environ 1600 × 1000 px, sujet au centre). Sans image, la gélule Navélie s'affiche sur fond vert profond." },
       { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" }
   ] }
 {% endschema %}

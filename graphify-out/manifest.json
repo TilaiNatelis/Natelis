@@ -6,10 +6,10 @@
     "semantic_hash": "3550264c6e7314348400b16c2cb0b8f2"
   },
   "assets/natelis.css": {
-    "mtime": 1795182135.373253,
-    "seen": 1797343895.3356814,
-    "ast_hash": "d801cea7bc7c9c89eaa70f7e123578a4",
-    "semantic_hash": "d801cea7bc7c9c89eaa70f7e123578a4"
+    "mtime": 1797522774.4183836,
+    "seen": 1797522779.6062593,
+    "ast_hash": "06de606a88ccb996dfe1efbeee2b2907",
+    "semantic_hash": ""
   },
   "config/settings_data.json": {
     "mtime": 1797346982.9746926,
@@ -168,9 +168,9 @@
     "semantic_hash": "cc47f5d7f51c21ccb3d1b26fd7738d88"
   },
   "sections/main-product.liquid": {
-    "mtime": 1797521864.7025983,
-    "seen": 1797521882.3669624,
-    "ast_hash": "16f20c4b9acaaa4b9a1b395803d0cf8e",
+    "mtime": 1797522744.519327,
+    "seen": 1797522779.6062915,
+    "ast_hash": "2d120303ac875d1dd7d2da49353dd8c0",
     "semantic_hash": ""
   },
   "sections/main-story.liquid": {
@@ -546,9 +546,9 @@
     "semantic_hash": "8a511e5e7ee8f97fca160931d3f6592e"
   },
   "templates/product.json": {
-    "mtime": 1797521880.799164,
-    "seen": 1797521882.367029,
-    "ast_hash": "3703fd4d403a9fd2c8989f84ad7175b3",
+    "mtime": 1797522767.6931155,
+    "seen": 1797522779.606358,
+    "ast_hash": "7ab9cb86f096b68ed25cde6476d1531d",
     "semantic_hash": ""
   },
   "templates/search.liquid": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "assets/natelis-fiche-produit.css": {
-    "mtime": 1797521864.7035732,
-    "seen": 1797521882.366924,
-    "ast_hash": "2cc488ef5a18825f18dfd8f71ee932f0",
+    "mtime": 1797522767.6937656,
+    "seen": 1797522779.6062515,
+    "ast_hash": "0c82d24ff2a3bde1f9b3c840015df90b",
     "semantic_hash": ""
   },
   "assets/natelis-fondations.css": {

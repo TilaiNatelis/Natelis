@@ -660,28 +660,6 @@ a.nat-promo__inner:hover .nat-promo__btn{background:var(--olive);color:#fff;}
   .nat-formula__title{font-size:26px;}
 }
 
-/* ---------- vos questions (bande sombre, bas de fiche) ---------- */
-.nat-pfaq{display:grid;grid-template-columns:1fr 1.15fr;margin-top:70px;background:#1D2416;color:var(--cream);}
-.nat-pfaq__media{min-height:440px;background-size:cover;background-position:center;background-color:#141a0f;}
-.nat-pfaq__body{padding:56px 60px;display:flex;flex-direction:column;justify-content:center;}
-.nat-pfaq__title{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.12;margin:0 0 24px;color:#fff;}
-.nat-pfaq__item{border-bottom:1px solid rgba(255,255,255,.18);}
-.nat-pfaq__item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:17px 0;cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;color:#fff;}
-.nat-pfaq__item summary::-webkit-details-marker{display:none;}
-.nat-pfaq__item summary::after{content:"+";font-size:19px;color:var(--sage);line-height:1;}
-.nat-pfaq__item[open] summary::after{content:"\2013";}
-.nat-pfaq__answer{font-size:14px;line-height:1.7;color:rgba(255,255,255,.75);padding:0 0 18px;}
-.nat-pfaq__answer p{margin:0;}
-.nat-pfaq__rte{font-size:14px;line-height:1.7;color:rgba(255,255,255,.78);}
-.nat-pfaq__all{display:inline-block;margin-top:26px;font-size:13px;font-weight:600;color:#fff;
-  border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px;align-self:flex-start;}
-@media (max-width:900px){
-  .nat-pfaq{grid-template-columns:1fr;}
-  .nat-pfaq__media{min-height:200px;}
-  .nat-pfaq__body{padding:34px 24px;}
-  .nat-pfaq__title{font-size:26px;}
-}
 .nat-reviews__empty{font-size:14.5px;color:var(--brown);line-height:1.7;}
 
 @media (max-width:900px){

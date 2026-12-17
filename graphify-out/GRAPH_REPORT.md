@@ -1,17 +1,17 @@
 # Graph Report - Natelis  (2026-12-17)
 
 ## Corpus Check
-- 108 files · ~67,615 words
+- 108 files · ~67,699 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 1751 nodes · 2708 edges · 60 communities (53 shown, 7 thin omitted)
-- Extraction: 63% EXTRACTED · 35% INFERRED · 2% AMBIGUOUS · INFERRED: 938 edges (avg confidence: 0.55)
+- 1749 nodes · 2708 edges · 60 communities (53 shown, 7 thin omitted)
+- Extraction: 63% EXTRACTED · 35% INFERRED · 2% AMBIGUOUS · INFERRED: 939 edges (avg confidence: 0.55)
 - Token cost: 90,907 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `77872626`
+- Built from commit: `ea28bfbd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -79,13 +79,13 @@
 1. `.nat-btn` - 17 edges
 2. `.nat-wrap` - 14 edges
 3. `.is-active` - 11 edges
-4. `attach()` - 9 edges
-5. `render()` - 9 edges
-6. `.nat-link` - 9 edges
-7. `.nat-h2` - 8 edges
-8. `.nat-section-head` - 8 edges
-9. `.nat-rte` - 8 edges
-10. `.nat-eyebrow` - 8 edges
+4. `.nat-link` - 9 edges
+5. `attach()` - 9 edges
+6. `render()` - 9 edges
+7. `.nat-eyebrow` - 8 edges
+8. `.nat-h2` - 8 edges
+9. `.nat-section-head` - 8 edges
+10. `.nat-rte` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -101,11 +101,11 @@ Nodes (131): .is-selected, .nat-gal__data, .nat-lb__close, .nat-lb__count, .nat-
 
 ### Community 1 - "Styles de base natelis.css"
 Cohesion: 0.01
-Nodes (155): .is-open, .nat-automne-frame, .nat-automne-hero, .nat-benefit, .nat-benefits, .nat-blog5, .nat-btn--glass, .nat-card__badge--best (+147 more)
+Nodes (152): .is-open, .nat-automne-frame, .nat-automne-hero, .nat-benefit, .nat-benefits, .nat-blog5, .nat-btn--glass, .nat-card__badge--best (+144 more)
 
 ### Community 2 - "natelis-fiche-produit.css"
 Cohesion: 0.02
-Nodes (99): .fit-b1, .fit-b2, .fit-tight, .has-focus, .is-armed, .is-clamped, .is-extra, .is-first (+91 more)
+Nodes (100): .fit-b1, .fit-b2, .fit-tight, .has-focus, .is-armed, .is-clamped, .is-first, .is-hover (+92 more)
 
 ### Community 3 - "Diagnostic « Ma cure »"
 Cohesion: 0.03
@@ -113,7 +113,7 @@ Nodes (67): .nat-cure-item__body, .nat-cure-item__buy, .nat-cure-item__media, .n
 
 ### Community 4 - "product-steps.liquid"
 Cohesion: 0.07
-Nodes (27): .is-active, .nat-cr, .nat-cr__arrow, .nat-cr__arrows, .nat-cr__big, .nat-cr__count, .nat-cr__fact, .nat-cr__facts (+19 more)
+Nodes (27): .nat-cr, .nat-cr__arrow, .nat-cr__arrows, .nat-cr__big, .nat-cr__count, .nat-cr__fact, .nat-cr__facts, .nat-cr__fill (+19 more)
 
 ### Community 5 - "natelis-pages.css"
 Cohesion: 0.02
@@ -208,8 +208,8 @@ Cohesion: 0.17
 Nodes (10): block.settings.collection, block.settings.cta, block.settings.image, block.settings.link, block.settings.title, section.settings.all_label, section.settings.all_link, section.settings.eyebrow (+2 more)
 
 ### Community 28 - "main-blog.liquid"
-Cohesion: 0.09
-Nodes (20): .is-active, .nat-post__media, .nat-post__media--empty, .nat-post__meta, .nat-chead__desc, .nat-chead, .nat-chead__main, .nat-chead__title (+12 more)
+Cohesion: 0.08
+Nodes (25): .is-active, .nat-post__media--empty, .nat-post__title, .nat-chead__desc, .nat-chead, .nat-chead__main, .nat-chead__title, .nat-post (+17 more)
 
 ### Community 29 - "Offres d'accueil"
 Cohesion: 0.10
@@ -229,7 +229,7 @@ Nodes (69): #MainContent, .nat-band, .nat-band__body, .nat-band__btn, .nat-band_
 
 ### Community 33 - "natelis-entete-pied.css"
 Cohesion: 0.02
-Nodes (83): .is-closing, .is-open, .is-pressed, .is-search-open, .nat-burger, .nat-drawer, .nat-drawer__cta, .nat-drawer__fullcart (+75 more)
+Nodes (84): .is-closing, .is-open, .is-pressed, .is-search-open, .nat-burger, .nat-drawer, .nat-drawer__cta, .nat-drawer__fullcart (+76 more)
 
 ### Community 34 - ".nat-btn"
 Cohesion: 0.20
@@ -285,11 +285,11 @@ Nodes (5): .nat-ccard__btn, .nat-ccard, .nat-ccard__media, .nat-ccard__text, .na
 
 ### Community 49 - "natelis-panier.css"
 Cohesion: 0.05
-Nodes (60): .nat-qty, .nat-pay, .nat-cart__back, .nat-cart__bar, .nat-cart__checkout, .nat-cart__code, .nat-cart__codetoggle, .nat-cart (+52 more)
+Nodes (60): .nat-qty, .nat-btn, .nat-cart__back, .nat-cart__bar, .nat-cart__checkout, .nat-cart__code, .nat-cart__codetoggle, .nat-cart (+52 more)
 
 ### Community 50 - "home-journal.liquid"
-Cohesion: 0.09
-Nodes (24): .nat-band-sec, .nat-h2, .nat-journal-band, .nat-link, .nat-post__excerpt, .nat-post__more, .nat-post__title, .nat-section-head (+16 more)
+Cohesion: 0.10
+Nodes (19): .nat-band-sec, .nat-h2, .nat-journal-band, .nat-link, .nat-post__excerpt, .nat-post__media, .nat-post__meta, .nat-post__more (+11 more)
 
 ### Community 51 - "Engagements produit"
 Cohesion: 0.33
@@ -301,7 +301,7 @@ Nodes (4): .nat-postmini, .nat-postmini__media, .nat-postmini__meta, .nat-postmi
 
 ### Community 56 - "account.liquid"
 Cohesion: 0.09
-Nodes (22): .nat-cure__bar, .nat-cure__days, .nat-cure__media, .nat-cure__meta, .nat-cure__name, .nat-btn, .nat-btn, .nat-acct (+14 more)
+Nodes (21): .nat-cure__bar, .nat-cure__days, .nat-cure__media, .nat-cure__meta, .nat-cure__name, .nat-btn, .nat-btn, .nat-acct (+13 more)
 
 ### Community 57 - "main-article.liquid"
 Cohesion: 0.15
@@ -414,23 +414,23 @@ Nodes (11): .nat-doc__back, .nat-doc__body, .nat-doc__cover, .nat-doc, .nat-doc_
   snippets/product-science.liquid · relation: references
 
 ## Knowledge Gaps
-- **348 isolated node(s):** `block.settings.text`, `block.settings.code`, `section.settings.panel_title`, `block.settings.detail`, `block.settings.url` (+343 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 917 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **348 isolated node(s):** `metafields.custom.subtitle`, `metafields.custom.units`, `metafields.judgeme.review_widget_data`, `metafields.custom.usage`, `metafields.custom.engagements` (+343 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 913 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `.nat-btn` connect `.nat-btn` to `main-product.liquid`, `Styles de base natelis.css`, `Page conseil (guide)`, `Diagnostic « Ma cure »`, `.nat-rte`, `Suivi de commande`, `Lignes du tiroir panier`, `natelis-panier.css`, `account.liquid`, `main-story.liquid`, `.nat-eyebrow`, `Routine conseillée`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Are the 16 inferred relationships involving `.nat-btn` (e.g. with `main-cart.liquid` and `main-product.liquid`) actually correct?**
   _`.nat-btn` has 16 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `block.settings.text`, `block.settings.code`, `section.settings.panel_title` to the rest of the system?**
+- **What connects `metafields.custom.subtitle`, `metafields.custom.units`, `metafields.judgeme.review_widget_data` to the rest of the system?**
   _348 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `main-product.liquid` be split into smaller, more focused modules?**
   _Cohesion score 0.014814814814814815 - nodes in this community are weakly interconnected._
 - **Why does `.is-active` connect `main-blog.liquid` to `main-product.liquid`, `natelis-entete-pied.css`, `product-steps.liquid`, `announcement-bar.liquid`, `home-qualite.liquid`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
