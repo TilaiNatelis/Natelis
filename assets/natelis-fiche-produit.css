@@ -1068,7 +1068,7 @@
 .nat-pfaq__body{box-sizing:border-box;width:100%;max-width:960px;padding:clamp(56px, 6vw, 96px) clamp(24px, 4vw, 64px) clamp(56px, 6vw, 96px) clamp(32px, 6vw, 112px);
   align-self:center;}
 
-.nat-pfaq__title{margin:0 0 clamp(28px, 3vw, 44px);font-family:var(--sans);font-size:clamp(28px, 2.4vw, 38px);font-weight:600;line-height:1.12;
+.nat-pfaq__title{margin:0 0 clamp(28px, 3vw, 44px);font-family:var(--sans);font-size:clamp(28px, 2.4vw, 38px);font-weight:700;line-height:1.12;
   letter-spacing:.005em;text-transform:uppercase;color:var(--pfaq-mint);}
 
 .nat-pfaq__acc{border-top:1px solid var(--pfaq-line);}
@@ -1116,6 +1116,8 @@
 
 @media (max-width:900px){
   .nat-pfaq__grid{grid-template-columns:minmax(0, 1fr);min-height:0;}
-  .nat-pfaq__media{min-height:clamp(260px, 62vw, 420px);}
+  .nat-pfaq__media{min-height:clamp(300px, 78vw, 440px);}
+  .nat-pfaq__dish{width:min(84%, 360px);}
+  .nat-pfaq__pill{height:clamp(170px, 44vw, 260px);}
   .nat-pfaq__body{padding:44px 20px 52px;}
 }

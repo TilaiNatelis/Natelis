@@ -1,7 +1,7 @@
 # Graph Report - Natelis  (2026-12-17)
 
 ## Corpus Check
-- 108 files · ~67,700 words
+- 108 files · ~67,705 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 90,907 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6333de4f`
+- Built from commit: `97c56fe4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -427,7 +427,7 @@ Nodes (6): .is-active, .nat-cat-grid, .nat-filter, .nat-grid-4, .nat-grid--produ
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `.nat-btn` connect `.nat-btn` to `main-product.liquid`, `Styles de base natelis.css`, `Page conseil (guide)`, `Diagnostic « Ma cure »`, `.nat-rte`, `Suivi de commande`, `Lignes du tiroir panier`, `natelis-panier.css`, `account.liquid`, `main-story.liquid`, `.nat-eyebrow`, `Routine conseillée`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Are the 16 inferred relationships involving `.nat-btn` (e.g. with `main-cart.liquid` and `main-product.liquid`) actually correct?**
   _`.nat-btn` has 16 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `section.settings.engagements`, `section.settings.faq_image`, `section.settings.faq_title` to the rest of the system?**
