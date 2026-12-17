@@ -686,7 +686,7 @@
               {%- assign fq = fl | split: '|' | first | strip -%}
               {%- assign fa = fl | remove_first: fq | remove_first: '|' | strip -%}
               {%- if fq != blank and fa != blank -%}
-                <details class="nat-pfaq__item{% if faq_n > 2 %} is-extra{% endif %}"{% if faq_n == 0 %} open{% endif %}{% if faq_n > 2 %} hidden{% endif %}><summary>{{ fq }}</summary><div class="nat-pfaq__answer"><p>{{ fa }}</p></div></details>
+                <details data-acc-group="pfaq" class="nat-pfaq__item{% if faq_n > 2 %} is-extra{% endif %}"{% if faq_n == 0 %} open{% endif %}{% if faq_n > 2 %} hidden{% endif %}><summary>{{ fq }}</summary><div class="nat-pfaq__answer"><p>{{ fa }}</p></div></details>
                 {%- assign faq_n = faq_n | plus: 1 -%}
               {%- endif -%}
             {%- endif -%}

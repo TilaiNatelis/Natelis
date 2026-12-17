@@ -323,3 +323,21 @@ body{overflow-x:clip;}
 [class*="eyebrow"]:not(.nat-soon__eyebrow){display:none !important;}
 
 @keyframes nat-cr-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* Blocs dépliables : le contenu apparaît en fondu à l'ouverture (glissement en JS, natelis-ui.js) */
+@keyframes nat-reveal{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+details[open]:not(.is-closing) > :not(summary){animation:nat-reveal .38s cubic-bezier(.22,.7,.2,1) both;}
+details.is-closing > :not(summary){opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease;}
+
+/* « + » des accordions de fiche et de pages : il pivote et devient « − » */
+.nat-acc__item summary::after,
+.nat-acc__item[open] summary::after{content:"";flex:none;width:12px;height:12px;margin-left:12px;font-size:0;
+  background:linear-gradient(currentColor, currentColor) center / 12px 1.5px no-repeat,
+             linear-gradient(currentColor, currentColor) center / 1.5px 12px no-repeat;
+  color:var(--green-deep);transition:transform .35s cubic-bezier(.22,.7,.2,1), background-size .3s ease;}
+.nat-acc__item[open] summary::after{transform:rotate(180deg);background-size:12px 1.5px, 1.5px 0;}
+.nat-acc__item summary:active{opacity:.75;}
+
+@media (prefers-reduced-motion: reduce){
+  details[open] > :not(summary){animation:none;}
+}

@@ -1044,7 +1044,7 @@
 }
 
 /* vos questions : bande vert profond pleine largeur, image a gauche, questions a droite */
-.nat-pfaq{--pfaq-bg:#0F1D16;--pfaq-mint:#B9E6C9;--pfaq-line:rgba(255,255,255,.28);
+.nat-pfaq{--pfaq-bg:var(--nv-sapin);--pfaq-mint:#B9E6C9;--pfaq-line:rgba(255,255,255,.28);
   display:block;width:100vw;max-width:none;margin-left:calc(50% - 50vw);padding:0;border-top:0;background:var(--pfaq-bg);color:#fff;}
 
 .nat-zb + .nat-pfaq,
@@ -1057,7 +1057,7 @@
 .nat-pfaq__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 
 .nat-pfaq__media--pill{display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 45% 50%, #1C3326 0%, #132519 45%, var(--pfaq-bg) 80%);}
+  background:radial-gradient(ellipse at 45% 50%, #3A4A2C 0%, #33422A 45%, var(--pfaq-bg) 80%);}
 
 .nat-pfaq__dish{position:absolute;top:50%;left:50%;width:min(88%, 620px);aspect-ratio:1 / 1;border-radius:50%;transform:translate(-50%, -50%);
   border:1px solid rgba(255,255,255,.26);

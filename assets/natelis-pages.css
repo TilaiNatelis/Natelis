@@ -470,3 +470,6 @@
 .nat-field .nat-field__input{border-radius:0 !important;}
 
 .nat-pcard__title{font-weight:600;color:#fff;}
+
+/* FAQ : le « + » rond garde son dessin propre (pas le trait commun des accordions) */
+.nat-faqpage .nat-acc__item summary::after{background-image:none;}
