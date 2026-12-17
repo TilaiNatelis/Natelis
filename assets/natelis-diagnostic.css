@@ -202,7 +202,7 @@
 
 .nat-finder__sex{grid-column:1 / -1;}
 
-.nat-finder__label{display:block;margin-bottom:7px;font-size:var(--fs-sm);color:var(--brown);}
+.nat-finder__label{display:block;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--olive-light);}
 
 .nat-finder__sexopts{display:flex;flex-wrap:wrap;gap:8px;}
 
