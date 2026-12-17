@@ -590,7 +590,7 @@
               <p class="nat-pv__certhead">Labels et engagements</p>
               <ul class="nat-pv__certlist">{%- for c in pv_cl -%}{%- assign c = c | strip -%}{%- if c != blank -%}<li>{{ c }}</li>{%- endif -%}{%- endfor -%}</ul>
             {%- endif -%}
-            {%- if lbl_html != blank -%}<ul class="nat-np__chips nat-pv__chips">{{ lbl_html }}</ul>{%- endif -%}
+            {%- if lbl_html != blank and pv_certif == blank -%}<ul class="nat-np__chips nat-pv__chips">{{ lbl_html }}</ul>{%- endif -%}
           </div>
         </div>
       {%- endif -%}

@@ -168,9 +168,9 @@
     "semantic_hash": "cc47f5d7f51c21ccb3d1b26fd7738d88"
   },
   "sections/main-product.liquid": {
-    "mtime": 1797538338.9699278,
-    "seen": 1797538351.4935005,
-    "ast_hash": "0d2b4d329b837e6dbead0a36af21bc57",
+    "mtime": 1797538463.2218778,
+    "seen": 1797538463.966843,
+    "ast_hash": "f7b4b2d8181169404380284a1132bc87",
     "semantic_hash": ""
   },
   "sections/main-story.liquid": {
