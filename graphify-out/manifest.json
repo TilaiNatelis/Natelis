@@ -168,9 +168,9 @@
     "semantic_hash": "cc47f5d7f51c21ccb3d1b26fd7738d88"
   },
   "sections/main-product.liquid": {
-    "mtime": 1797526586.1135552,
-    "seen": 1797526607.939465,
-    "ast_hash": "33adfb732ca84538c7e485e814f6e13f",
+    "mtime": 1797538338.9699278,
+    "seen": 1797538351.4935005,
+    "ast_hash": "0d2b4d329b837e6dbead0a36af21bc57",
     "semantic_hash": ""
   },
   "sections/main-story.liquid": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "assets/natelis-fiche-produit.css": {
-    "mtime": 1797526602.553415,
-    "seen": 1797526607.9394195,
-    "ast_hash": "cf797232369f46f7171012ed31a699ad",
+    "mtime": 1797538338.970254,
+    "seen": 1797538351.4934623,
+    "ast_hash": "5ad04ebf24b68470a86ef033952c54b6",
     "semantic_hash": ""
   },
   "assets/natelis-fondations.css": {

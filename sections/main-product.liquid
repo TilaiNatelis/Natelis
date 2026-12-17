@@ -585,7 +585,11 @@
         <div class="nat-pv__foot">
           {%- if pv_note != blank -%}<p class="nat-pv__note">{{ pv_note | newline_to_br }}</p>{%- endif -%}
           <div class="nat-pv__certs">
-            {%- if pv_certif != blank -%}<p class="nat-pv__certif">{{ pv_certif }}</p>{%- endif -%}
+            {%- if pv_certif != blank -%}
+              {%- assign pv_cl = pv_certif | split: '·' -%}
+              <p class="nat-pv__certhead">Labels et engagements</p>
+              <ul class="nat-pv__certlist">{%- for c in pv_cl -%}{%- assign c = c | strip -%}{%- if c != blank -%}<li>{{ c }}</li>{%- endif -%}{%- endfor -%}</ul>
+            {%- endif -%}
             {%- if lbl_html != blank -%}<ul class="nat-np__chips nat-pv__chips">{{ lbl_html }}</ul>{%- endif -%}
           </div>
         </div>
@@ -1266,7 +1270,7 @@
       { "type": "header", "content": "Vos questions" },
       { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions. Nos réponses d’experts." },
       { "type": "image_picker", "id": "faq_image", "label": "Questions — image de gauche", "info": "Photo pleine hauteur à gauche des questions (fond sombre conseillé, environ 1600 × 1000 px, sujet au centre). Sans image, la gélule Navélie s'affiche sur fond vert profond." },
-      { "type": "textarea", "id": "faq_common", "label": "Questions communes à tous les produits", "info": "Une question par ligne : Question ? | Réponse. Elles s'ajoutent après les questions propres au produit.", "default": "Où sont fabriqués vos compléments ? | En France, par deux laboratoires partenaires : l'un à Reventin-Vaugris, en Isère, l'autre à Montpellier, près de la Méditerranée, présent dans le sud de la France depuis 1986.\nQue signifie « % VNR » ? | VNR signifie « valeurs nutritionnelles de référence ». Le pourcentage indique la part des apports quotidiens de référence qu'apporte la dose journalière, pour chaque vitamine et chaque minéral.\nPuis-je prendre plusieurs compléments en même temps ? | Vérifiez qu'un même nutriment n'est pas apporté par plusieurs produits, respectez la dose journalière de chacun et, en cas de doute, demandez conseil à un professionnel de santé.\nComment conserver mes compléments ? | Bien refermés, à l'abri de la chaleur, de l'humidité et de la lumière, et hors de portée des jeunes enfants. La conservation propre à chaque produit figure sur sa fiche.\nD'où sont expédiées vos commandes ? | Tous nos produits sont stockés à Coudoux, en Provence, et vos commandes partent de là." },
+      { "type": "textarea", "id": "faq_common", "label": "Questions communes à tous les produits", "info": "Une question par ligne : Question ? | Réponse. Elles s'ajoutent après les questions propres au produit.", "default": "Où sont fabriqués vos compléments ? | Tous nos compléments sont fabriqués en France, par deux laboratoires que nous avons choisis pour leur savoir-faire : un laboratoire familial à Reventin-Vaugris, en Isère, et un spécialiste des plantes installé à Montpellier, près de la Méditerranée, depuis 1986.\nD'où sont expédiées vos commandes ? | De Coudoux, au cœur de la Provence. Tous nos produits y sont stockés, et chaque commande y est préparée avec soin avant de partir chez vous.\nQue signifie « % VNR » ? | VNR signifie « valeurs nutritionnelles de référence ». Le pourcentage indique la part des apports quotidiens de référence qu'apporte la dose journalière, pour chaque vitamine et chaque minéral.\nPuis-je prendre plusieurs compléments en même temps ? | Oui, c'est tout le principe de nos routines. Vérifiez qu'un même nutriment n'est pas apporté par plusieurs produits, respectez la dose journalière de chacun et, en cas de doute, demandez conseil à un professionnel de santé.\nComment conserver mes compléments ? | Bien refermés, à l'abri de la chaleur, de l'humidité et de la lumière, et hors de portée des jeunes enfants. La conservation propre à chaque produit figure sur sa fiche." },
       { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" }
   ] }
 {% endschema %}
