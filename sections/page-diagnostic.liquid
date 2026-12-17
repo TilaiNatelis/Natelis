@@ -50,10 +50,33 @@
         {%- endfor -%}
       </div>
 
-      <div class="nat-finder__name">
-        <label for="{{ diag_id }}-name">Votre prénom (facultatif)</label>
-        <input type="text" id="{{ diag_id }}-name" data-el="name" autocomplete="given-name" placeholder="Pour personnaliser votre cure">
+      <div class="nat-finder__fields">
+        <div class="nat-finder__name">
+          <label for="{{ diag_id }}-name">Votre prénom (facultatif)</label>
+          <input type="text" id="{{ diag_id }}-name" data-el="name" autocomplete="given-name" placeholder="Pour personnaliser votre cure">
+        </div>
+        <div class="nat-finder__name">
+          <label for="{{ diag_id }}-email">Votre e-mail</label>
+          <input type="email" id="{{ diag_id }}-email" data-el="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" required>
+        </div>
+        <div class="nat-finder__name">
+          <label for="{{ diag_id }}-age">Votre âge</label>
+          <input type="number" id="{{ diag_id }}-age" data-el="age" min="1" max="120" inputmode="numeric" placeholder="Ex. 34" required>
+        </div>
+        <div class="nat-finder__name nat-finder__sex">
+          <span class="nat-finder__label" id="{{ diag_id }}-sex">Vous êtes</span>
+          <div class="nat-finder__sexopts" role="radiogroup" aria-labelledby="{{ diag_id }}-sex">
+            <button type="button" role="radio" aria-checked="false" data-sex="femme">Une femme</button>
+            <button type="button" role="radio" aria-checked="false" data-sex="homme">Un homme</button>
+            <button type="button" role="radio" aria-checked="false" data-sex="autre">Je préfère ne pas répondre</button>
+          </div>
+        </div>
       </div>
+      <label class="nat-finder__consent">
+        <input type="checkbox" data-el="consent">
+        <span>Recevoir ma cure et nos conseils de saison par e-mail (lettre Navélie, désinscription en un clic).</span>
+      </label>
+      <p class="nat-finder__err" data-el="err" role="alert" hidden></p>
 
       <div style="margin-top:28px;">
         <button type="button" class="nat-finder__cta" data-action="start">{{ section.settings.start_label }}</button>
@@ -143,6 +166,11 @@
         <a class="nat-btn" href="{{ routes.all_products_collection_url }}">Voir nos compléments</a>
         <a class="nat-btn nat-btn--outline" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Questions fréquentes</a>
       </div>
+    </div>
+
+    <div class="nat-finder__warn" role="note">
+      <p class="nat-finder__warn-title">À lire avant de commencer votre cure</p>
+      <p>Chaque complément peut présenter des contre-indications selon l'âge, des interactions avec certains médicaments, ou être déconseillé pendant la grossesse ou l'allaitement, entre autres. Vérifiez toujours les précautions d'emploi de chaque produit : Navélie indique systématiquement, sur ses boîtes comme sur ses fiches produits, les populations à risque. En cas de doute, demandez conseil à votre médecin ou à votre pharmacien.</p>
     </div>
 
     <div class="nat-finder__result-actions">
@@ -315,7 +343,7 @@
       ]}
   ];
 
-  var step = 0, answers = {}, recVids = [], firstName = '';
+  var step = 0, answers = {}, recVids = [], firstName = '', profile = { email:'', age:0, sex:'' };
 
   function $(s){ return root.querySelector(s); }
   function panel(n){ return root.querySelector('[data-step="'+n+'"]'); }
@@ -337,9 +365,14 @@
     $('[data-el="hint"]').textContent = q.hint || '';
 
     var box = $('[data-el="options"]'); box.innerHTML='';
-    box.setAttribute('data-count', q.options.length);
+    var opts = q.options.filter(function(o){
+      if(profile.sex === 'homme' && (o.v === 'enceinte' || o.v === 'feminin')) return false;
+      if(o.v === 'mineur' && profile.age) return false;   // l'âge est déjà connu
+      return true;
+    });
+    box.setAttribute('data-count', opts.length);
     box.classList.toggle('is-multi', !!q.multi);
-    q.options.forEach(function(o){
+    opts.forEach(function(o){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'nat-finder__opt';
@@ -423,6 +456,8 @@
   function finish(){
     var objs = sel('obj'), genes = sel('gene'), vie = sel('vie');
     var situ = sel('situ')[0] || 'aucune';
+    if(profile.age && profile.age < 18) situ = 'mineur';
+    subscribe(objs);
     var max = parseInt(sel('nb')[0] || '3', 10);
 
     // 1. poids des objectifs : choix explicites, puis gênes et quotidien
@@ -609,6 +644,17 @@
     if(act==='start'){
       var f = root.querySelector('[data-el="name"]');
       firstName = f && f.value ? f.value.trim().slice(0,24) : '';
+      var em = (root.querySelector('[data-el="email"]').value || '').trim();
+      var ag = parseInt(root.querySelector('[data-el="age"]').value, 10);
+      var sx = root.querySelector('[data-sex][aria-checked="true"]');
+      var err = '';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) err = 'Indiquez une adresse e-mail valide.';
+      else if(!(ag >= 1 && ag <= 120)) err = 'Indiquez votre âge.';
+      else if(!sx) err = 'Indiquez si vous êtes une femme ou un homme (ou que vous préférez ne pas répondre).';
+      var eb = root.querySelector('[data-el="err"]');
+      if(err){ eb.textContent = err; eb.hidden = false; return; }
+      eb.hidden = true;
+      profile = { email: em, age: ag, sex: sx.getAttribute('data-sex') };
       step=1; answers={}; renderQuestion();
     }
     else if(act==='restart'){ step=0; answers={}; show('intro'); }
@@ -617,6 +663,30 @@
     else if(act==='addOne'){ addToCart([{id:parseInt(a.getAttribute('data-vid'),10), quantity:1}], false, a); }
     else if(act==='addRoutine'){ addToCart(recVids.map(function(v){ return {id:v, quantity:1}; }), true); }
   });
+
+  // sexe : un seul choix
+  root.querySelectorAll('[data-sex]').forEach(function(b){
+    b.addEventListener('click', function(){
+      root.querySelectorAll('[data-sex]').forEach(function(x){ x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    });
+  });
+
+  // Avec l'accord de la personne, son e-mail rejoint la lettre Navélie
+  // (formulaire client de Shopify), avec son profil en étiquettes.
+  var subscribed = false;
+  function subscribe(objs){
+    var c = root.querySelector('[data-el="consent"]');
+    if(subscribed || !c || !c.checked || !profile.email) return;
+    subscribed = true;
+    var tr = profile.age < 30 ? '18-29' : profile.age < 45 ? '30-44' : profile.age < 60 ? '45-59' : '60+';
+    var tags = ['ma-cure', 'sexe-' + profile.sex, 'age-' + tr].concat((objs || []).map(function(k){ return 'objectif-' + k; }));
+    var fd = new FormData();
+    fd.append('form_type', 'customer'); fd.append('utf8', '✓');
+    fd.append('contact[email]', profile.email);
+    fd.append('contact[tags]', tags.join(','));
+    if(firstName) fd.append('contact[first_name]', firstName);
+    fetch('/contact', { method:'POST', body: fd, credentials:'same-origin' }).catch(function(){});
+  }
 
   var nameInput = root.querySelector('[data-el="name"]');
   if(nameInput){

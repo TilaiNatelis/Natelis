@@ -32,7 +32,8 @@
             {%- if block.settings.logo != blank -%}
               <img class="nat-press__logo" src="{{ block.settings.logo | image_url: height: 80 }}" alt="{{ block.settings.source | escape }}" loading="lazy">
             {%- else -%}
-              <span class="nat-press__name">{{ block.settings.source | default: 'Source' }}</span>
+              {%- assign src_parts = block.settings.source | default: 'Source' | split: ' · ' -%}
+              <span class="nat-press__name"><span class="nat-press__job">{{ src_parts[0] }}</span>{%- if src_parts.size > 1 -%}<span class="nat-press__city">{{ src_parts[1] }}</span>{%- endif -%}</span>
             {%- endif -%}
           </button>
         {%- endfor -%}
@@ -97,6 +98,7 @@
 
     tabs.forEach(function(t, k){
       t.addEventListener('click', function(){ show(k); stop(); start(); });
+      t.addEventListener('mouseenter', function(){ if(k !== cur) show(k); });
     });
     root.addEventListener('mouseenter', stop);
     root.addEventListener('mouseleave', start);
@@ -136,7 +138,7 @@
       "type": "avis", "name": "Avis (bandeau)",
       "settings": [
         { "type": "textarea", "id": "quote", "label": "Citation", "info": "Sans guillemets : ils sont ajoutés automatiquement." },
-        { "type": "text", "id": "source", "label": "Source (profession, ville, média, marque)", "info": "Affichée en capitales si aucun logo n'est choisi." },
+        { "type": "text", "id": "source", "label": "Source (profession · ville)", "info": "Séparez le métier et la ville par « · » : le métier s'affiche en gras, la ville en dessous, plus petite." },
         { "type": "image_picker", "id": "logo", "label": "Logo de la source (facultatif)", "info": "Affiché en blanc sur le fond sombre. PNG ou SVG détouré." }
       ]
     },

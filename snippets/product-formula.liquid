@@ -23,8 +23,8 @@
   Image au centre, dans l'ordre : métachamp produit « Gélule (image
   détourée) » (custom.gelule), sinon l'image commune de la section, sinon la
   gélule du thème pour un produit en gélules ou capsules, sinon la photo
-  principale du produit. Une image sur fond blanc ou transparent, recadrée au
-  plus près de la gélule, donne le meilleur rendu.
+  principale du produit. La bande est sur fond vert : une image détourée (PNG à
+  fond transparent), recadrée au plus près de la gélule, donne le meilleur rendu.
 
   Paramètres : f_product, f_title, f_sub, f_image, f_dose, f_link
 {%- endcomment -%}
@@ -96,7 +96,7 @@
     {%- endif -%}
   {%- endfor -%}
 
-  <section class="nat-orb nat-zb" data-orb>
+  <section class="nat-orb nat-zb nat-zb--green" data-orb>
     <div class="nat-zb__head">
       <div>
         <h2 class="nat-zb__title">{{ f_title | default: 'Ce que contient chaque prise' }}</h2>
@@ -116,7 +116,7 @@
         {%- if f_pill != blank -%}
           <img class="nat-orb__img" src="{{ f_pill | image_url: width: 1100 }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="{{ f_pill.width | default: f_pill.preview_image.width | default: 600 }}" height="{{ f_pill.height | default: f_pill.preview_image.height | default: 1200 }}">
         {%- elsif f_per_dc contains 'gélule' or f_per_dc contains 'capsule' -%}
-          <img class="nat-orb__img" src="{{ 'navelie-gelule.webp' | asset_url }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="564" height="1200" data-pill="0.213 0.137 0.787 0.863">
+          <img class="nat-orb__img" src="{{ 'navelie-gelule-detouree.webp' | asset_url }}" alt="Gélule {{ f_product.title | escape }}" loading="lazy" width="344" height="892" data-pill="0.029 0.011 0.971 0.989">
         {%- elsif f_product.featured_image != blank -%}
           <img class="nat-orb__img nat-orb__img--photo" src="{{ f_product.featured_image | image_url: width: 1000 }}" alt="{{ f_product.featured_image.alt | default: f_product.title | escape }}" loading="lazy" width="{{ f_product.featured_image.width }}" height="{{ f_product.featured_image.height }}">
         {%- endif -%}

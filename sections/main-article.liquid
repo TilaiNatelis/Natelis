@@ -1,7 +1,7 @@
 {% render 'section-fonts', section: section %}
 <article class="nat-doc nat-doc--article">
   <header class="nat-doc__head">
-    <a class="nat-doc__back" href="{{ blog.url }}">← {{ blog.title }}</a>
+    <a class="nat-doc__back" href="{{ pages.conseils.url | default: '/pages/conseils' }}">← Conseils</a>
     <p class="nat-doc__eyebrow">{{ article.tags.first | default: 'Journal' }}</p>
     <h1 class="nat-doc__title">{{ article.title }}</h1>
     <p class="nat-doc__meta">{{ article.published_at | date: '%d/%m/%Y' }}{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
@@ -10,7 +10,7 @@
     <img class="nat-doc__cover" src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.image.alt | escape }}">
   {%- endif -%}
   <div class="nat-rte nat-doc__body">{{ article.content }}</div>
-  <p class="nat-doc__foot"><a class="nat-doc__more" href="{{ blog.url }}">Tous les articles →</a></p>
+  <p class="nat-doc__foot"><a class="nat-doc__more" href="{{ pages.conseils.url | default: '/pages/conseils' }}">Tous les conseils →</a></p>
 </article>
 
 {% schema %}

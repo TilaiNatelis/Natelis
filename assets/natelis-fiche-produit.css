@@ -971,3 +971,99 @@
 }
 
 .nat-sci__title{margin-bottom:clamp(28px, 3vw, 44px);}
+
+/* -- un bloc sur deux sur fond vert (composition, avis) : la couleur deborde
+   jusqu'aux bords de l'ecran sans elargir la page ; le contenu garde la
+   largeur commune. ------------------------------------------------------- */
+.nat-zb--green{padding:clamp(56px, 6vw, 96px) 0;border-top:0;background:var(--nv-sapin);color:var(--nv-blanc);
+  box-shadow:0 0 0 100vmax var(--nv-sapin);clip-path:inset(0 -100vmax);}
+
+.nat-zb--green + .nat-zb{border-top-color:transparent;}
+
+.nat-zb--green .nat-zb__title{color:#fff;}
+
+.nat-zb--green .nat-zb__sub{color:rgba(255,250,239,.72);}
+
+.nat-zb--green .nat-zb__meta{color:var(--nv-sable);}
+
+/* composition sur vert */
+.nat-zb--green .nat-orb__lines line{stroke:rgba(255,250,239,.45);}
+
+.nat-zb--green .nat-orb__lines line.is-on{stroke:#fff;}
+
+.nat-zb--green .nat-orb__lines rect{fill:var(--nv-sapin);stroke:var(--nv-blanc);}
+
+.nat-zb--green .nat-orb__lines .nat-orb__dot{fill:var(--nv-blanc);}
+
+.nat-zb--green .nat-orb__lines .nat-orb__halo{stroke:rgba(255,250,239,.4);}
+
+.nat-zb--green .nat-orb__img{mix-blend-mode:normal;filter:drop-shadow(0 26px 34px rgba(0,0,0,.35));}
+
+.nat-zb--green .nat-orb__img--photo{filter:none;}
+
+.nat-zb--green .nat-orb__colhead{border-bottom-color:rgba(255,250,239,.2);color:var(--nv-sable);}
+
+.nat-zb--green .nat-orb__dose,
+.nat-zb--green .nat-orb__name{color:#fff;}
+
+.nat-zb--green .nat-orb__vnr{color:var(--nv-sable);}
+
+.nat-zb--green .nat-orb__meta{color:rgba(255,250,239,.72);}
+
+.nat-zb--green .nat-orb__item{border-bottom-color:rgba(255,250,239,.14);}
+
+.nat-zb--green .nat-orb__facts{border-top-color:rgba(255,250,239,.18);}
+
+.nat-zb--green .nat-orb__fhead{color:var(--nv-sable);}
+
+.nat-zb--green .nat-orb__ftext{color:rgba(255,250,239,.8);}
+
+.nat-zb--green .nat-orb__flist{color:#fff;}
+
+.nat-zb--green .nat-orb__flist em{color:rgba(255,250,239,.7);}
+
+.nat-zb--green .nat-orb__note{color:rgba(255,250,239,.6);}
+
+.nat-zb--green .nat-orb__all{color:#fff;}
+
+/* avis sur vert */
+.nat-zb--green .nat-rv__avg{color:#fff;}
+
+.nat-zb--green .nat-rv__avg span,
+.nat-zb--green .nat-rv__n,
+.nat-zb--green .nat-rv__bars li{color:rgba(255,250,239,.75);}
+
+.nat-zb--green .nat-rv__bar{background:rgba(255,250,239,.2);}
+
+.nat-zb--green .nat-rv__bar span{background:var(--nv-sable);}
+
+.nat-zb--green .nat-rv__write{background:var(--nv-blanc);color:var(--nv-sapin);}
+
+.nat-zb--green .nat-rv__write:hover{background:var(--nv-sable);color:var(--nv-sapin);}
+
+.nat-zb--green .nat-rv__list,
+.nat-zb--green .nat-rv__card{border-color:rgba(255,250,239,.18);}
+
+.nat-zb--green .nat-rv__cardtitle{color:#fff;}
+
+.nat-zb--green .nat-rv__body{color:rgba(255,250,239,.8);}
+
+.nat-zb--green .nat-rv__date{color:rgba(255,250,239,.6);}
+
+.nat-zb--green .nat-rv__author{color:var(--nv-sable);}
+
+.nat-zb--green .nat-rv__author span{color:rgba(255,250,239,.7);}
+
+.nat-zb--green .nat-rv__all{color:#fff;}
+
+.nat-zb--green .nat-rv__empty p{color:rgba(255,250,239,.75);}
+
+.nat-zb--green .nat-rv__empty p.nat-rv__empty-title{color:#fff;}
+
+.nat-zb--green .nat-stars{color:var(--nv-sable);}
+
+/* vos questions : petite image au-dessus du titre */
+.nat-pfaq__img{display:block;box-sizing:border-box;width:clamp(120px, 11vw, 170px);height:auto;aspect-ratio:1 / 1;margin:0 0 28px;object-fit:cover;}
+
+.nat-pfaq__img--empty{display:flex;align-items:center;justify-content:center;padding:12px;border:1px dashed rgba(46,58,34,.35);
+  font-size:12px;line-height:1.4;color:var(--brown-dark);text-align:center;}

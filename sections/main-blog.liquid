@@ -1,3 +1,13 @@
+{%- comment -%}
+  La page de liste du blog n'est plus utilisée : les conseils se lisent sur
+  la page « Conseils ». Toute visite d'une liste de blog y est renvoyée (les
+  articles restent, eux, accessibles à leur adresse).
+{%- endcomment -%}
+{%- assign conseils_url = pages.conseils.url | default: '/pages/conseils' -%}
+{%- unless request.design_mode -%}
+  <meta http-equiv="refresh" content="0; url={{ conseils_url }}">
+  <script>window.location.replace({{ conseils_url | json }});</script>
+{%- endunless -%}
 {% render 'section-fonts', section: section %}
 {%- comment -%} En-tête éditorial (comme le catalogue), filtres soulignés, grille d'articles. {%- endcomment -%}
 <header class="nat-chead nat-blog-head">

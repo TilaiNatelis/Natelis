@@ -1,17 +1,17 @@
-# Graph Report - Natelis  (2026-12-15)
+# Graph Report - Natelis  (2026-12-17)
 
 ## Corpus Check
-- 108 files · ~66,099 words
+- 108 files · ~67,022 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 1741 nodes · 2605 edges · 57 communities (52 shown, 5 thin omitted)
-- Extraction: 65% EXTRACTED · 33% INFERRED · 2% AMBIGUOUS · INFERRED: 853 edges (avg confidence: 0.55)
+- 1747 nodes · 2702 edges · 60 communities (53 shown, 7 thin omitted)
+- Extraction: 63% EXTRACTED · 35% INFERRED · 2% AMBIGUOUS · INFERRED: 936 edges (avg confidence: 0.55)
 - Token cost: 90,907 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `25b47002`
+- Built from commit: `32ef5b99`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,9 +42,9 @@
 - En-tête
 - Bloc valeurs
 - Recherche prédictive (JS)
-- .nat-rte
+- main-story.liquid
 - Univers d'accueil
-- home-journal.liquid
+- main-blog.liquid
 - Offres d'accueil
 - FAQ et accordéons
 - Routine conseillée
@@ -66,23 +66,26 @@
 - Cartes du rail conseils
 - session-start.sh
 - natelis-panier.css
-- home-routines.liquid
+- home-journal.liquid
 - Engagements produit
 - .claude/CLAUDE.md
 - Mini-articles
 - account.liquid
+- main-article.liquid
+- .nat-rte
+- .nat-eyebrow
 
 ## God Nodes (most connected - your core abstractions)
 1. `.nat-btn` - 17 edges
 2. `.nat-wrap` - 14 edges
 3. `.is-active` - 11 edges
-4. `attach()` - 9 edges
-5. `render()` - 9 edges
-6. `.nat-link` - 9 edges
-7. `.nat-rte` - 8 edges
-8. `.nat-section-head` - 8 edges
-9. `.nat-eyebrow` - 8 edges
-10. `.nat-h2` - 8 edges
+4. `.nat-link` - 9 edges
+5. `attach()` - 9 edges
+6. `render()` - 9 edges
+7. `.nat-section-head` - 8 edges
+8. `.nat-eyebrow` - 8 edges
+9. `.nat-h2` - 8 edges
+10. `.nat-rte` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -90,11 +93,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (57 total, 5 thin omitted)
+## Communities (60 total, 7 thin omitted)
 
 ### Community 0 - "main-product.liquid"
-Cohesion: 0.02
-Nodes (128): .is-selected, .nat-gal__data, .nat-lb__close, .nat-lb__count, .nat-lb, .nat-lb__foot, .nat-lb__img, .nat-lb__nav (+120 more)
+Cohesion: 0.01
+Nodes (130): .is-selected, .nat-gal__data, .nat-lb__close, .nat-lb__count, .nat-lb, .nat-lb__foot, .nat-lb__img, .nat-lb__nav (+122 more)
 
 ### Community 1 - "Styles de base natelis.css"
 Cohesion: 0.01
@@ -102,7 +105,7 @@ Nodes (155): .is-open, .nat-automne-frame, .nat-automne-hero, .nat-benefit, .nat
 
 ### Community 2 - "natelis-fiche-produit.css"
 Cohesion: 0.02
-Nodes (97): .fit-b1, .fit-b2, .fit-tight, .has-focus, .is-armed, .is-clamped, .is-extra, .is-hover (+89 more)
+Nodes (98): .fit-b1, .fit-b2, .fit-tight, .has-focus, .is-armed, .is-clamped, .is-first, .is-hover (+90 more)
 
 ### Community 3 - "Diagnostic « Ma cure »"
 Cohesion: 0.03
@@ -110,15 +113,15 @@ Nodes (67): .nat-cure-item__body, .nat-cure-item__buy, .nat-cure-item__media, .n
 
 ### Community 4 - "product-steps.liquid"
 Cohesion: 0.07
-Nodes (29): .is-active, .is-active, .nat-cr, .nat-cr__arrow, .nat-cr__arrows, .nat-cr__big, .nat-cr__count, .nat-cr__fact (+21 more)
+Nodes (27): .is-active, .nat-cr, .nat-cr__arrow, .nat-cr__arrows, .nat-cr__big, .nat-cr__count, .nat-cr__fact, .nat-cr__facts (+19 more)
 
 ### Community 5 - "natelis-pages.css"
 Cohesion: 0.02
-Nodes (101): .nat-acc__body, .nat-acc__item, .nat-acct__alt, .nat-acct__back, .nat-acct__card, .nat-acct__err, .nat-acct__form, .nat-acct__line--total (+93 more)
+Nodes (83): .nat-acc__body, .nat-acc__item, .nat-acct__alt, .nat-acct__back, .nat-acct__card, .nat-acct__err, .nat-acct__form, .nat-acct__line--total (+75 more)
 
 ### Community 6 - "Réglages de police par section"
-Cohesion: 0.05
-Nodes (42): section.settings.body_font_name, section.settings.heading_font_name, section.settings.body_font_name, section.settings.heading_font_name, section.settings.body_font_name, section.settings.heading_font_name, section.settings.body_font_name, section.settings.heading_font_name (+34 more)
+Cohesion: 0.06
+Nodes (34): section.settings.body_font_name, section.settings.heading_font_name, section.settings.body_font_name, section.settings.heading_font_name, section.settings.body_font_name, section.settings.heading_font_name, section.settings.body_font_name, section.settings.heading_font_name (+26 more)
 
 ### Community 7 - "Suivi de commande"
 Cohesion: 0.09
@@ -126,7 +129,7 @@ Nodes (21): block.settings.delay, block.settings.text, block.settings.title, sec
 
 ### Community 8 - "announcement-bar.liquid"
 Cohesion: 0.07
-Nodes (28): .is-active, .nat-promo, .nat-promo__msg, .nat-promo__track, .is-active, .nat-offers__card, .nat-offers__cardtext, .nat-offers__cardtitle (+20 more)
+Nodes (26): .nat-promo, .nat-promo__msg, .nat-promo__track, .nat-offers__card, .nat-offers__cardtext, .nat-offers__cardtitle, .nat-offers__close, .nat-offers__code (+18 more)
 
 ### Community 9 - "password-launch.liquid"
 Cohesion: 0.05
@@ -158,19 +161,19 @@ Nodes (18): .nat-ig, .nat-ig__bold, .nat-ig__btn, .nat-ig__card, .nat-ig__img, .
 
 ### Community 16 - "Cartes produit"
 Cohesion: 0.07
-Nodes (29): .nat-card, .nat-card__add, .nat-card__badge, .nat-card__compare, .nat-card__img--1, .nat-card__img--2, .nat-card__media, .nat-card__name (+21 more)
+Nodes (28): .nat-card, .nat-card__add, .nat-card__badge, .nat-card__compare, .nat-card__img--1, .nat-card__img--2, .nat-card__media, .nat-card__name (+20 more)
 
 ### Community 17 - "search.liquid"
-Cohesion: 0.06
-Nodes (28): .nat-post__excerpt, .nat-post__title, .nat-cat-grid, .nat-chead, .nat-chead__main, .nat-chead__title, .nat-grid--products, .nat-list (+20 more)
+Cohesion: 0.08
+Nodes (22): .nat-cat-grid, .nat-grid--products, .nat-list, .nat-list__bar, .nat-list__count, .nat-list__crumbs, .nat-list__empty, .nat-list__left (+14 more)
 
 ### Community 18 - "natelis-diagnostic.css"
-Cohesion: 0.05
-Nodes (38): .is-disabled, .is-multi, .nat-cure-item__buy, .nat-cure-item, .nat-cure-item__media, .nat-cure-item__name, .nat-cure-item__price, .nat-cure-item__spec (+30 more)
+Cohesion: 0.04
+Nodes (46): .is-disabled, .is-multi, .nat-cure-item__buy, .nat-cure-item, .nat-cure-item__media, .nat-cure-item__name, .nat-cure-item__price, .nat-cure-item__spec (+38 more)
 
 ### Community 19 - "product-formula.liquid"
 Cohesion: 0.06
-Nodes (32): .has-cons, .nat-orb, .nat-orb__all, .nat-orb__col, .nat-orb__col--l, .nat-orb__col--r, .nat-orb__colhead, .nat-orb__core (+24 more)
+Nodes (33): .has-cons, .nat-orb, .nat-orb__all, .nat-orb__col, .nat-orb__col--l, .nat-orb__col--r, .nat-orb__colhead, .nat-orb__core (+25 more)
 
 ### Community 20 - "popup-welcome.liquid"
 Cohesion: 0.08
@@ -196,17 +199,17 @@ Nodes (15): .nat-valeur, .nat-valeur__fig, .nat-valeur__icon, .nat-valeur__label
 Cohesion: 0.18
 Nodes (20): attach(), close(), options(), refresh(), render(), opt(), searchUrl(), setActive() (+12 more)
 
-### Community 26 - ".nat-rte"
-Cohesion: 0.12
-Nodes (8): .nat-rte, .nat-story-hero, section.settings.policies, section.settings.cta_label, section.settings.cta_title, section.settings.cta_url, section.settings.eyebrow, section.settings.hero_image
+### Community 26 - "main-story.liquid"
+Cohesion: 0.25
+Nodes (6): .nat-story-hero, section.settings.cta_label, section.settings.cta_title, section.settings.cta_url, section.settings.eyebrow, section.settings.hero_image
 
 ### Community 27 - "Univers d'accueil"
 Cohesion: 0.17
 Nodes (10): block.settings.collection, block.settings.cta, block.settings.image, block.settings.link, block.settings.title, section.settings.all_label, section.settings.all_link, section.settings.eyebrow (+2 more)
 
-### Community 28 - "home-journal.liquid"
-Cohesion: 0.21
-Nodes (12): .nat-post, .nat-post__excerpt, .nat-post__media, .nat-post__meta, .nat-post__more, .nat-post__title, .nat-section-head, section.settings.blog (+4 more)
+### Community 28 - "main-blog.liquid"
+Cohesion: 0.08
+Nodes (25): .is-active, .nat-post__excerpt, .nat-post__media--empty, .is-active, .nat-chead__desc, .nat-chead, .nat-chead__main, .nat-chead__title (+17 more)
 
 ### Community 29 - "Offres d'accueil"
 Cohesion: 0.10
@@ -217,12 +220,12 @@ Cohesion: 0.20
 Nodes (8): .nat-acc__body, .nat-acc__item, block.settings.title, block.settings.a, block.settings.q, section.settings.eyebrow, section.settings.intro, section.settings.title
 
 ### Community 31 - "Routine conseillée"
-Cohesion: 0.14
-Nodes (11): .nat-eyebrow, .nat-serif, block.settings.limit, block.settings.show_chips, block.settings.subtitle, block.settings.tag, block.settings.title, section.settings.blog (+3 more)
+Cohesion: 0.18
+Nodes (9): block.settings.limit, block.settings.show_chips, block.settings.subtitle, block.settings.tag, block.settings.title, section.settings.blog, section.settings.diag_url, section.settings.faq_url (+1 more)
 
 ### Community 32 - "natelis-accueil.css"
-Cohesion: 0.02
-Nodes (97): #MainContent, .nat-band, .nat-band__body, .nat-band__btn, .nat-band__eyebrow, .nat-band__img, .nat-band-sec, .nat-band__text (+89 more)
+Cohesion: 0.03
+Nodes (69): #MainContent, .nat-band, .nat-band__body, .nat-band__btn, .nat-band__eyebrow, .nat-band__img, .nat-band__text, .nat-band__title (+61 more)
 
 ### Community 33 - "natelis-entete-pied.css"
 Cohesion: 0.02
@@ -242,11 +245,11 @@ Nodes (14): .nat-crail__arrow, .nat-crail__arrow--next, .nat-crail__arrow--prev,
 
 ### Community 37 - "natelis-catalogue.css"
 Cohesion: 0.03
-Nodes (59): .is-done, .nat-card__badge--promo, .nat-card__rating, .nat-cat-count, .nat-cat-filters, .nat-cat-hero__body, .nat-chead__count, .nat-chead__desc (+51 more)
+Nodes (58): .is-done, .nat-card__badge--promo, .nat-card__rating, .nat-cat-count, .nat-cat-filters, .nat-cat-hero__body, .nat-chead__count, .nat-cnav (+50 more)
 
 ### Community 38 - "natelis-fondations.css"
 Cohesion: 0.06
-Nodes (35): .nat-bleed, .nat-chip, .nat-cure-item__buy, .nat-eyebrow, .nat-grid-5, .nat-grid--season, .nat-h2, .nat-link (+27 more)
+Nodes (31): .nat-bleed, .nat-card__add, .nat-chip, .nat-cure-item__buy, .nat-grid-5, .nat-grid--season, .nat-logo-text, .nat-pill (+23 more)
 
 ### Community 39 - "Suivez-nous"
 Cohesion: 0.17
@@ -261,12 +264,12 @@ Cohesion: 0.29
 Nodes (6): section.settings.cta_label, section.settings.cta_url, section.settings.eyebrow, section.settings.image, section.settings.text, section.settings.title
 
 ### Community 42 - "home-qualite.liquid"
-Cohesion: 0.15
-Nodes (12): block.settings.logo, block.settings.quote, block.settings.source, block.settings.caption, block.settings.image, block.settings.link, section.settings.cta, section.settings.link (+4 more)
+Cohesion: 0.06
+Nodes (32): .nat-press, .nat-press__city, .nat-press__job, .nat-press__logo, .nat-press__name, .nat-press__quote, .nat-press__quotes, .nat-press__sources (+24 more)
 
 ### Community 43 - "Sélection « Nos essentiels »"
-Cohesion: 0.18
-Nodes (10): .nat-slider-arrow, .nat-slider-arrow--next, .nat-slider-arrow--prev, .nat-slider, .nat-slider-wrap, .nat-tab, .nat-tabs, section.settings.collection_nouveautes (+2 more)
+Cohesion: 0.12
+Nodes (17): .nat-h2, .nat-link, .nat-section-head, .nat-slider-arrow, .nat-slider-arrow--next, .nat-slider-arrow--prev, .nat-slider, .nat-slider-wrap (+9 more)
 
 ### Community 45 - "Grille des univers"
 Cohesion: 0.25
@@ -284,9 +287,9 @@ Nodes (5): .nat-ccard__btn, .nat-ccard, .nat-ccard__media, .nat-ccard__text, .na
 Cohesion: 0.05
 Nodes (60): .nat-qty, .nat-btn, .nat-cart__back, .nat-cart__bar, .nat-cart__checkout, .nat-cart__code, .nat-cart__codetoggle, .nat-cart (+52 more)
 
-### Community 50 - "home-routines.liquid"
-Cohesion: 0.29
-Nodes (6): .nat-h2, .nat-link, section.settings.collection, section.settings.eyebrow, section.settings.subtitle, section.settings.title
+### Community 50 - "home-journal.liquid"
+Cohesion: 0.10
+Nodes (19): .nat-band-sec, .nat-h2, .nat-journal-band, .nat-link, .nat-post__media, .nat-post__meta, .nat-post__more, .nat-post__title (+11 more)
 
 ### Community 51 - "Engagements produit"
 Cohesion: 0.33
@@ -299,6 +302,10 @@ Nodes (4): .nat-postmini, .nat-postmini__media, .nat-postmini__meta, .nat-postmi
 ### Community 56 - "account.liquid"
 Cohesion: 0.09
 Nodes (21): .nat-cure__bar, .nat-cure__days, .nat-cure__media, .nat-cure__meta, .nat-cure__name, .nat-btn, .nat-btn, .nat-acct (+13 more)
+
+### Community 57 - "main-article.liquid"
+Cohesion: 0.15
+Nodes (11): .nat-doc__back, .nat-doc__body, .nat-doc__cover, .nat-doc, .nat-doc__eyebrow, .nat-doc__foot, .nat-doc__head, .nat-doc__meta (+3 more)
 
 ## Ambiguous Edges - Review These
 - `main-product.liquid` → `metafields.custom.benefits`  [AMBIGUOUS]
@@ -355,8 +362,6 @@ Nodes (21): .nat-cure__bar, .nat-cure__days, .nat-cure__media, .nat-cure__meta, 
   sections/main-product.liquid · relation: references
 - `main-product.liquid` → `metafields.judgeme.review_widget_data`  [AMBIGUOUS]
   sections/main-product.liquid · relation: references
-- `main-cart.liquid` → `metafields.custom.duree`  [AMBIGUOUS]
-  sections/main-cart.liquid · relation: references
 - `page-diagnostic.liquid` → `metafields.custom.duree`  [AMBIGUOUS]
   sections/page-diagnostic.liquid · relation: references
 - `page-diagnostic.liquid` → `metafields.custom.format`  [AMBIGUOUS]
@@ -365,12 +370,6 @@ Nodes (21): .nat-cure__bar, .nat-cure__days, .nat-cure__media, .nat-cure__meta, 
   sections/page-diagnostic.liquid · relation: references
 - `page-diagnostic.liquid` → `metafields.custom.usage`  [AMBIGUOUS]
   sections/page-diagnostic.liquid · relation: references
-- `engagements.liquid` → `metafields.custom.engagements`  [AMBIGUOUS]
-  snippets/engagements.liquid · relation: references
-- `product-card.liquid` → `metafields.custom.subtitle`  [AMBIGUOUS]
-  snippets/product-card.liquid · relation: references
-- `product-card.liquid` → `metafields.judgeme.review_widget_data`  [AMBIGUOUS]
-  snippets/product-card.liquid · relation: references
 - `product-formula.liquid` → `metafields.custom.formule_constituants`  [AMBIGUOUS]
   snippets/product-formula.liquid · relation: references
 - `product-formula.liquid` → `metafields.custom.formule_dose`  [AMBIGUOUS]
@@ -383,6 +382,14 @@ Nodes (21): .nat-cure__bar, .nat-cure__days, .nat-cure__media, .nat-cure__meta, 
   snippets/product-formula.liquid · relation: references
 - `product-formula.liquid` → `metafields.custom.ingredients`  [AMBIGUOUS]
   snippets/product-formula.liquid · relation: references
+- `main-cart.liquid` → `metafields.custom.duree`  [AMBIGUOUS]
+  sections/main-cart.liquid · relation: references
+- `engagements.liquid` → `metafields.custom.engagements`  [AMBIGUOUS]
+  snippets/engagements.liquid · relation: references
+- `product-card.liquid` → `metafields.custom.subtitle`  [AMBIGUOUS]
+  snippets/product-card.liquid · relation: references
+- `product-card.liquid` → `metafields.judgeme.review_widget_data`  [AMBIGUOUS]
+  snippets/product-card.liquid · relation: references
 - `product-steps.liquid` → `metafields.custom.rythme`  [AMBIGUOUS]
   snippets/product-steps.liquid · relation: references
 - `product-steps.liquid` → `metafields.custom.duree`  [AMBIGUOUS]
@@ -407,23 +414,23 @@ Nodes (21): .nat-cure__bar, .nat-cure__days, .nat-cure__media, .nat-cure__meta, 
   snippets/product-science.liquid · relation: references
 
 ## Knowledge Gaps
-- **355 isolated node(s):** `metafields.custom.subtitle`, `metafields.custom.units`, `metafields.judgeme.review_widget_data`, `metafields.custom.usage`, `metafields.custom.engagements` (+350 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 974 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **348 isolated node(s):** `section.settings.blog`, `section.settings.eyebrow`, `section.settings.title`, `section.settings.show_press`, `section.settings.press_interval` (+343 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 915 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `.nat-btn` connect `.nat-btn` to `main-product.liquid`, `Styles de base natelis.css`, `Page conseil (guide)`, `Diagnostic « Ma cure »`, `Suivi de commande`, `Lignes du tiroir panier`, `natelis-panier.css`, `account.liquid`, `.nat-rte`, `Routine conseillée`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Why does `.nat-btn` connect `.nat-btn` to `main-product.liquid`, `Styles de base natelis.css`, `Page conseil (guide)`, `Diagnostic « Ma cure »`, `.nat-rte`, `Suivi de commande`, `Lignes du tiroir panier`, `natelis-panier.css`, `account.liquid`, `main-story.liquid`, `.nat-eyebrow`, `Routine conseillée`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Are the 16 inferred relationships involving `.nat-btn` (e.g. with `main-cart.liquid` and `main-product.liquid`) actually correct?**
   _`.nat-btn` has 16 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `metafields.custom.subtitle`, `metafields.custom.units`, `metafields.judgeme.review_widget_data` to the rest of the system?**
-  _355 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `section.settings.blog`, `section.settings.eyebrow`, `section.settings.title` to the rest of the system?**
+  _348 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `main-product.liquid` be split into smaller, more focused modules?**
-  _Cohesion score 0.015151515151515152 - nodes in this community are weakly interconnected._
-- **Why does `.is-active` connect `Pages saison (automne/hiver)` to `main-product.liquid`, `Styles de base natelis.css`, `product-steps.liquid`, `announcement-bar.liquid`, `home-qualite.liquid`, `Sélection « Nos essentiels »`, `Héros d'accueil`, `Cartes d'articles et conseils`, `Méga-menu`, `home-journal.liquid`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _Cohesion score 0.014925373134328358 - nodes in this community are weakly interconnected._
+- **Why does `.nat-wrap` connect `Grille des univers` to `Styles de base natelis.css`, `Page conseil (guide)`, `Rail d'expériences`, `Suivez-nous`, `password-launch.liquid`, `Sélection « Nos essentiels »`, `Pages saison (automne/hiver)`, `home-journal.liquid`, `Bloc valeurs`, `Univers d'accueil`, `Routine conseillée`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

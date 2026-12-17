@@ -536,7 +536,7 @@
     complet de Judge.me se déplie au clic sur « Écrire un avis » (il faut
     que l'intégration Judge.me soit activée dans le thème).
   {%- endcomment -%}
-  <section class="nat-rv nat-zb" id="NatReviews-{{ section.id }}">
+  <section class="nat-rv nat-zb nat-zb--green" id="NatReviews-{{ section.id }}">
     <div class="nat-rv__head nat-zb__head">
       <h2 class="nat-zb__title">{{ section.settings.reviews_title | default: 'Les avis de nos clients' }}</h2>
     </div>
@@ -595,6 +595,11 @@
   <section class="nat-pfaq nat-zb">
     <div class="nat-pfaq__grid">
       <div class="nat-pfaq__side">
+        {%- if section.settings.faq_image != blank -%}
+          <img class="nat-pfaq__img" src="{{ section.settings.faq_image | image_url: width: 480 }}" alt="{{ section.settings.faq_image.alt | escape }}" loading="lazy" width="240" height="240">
+        {%- elsif request.design_mode -%}
+          <div class="nat-pfaq__img nat-pfaq__img--empty">Emplacement pour une petite image (réglage « Questions — petite image »)</div>
+        {%- endif -%}
         <h2 class="nat-zb__title">{{ section.settings.faq_title | default: 'Vos questions, nos réponses' }}</h2>
         <p class="nat-zb__sub">Ce que l'on nous demande le plus souvent.</p>
         <a class="nat-pfaq__all" href="{{ section.settings.faq_url | default: '/pages/faq' }}">Toutes nos questions fréquentes →</a>
@@ -1177,6 +1182,7 @@
       { "type": "image_picker", "id": "reviews_image", "label": "Visuel à côté des avis", "info": "À défaut, le troisième visuel du produit est utilisé." },
       { "type": "header", "content": "Vos questions" },
       { "type": "text", "id": "faq_title", "label": "Titre", "default": "Vos questions, nos réponses" },
+      { "type": "image_picker", "id": "faq_image", "label": "Questions — petite image", "info": "Affichée au-dessus du titre « Vos questions, nos réponses ». Format carré conseillé." },
       { "type": "url", "id": "faq_url", "label": "Lien vers la page FAQ" }
   ] }
 {% endschema %}

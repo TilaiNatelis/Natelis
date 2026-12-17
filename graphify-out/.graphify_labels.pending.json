@@ -12,8 +12,8 @@
   "20": "popup-welcome.liquid",
   "21": "theme.liquid",
   "22": "promo-tile.liquid",
-  "26": ".nat-rte",
-  "28": "home-journal.liquid",
+  "26": "main-story.liquid",
+  "28": "main-blog.liquid",
   "32": "natelis-accueil.css",
   "33": "natelis-entete-pied.css",
   "34": ".nat-btn",
@@ -25,9 +25,12 @@
   "44": "graph-update.sh",
   "48": "session-start.sh",
   "49": "natelis-panier.css",
-  "50": "home-routines.liquid",
+  "50": "home-journal.liquid",
   "52": "addresses.liquid",
   "53": "order.liquid",
   "54": ".claude/CLAUDE.md",
-  "56": "account.liquid"
+  "56": "account.liquid",
+  "57": "main-article.liquid",
+  "58": ".nat-rte",
+  "59": ".nat-eyebrow"
 }

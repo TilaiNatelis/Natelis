@@ -12,7 +12,7 @@
         {%- if section.settings.eyebrow != blank -%}<div class="nat-eyebrow">{{ section.settings.eyebrow }}</div>{%- endif -%}
         <h2 class="nat-h2"{% if section.settings.eyebrow != blank %} style="margin-top:10px;"{% endif %}>{{ section.settings.title }}</h2>
       </div>
-      <a class="nat-link" href="{{ blog.url | default: routes.root_url }}">Tous les articles →</a>
+      <a class="nat-link" href="{{ pages.conseils.url | default: '/pages/conseils' }}">Tous les conseils →</a>
     </div>
     <div class="nat-grid-3" style="margin-top:18px;">
       {%- for article in blog.articles limit: 3 -%}

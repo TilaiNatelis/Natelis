@@ -194,3 +194,38 @@
 .nat-finder__eyebrow{color:var(--olive);}
 
 .nat-cure-item__name{font-weight:600;color:var(--nv-noir);}
+
+/* intro : prenom, e-mail, age et sexe, sur deux colonnes */
+.nat-finder__fields{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:18px 20px;max-width:640px;margin-top:28px;}
+
+.nat-finder__stage--intro .nat-finder__fields .nat-finder__name{margin:0;max-width:none;}
+
+.nat-finder__sex{grid-column:1 / -1;}
+
+.nat-finder__label{display:block;margin-bottom:7px;font-size:var(--fs-sm);color:var(--brown);}
+
+.nat-finder__sexopts{display:flex;flex-wrap:wrap;gap:8px;}
+
+.nat-finder__sexopts button{height:46px;padding:0 18px;border:1px solid var(--border);border-radius:6px;background:#fff;
+  font-family:var(--sans);font-size:var(--fs-sm);color:var(--green-deep);cursor:pointer;transition:border-color .2s,background .2s,color .2s;}
+
+.nat-finder__sexopts button:hover{border-color:var(--olive);}
+
+.nat-finder__sexopts button[aria-checked="true"]{border-color:var(--green-deep);background:var(--green-deep);color:var(--cream);}
+
+.nat-finder__consent{display:flex;align-items:flex-start;gap:10px;max-width:640px;margin-top:18px;font-size:var(--fs-sm);line-height:1.5;color:var(--brown);cursor:pointer;}
+
+.nat-finder__consent input{flex:none;width:17px;height:17px;margin-top:2px;accent-color:var(--green-deep);}
+
+.nat-finder__err{max-width:640px;margin:14px 0 0;font-size:var(--fs-sm);font-weight:600;color:#9A3B2A;}
+
+/* resultat : avertissement final */
+.nat-finder__warn{max-width:1080px;margin:40px auto 0;padding:20px 24px;border:1px solid rgba(46,58,34,.2);border-left:3px solid var(--green-deep);background:#fff;}
+
+.nat-finder__warn p{margin:0;font-size:var(--fs-sm);line-height:1.65;color:var(--brown-dark);}
+
+.nat-finder__warn .nat-finder__warn-title{margin-bottom:6px;font-weight:700;color:var(--green-deep);}
+
+@media (max-width:640px){
+  .nat-finder__fields{grid-template-columns:1fr;}
+}
