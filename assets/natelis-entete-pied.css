@@ -440,11 +440,55 @@ button.nat-drawer__viewcart{width:100%;background:none;border:0;cursor:pointer;f
    !important (specificite 0,1,1) — on repond avec deux classes */
 .nat-ft .nat-ft__input{border-radius:0 !important;}
 
-/* Panneau des offres : sans titre, chaque offre encadrée de vert */
+/* Panneau des offres : chaque offre sur un rectangle vert (aucun bord coupe :
+   on remet a zero les filets herites, dont celui retire sur le premier),
+   un leger assombrissement au clic ; le panneau descend en douceur. */
 .nat-offers__grid{gap:16px;}
-.nat-offers__card,.nat-offers__card + .nat-offers__card{padding:22px 28px;border:1.5px solid var(--nv-garrigue, #526F12);border-left:1.5px solid var(--nv-garrigue, #526F12);border-radius:0;}
+
+.nat-offers__card,
+.nat-offers__card:first-child,
+.nat-offers__card + .nat-offers__card{box-sizing:border-box;padding:24px 28px;border:0;border-radius:0;background:var(--nv-sapin);color:#fff;
+  cursor:pointer;user-select:none;transition:background-color .25s ease,transform .25s ease;}
+
+.nat-offers__card:hover{background:#26311C;}
+
+.nat-offers__card:active,
+.nat-offers__card.is-pressed{background:#1A2213;transform:scale(.985);}
+
+.nat-offers__card .nat-offers__cardtitle{color:#fff;}
+
+.nat-offers__card .nat-offers__cardtext{color:rgba(255,250,239,.82);}
+
+.nat-offers__card .nat-offers__code{color:#fff;border-bottom-color:#fff;}
+
+.nat-offers__card .nat-offers__link{color:#fff;}
+
+.nat-offers:not([hidden]){animation:nat-offers-in .5s cubic-bezier(.2,.7,.2,1);}
+
+.nat-offers:not([hidden]) .nat-offers__card{animation:nat-offers-card .55s cubic-bezier(.2,.7,.2,1) both;}
+
+.nat-offers:not([hidden]) .nat-offers__card:nth-child(2){animation-delay:.08s;}
+
+.nat-offers:not([hidden]) .nat-offers__card:nth-child(3){animation-delay:.16s;}
+
+.nat-offers.is-closing{animation:nat-offers-out .28s ease forwards;}
+
+@keyframes nat-offers-in{from{opacity:0;clip-path:inset(0 0 100% 0);}to{opacity:1;clip-path:inset(0 0 0 0);}}
+
+@keyframes nat-offers-out{from{opacity:1;clip-path:inset(0 0 0 0);}to{opacity:0;clip-path:inset(0 0 100% 0);}}
+
+@keyframes nat-offers-card{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:none;}}
+
+@media (prefers-reduced-motion:reduce){
+  .nat-offers:not([hidden]),
+  .nat-offers:not([hidden]) .nat-offers__card,
+  .nat-offers.is-closing{animation:none;}
+}
+
 @media (max-width:768px){
-  .nat-offers__card,.nat-offers__card + .nat-offers__card{padding:16px 18px;border-top:1.5px solid var(--nv-garrigue, #526F12);}
+  .nat-offers__card,
+  .nat-offers__card:first-child,
+  .nat-offers__card + .nat-offers__card{padding:18px 20px;}
 }
 
 /* Pop-up de bienvenue : style actuel du site (angles droits, police du site, code encadré de vert) */

@@ -81,11 +81,26 @@
     }
 
     if(!panel || !btn) return;
+    var closing = null;
     function setOpen(open){
-      panel.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       root.classList.toggle('is-open', open);
+      clearTimeout(closing);
+      if(open){ panel.classList.remove('is-closing'); panel.hidden = false; return; }
+      if(panel.hidden) return;
+      // fermeture : le panneau remonte avant de disparaitre
+      panel.classList.add('is-closing');
+      closing = setTimeout(function(){ panel.hidden = true; panel.classList.remove('is-closing'); }, 280);
     }
+    // clic sur une offre : bref assombrissement (et suivi du lien s'il y en a un)
+    panel.querySelectorAll('.nat-offers__card').forEach(function(c){
+      c.addEventListener('click', function(e){
+        c.classList.add('is-pressed');
+        setTimeout(function(){ c.classList.remove('is-pressed'); }, 220);
+        var a = c.querySelector('a[href]');
+        if(a && !e.target.closest('a')) setTimeout(function(){ window.location.href = a.href; }, 180);
+      });
+    });
     btn.addEventListener('click', function(){
       setOpen(panel.hidden);
     });

@@ -1,1 +1,13 @@
-{ "sections": { "main": { "type": "main-product" } }, "order": ["main"] }
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "faq_image": "shopify://shop_images/DSCF2824.jpg"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
