@@ -168,9 +168,9 @@
     "semantic_hash": "cc47f5d7f51c21ccb3d1b26fd7738d88"
   },
   "sections/main-product.liquid": {
-    "mtime": 1797538463.2218778,
-    "seen": 1797538463.966843,
-    "ast_hash": "f7b4b2d8181169404380284a1132bc87",
+    "mtime": 1797610108.7106395,
+    "seen": 1797610190.1315758,
+    "ast_hash": "b5921f7d15a07da7da50a98ef22068a5",
     "semantic_hash": ""
   },
   "sections/main-story.liquid": {
@@ -588,9 +588,9 @@
     "semantic_hash": ""
   },
   "assets/natelis-accueil.css": {
-    "mtime": 1797521872.3049793,
-    "seen": 1797521882.366916,
-    "ast_hash": "976578186d58b0a843ece5e9510c1ea5",
+    "mtime": 1797610124.1045702,
+    "seen": 1797610190.131539,
+    "ast_hash": "a24fa085296b1203152f2a6a79d8b85c",
     "semantic_hash": ""
   },
   "assets/natelis-attente.css": {

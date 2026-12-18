@@ -422,9 +422,9 @@
       2. Formulation : valeur commune ; détail : « — formulation (détail) »
       3. Mise en flacon : « — mise en flacon », sinon « — fabrication », sinon
          la valeur commune ; détail : « — mise en flacon (détail) »
-      4. Stockage : « — stockage et expédition », sinon la valeur commune ;
-         détail : « — stockage (détail) »
-      5. Livraison : délai réglé dans la section ; détail commun
+      4. et 5. Les deux étapes de Coudoux (réception et contrôle, puis
+         préparation et suivi) : communes à tous les produits, réglées dans la
+         section (titre, texte court, détail, liste des missions).
     Dessous : « Provenance — texte libre », les certifications et les
     particularités du produit.
   {%- endcomment -%}
@@ -435,14 +435,17 @@
 {% endunless %}{%- endfor -%}{%- endcapture -%}
   {%- assign pv_form = p.metafields.custom.provenance_formulation.value | default: section.settings.prov_formulation -%}
   {%- assign pv_fill = p.metafields.custom.provenance_conditionnement.value | default: p.metafields.custom.provenance_fabrication.value | default: section.settings.prov_fabrication -%}
-  {%- assign pv_store = p.metafields.custom.provenance_stockage.value | default: section.settings.prov_stockage -%}
-  {%- assign pv_days = section.settings.ship_days | default: 3 -%}
-  {%- capture pv_ship -%}En {{ pv_days }} jours ouvrés{%- endcapture -%}
+  {%- assign pv_t4 = section.settings.prov_c1_title | default: 'Réception et contrôle' -%}
+  {%- assign pv_s4 = section.settings.prov_c1_short -%}
+  {%- assign pv_f4 = section.settings.prov_c1_facts | split: '|' -%}
+  {%- assign pv_t5 = section.settings.prov_c2_title | default: 'Préparation et suivi' -%}
+  {%- assign pv_s5 = section.settings.prov_c2_short -%}
+  {%- assign pv_f5 = section.settings.prov_c2_facts | split: '|' -%}
   {%- assign pv_d1 = p.metafields.custom.provenance_origine_detail.value | default: pv_o_rest -%}
   {%- assign pv_d2 = p.metafields.custom.provenance_formulation_detail.value | default: section.settings.prov_formulation_detail -%}
   {%- assign pv_d3 = p.metafields.custom.provenance_conditionnement_detail.value | default: section.settings.prov_fabrication_detail -%}
-  {%- assign pv_d4 = p.metafields.custom.provenance_stockage_detail.value | default: section.settings.prov_stockage_detail -%}
-  {%- assign pv_d5 = section.settings.prov_livraison_detail -%}
+  {%- assign pv_d4 = section.settings.prov_c1_detail -%}
+  {%- assign pv_d5 = section.settings.prov_c2_detail -%}
   {%- assign pv_certif = p.metafields.custom.provenance_certifications.value -%}
   {%- assign pv_note = p.metafields.custom.provenance_texte.value -%}
   {%- assign pv_id = 'NatPv-' | append: section.id -%}
@@ -494,16 +497,16 @@
             {%- if pv_fill != blank -%}<span class="nat-pv__tshort">{{ pv_fill }}</span>{%- endif -%}
           </button>
           <button type="button" class="nat-pv__tab" role="tab" id="{{ pv_id }}-t3" aria-selected="false" aria-controls="{{ pv_id }}-p3" data-i="3" tabindex="-1">
-            <span class="nat-pv__ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3V9.5Z"/><path d="M7 20v-6h10v6M7 17h10"/></svg></span>
+            <span class="nat-pv__ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V2.8h6V4"/><path d="m8.8 13 2.2 2.2 4.2-4.4"/></svg></span>
             <span class="nat-pv__tnum">04</span>
-            <span class="nat-pv__tname">Stockage</span>
-            {%- if pv_store != blank -%}<span class="nat-pv__tshort">{{ pv_store }}</span>{%- endif -%}
+            <span class="nat-pv__tname">{{ pv_t4 }}</span>
+            {%- if pv_s4 != blank -%}<span class="nat-pv__tshort">{{ pv_s4 }}</span>{%- endif -%}
           </button>
           <button type="button" class="nat-pv__tab" role="tab" id="{{ pv_id }}-t4" aria-selected="false" aria-controls="{{ pv_id }}-p4" data-i="4" tabindex="-1">
-            <span class="nat-pv__ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+            <span class="nat-pv__ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/><path d="m7.8 5.2 8.5 4.6"/></svg></span>
             <span class="nat-pv__tnum">05</span>
-            <span class="nat-pv__tname">Livraison chez vous</span>
-            {%- if pv_ship != blank -%}<span class="nat-pv__tshort">{{ pv_ship }}</span>{%- endif -%}
+            <span class="nat-pv__tname">{{ pv_t5 }}</span>
+            {%- if pv_s5 != blank -%}<span class="nat-pv__tshort">{{ pv_s5 }}</span>{%- endif -%}
           </button>
         </div>
 
@@ -535,7 +538,7 @@
                 {%- if pv_form != blank -%}<p class="nat-pv__short">{{ pv_form }}</p>{%- endif -%}
               </div>
               <div class="nat-pv__body">
-                <p class="nat-pv__what">Là où la formule est conçue et ses dosages définis.</p>
+                <p class="nat-pv__what">Une formule pensée par Navélie, fabriquée avec notre laboratoire partenaire.</p>
                 {%- if pv_d2 != blank -%}<div class="nat-pv__detail">{{ pv_d2 | newline_to_br }}</div>{%- endif -%}
                 <button type="button" class="nat-pv__go" data-pv-go="2">Étape suivante : Mise en flacon<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
@@ -547,33 +550,34 @@
                 {%- if pv_fill != blank -%}<p class="nat-pv__short">{{ pv_fill }}</p>{%- endif -%}
               </div>
               <div class="nat-pv__body">
-                <p class="nat-pv__what">L'étape où le produit est fabriqué, puis conditionné.</p>
+                <p class="nat-pv__what">L'étape où le produit est mis en pilulier, en pot ou en flacon.</p>
                 {%- if pv_d3 != blank -%}<div class="nat-pv__detail">{{ pv_d3 | newline_to_br }}</div>{%- endif -%}
-                <button type="button" class="nat-pv__go" data-pv-go="3">Étape suivante : Stockage<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button type="button" class="nat-pv__go" data-pv-go="3">Étape suivante : {{ pv_t4 }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
             <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p3" aria-labelledby="{{ pv_id }}-t3" aria-hidden="true">
               <div class="nat-pv__lead">
-                <span class="nat-pv__picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3V9.5Z"/><path d="M7 20v-6h10v6M7 17h10"/></svg></span>
-                <h3 class="nat-pv__name">Stockage</h3>
-                {%- if pv_store != blank -%}<p class="nat-pv__short">{{ pv_store }}</p>{%- endif -%}
+                <span class="nat-pv__picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V2.8h6V4"/><path d="m8.8 13 2.2 2.2 4.2-4.4"/></svg></span>
+                <h3 class="nat-pv__name">{{ pv_t4 }}</h3>
+                {%- if pv_s4 != blank -%}<p class="nat-pv__short">{{ pv_s4 }}</p>{%- endif -%}
               </div>
               <div class="nat-pv__body">
-                <p class="nat-pv__what">Là où votre commande attend son départ.</p>
+                <p class="nat-pv__what">Ce que fait notre équipe, dès que le produit quitte le laboratoire.</p>
                 {%- if pv_d4 != blank -%}<div class="nat-pv__detail">{{ pv_d4 | newline_to_br }}</div>{%- endif -%}
-                <button type="button" class="nat-pv__go" data-pv-go="4">Étape suivante : Livraison chez vous<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                {%- if pv_f4.size > 0 -%}<ul class="nat-pv__facts">{%- for f in pv_f4 -%}{%- assign f = f | strip -%}{%- if f != blank -%}<li>{{ f }}</li>{%- endif -%}{%- endfor -%}</ul>{%- endif -%}
+                <button type="button" class="nat-pv__go" data-pv-go="4">Étape suivante : {{ pv_t5 }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
             <div class="nat-pv__panel" role="tabpanel" id="{{ pv_id }}-p4" aria-labelledby="{{ pv_id }}-t4" aria-hidden="true">
               <div class="nat-pv__lead">
-                <span class="nat-pv__picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h4l3 3v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
-                <h3 class="nat-pv__name">Livraison chez vous</h3>
-                {%- if pv_ship != blank -%}<p class="nat-pv__short">{{ pv_ship }}</p>{%- endif -%}
+                <span class="nat-pv__picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/><path d="m7.8 5.2 8.5 4.6"/></svg></span>
+                <h3 class="nat-pv__name">{{ pv_t5 }}</h3>
+                {%- if pv_s5 != blank -%}<p class="nat-pv__short">{{ pv_s5 }}</p>{%- endif -%}
               </div>
               <div class="nat-pv__body">
-                <p class="nat-pv__what">Le dernier trajet, jusqu'à votre porte.</p>
+                <p class="nat-pv__what">De votre commande au service après-vente, une seule équipe.</p>
                 {%- if pv_d5 != blank -%}<div class="nat-pv__detail">{{ pv_d5 | newline_to_br }}</div>{%- endif -%}
-                <ul class="nat-pv__facts"><li>Livraison offerte dès 49 €</li></ul>
+                {%- if pv_f5.size > 0 -%}<ul class="nat-pv__facts">{%- for f in pv_f5 -%}{%- assign f = f | strip -%}{%- if f != blank -%}<li>{{ f }}</li>{%- endif -%}{%- endfor -%}</ul>{%- endif -%}
                 <button type="button" class="nat-pv__go" data-pv-go="0">Revoir le voyage depuis le début<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
@@ -1257,11 +1261,17 @@
       { "type": "text", "id": "prov_title", "label": "Titre", "default": "Provenance" },
       { "type": "text", "id": "prov_formulation", "label": "Formulation (commune)", "default": "En Provence" },
       { "type": "text", "id": "prov_fabrication", "label": "Fabrication et mise en flacon (commune)", "default": "En France" },
-      { "type": "text", "id": "prov_stockage", "label": "Stockage et expédition (commune)", "info": "Par exemple : « Entrepôt à Aix-en-Provence, expédition sous 24 h ». Laissez vide tant que ce n'est pas défini." },
       { "type": "textarea", "id": "prov_formulation_detail", "label": "Formulation — détail (commun)", "info": "Affiché dans le panneau de l'étape. Laissez vide tant que ce n'est pas défini." },
       { "type": "textarea", "id": "prov_fabrication_detail", "label": "Mise en flacon — détail (commun)" },
-      { "type": "textarea", "id": "prov_stockage_detail", "label": "Stockage — détail (commun)" },
-      { "type": "textarea", "id": "prov_livraison_detail", "label": "Livraison — détail (commun)" },
+      { "type": "header", "content": "Étapes 4 et 5 — Coudoux (communes à tous les produits)" },
+      { "type": "text", "id": "prov_c1_title", "label": "Étape 4 — titre", "default": "Réception et contrôle" },
+      { "type": "text", "id": "prov_c1_short", "label": "Étape 4 — texte court", "default": "Coudoux, Provence" },
+      { "type": "textarea", "id": "prov_c1_detail", "label": "Étape 4 — détail", "default": "Chaque lot fabriqué par notre laboratoire partenaire arrive à Coudoux, en Provence, où se trouve le siège de Navélie. Notre équipe le réceptionne et le soumet à son contrôle qualité, puis le stocke dans nos locaux jusqu'à votre commande." },
+      { "type": "text", "id": "prov_c1_facts", "label": "Étape 4 — missions (séparées par |)", "default": "Réception | Contrôle qualité | Stockage" },
+      { "type": "text", "id": "prov_c2_title", "label": "Étape 5 — titre", "default": "Préparation et suivi" },
+      { "type": "text", "id": "prov_c2_short", "label": "Étape 5 — texte court", "default": "Depuis Coudoux" },
+      { "type": "textarea", "id": "prov_c2_detail", "label": "Étape 5 — détail", "default": "Votre commande est préparée à Coudoux, et votre colis part directement de là. Notre service client y travaille aussi : une question, le suivi d'un colis, un retour, c'est la même équipe qui s'en occupe, du début à la fin." },
+      { "type": "text", "id": "prov_c2_facts", "label": "Étape 5 — missions (séparées par |)", "default": "Préparation des commandes | Envoi des colis | Service client | Retours" },
       { "type": "header", "content": "Livraison" },
       { "type": "range", "id": "ship_days", "label": "Délai de livraison (jours ouvrés)", "min": 1, "max": 10, "step": 1, "unit": "j", "default": 3 },
       { "type": "header", "content": "Avis clients" },

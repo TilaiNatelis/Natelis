@@ -773,3 +773,11 @@ a.nat-ig:focus-visible{outline:2px solid var(--nv-garrigue);outline-offset:-4px;
   .nat-ig{aspect-ratio:auto;min-height:420px;}
   .nat-ig__img{object-position:70% center;}
 }
+
+/* bandeau d'avis : l'avis s'etale sur toute la largeur (plus de retour a la
+   ligne "equilibre" qui resserrait le texte au centre) */
+.nat-press{padding-left:clamp(16px, 2.6vw, 52px);padding-right:clamp(16px, 2.6vw, 52px);}
+
+.nat-press__quotes{max-width:min(1760px, 100%);}
+
+.nat-press__quote p{text-wrap:pretty;}
