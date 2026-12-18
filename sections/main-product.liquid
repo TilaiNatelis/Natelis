@@ -564,7 +564,7 @@
               <div class="nat-pv__body">
                 <p class="nat-pv__what">Ce que fait notre équipe, dès que le produit quitte le laboratoire.</p>
                 {%- if pv_d4 != blank -%}<div class="nat-pv__detail">{{ pv_d4 | newline_to_br }}</div>{%- endif -%}
-                {%- if pv_f4.size > 0 -%}<ul class="nat-pv__facts">{%- for f in pv_f4 -%}{%- assign f = f | strip -%}{%- if f != blank -%}<li>{{ f }}</li>{%- endif -%}{%- endfor -%}</ul>{%- endif -%}
+                {%- if pv_f4.size > 0 -%}<ul class="nat-pv__facts">{%- for pf in pv_f4 -%}{%- assign pft = pf | strip -%}{%- if pft != blank -%}<li>{{ pft }}</li>{%- endif -%}{%- endfor -%}</ul>{%- endif -%}
                 <button type="button" class="nat-pv__go" data-pv-go="4">Étape suivante : {{ pv_t5 }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
@@ -577,7 +577,7 @@
               <div class="nat-pv__body">
                 <p class="nat-pv__what">De votre commande au service après-vente, une seule équipe.</p>
                 {%- if pv_d5 != blank -%}<div class="nat-pv__detail">{{ pv_d5 | newline_to_br }}</div>{%- endif -%}
-                {%- if pv_f5.size > 0 -%}<ul class="nat-pv__facts">{%- for f in pv_f5 -%}{%- assign f = f | strip -%}{%- if f != blank -%}<li>{{ f }}</li>{%- endif -%}{%- endfor -%}</ul>{%- endif -%}
+                {%- if pv_f5.size > 0 -%}<ul class="nat-pv__facts">{%- for pf in pv_f5 -%}{%- assign pft = pf | strip -%}{%- if pft != blank -%}<li>{{ pft }}</li>{%- endif -%}{%- endfor -%}</ul>{%- endif -%}
                 <button type="button" class="nat-pv__go" data-pv-go="0">Revoir le voyage depuis le début<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
             </div>
@@ -1263,7 +1263,7 @@
       { "type": "text", "id": "prov_fabrication", "label": "Fabrication et mise en flacon (commune)", "default": "En France" },
       { "type": "textarea", "id": "prov_formulation_detail", "label": "Formulation — détail (commun)", "info": "Affiché dans le panneau de l'étape. Laissez vide tant que ce n'est pas défini." },
       { "type": "textarea", "id": "prov_fabrication_detail", "label": "Mise en flacon — détail (commun)" },
-      { "type": "header", "content": "Étapes 4 et 5 — Coudoux (communes à tous les produits)" },
+      { "type": "header", "content": "Étapes 4 et 5 (Coudoux)" },
       { "type": "text", "id": "prov_c1_title", "label": "Étape 4 — titre", "default": "Réception et contrôle" },
       { "type": "text", "id": "prov_c1_short", "label": "Étape 4 — texte court", "default": "Coudoux, Provence" },
       { "type": "textarea", "id": "prov_c1_detail", "label": "Étape 4 — détail", "default": "Chaque lot fabriqué par notre laboratoire partenaire arrive à Coudoux, en Provence, où se trouve le siège de Navélie. Notre équipe le réceptionne et le soumet à son contrôle qualité, puis le stocke dans nos locaux jusqu'à votre commande." },
